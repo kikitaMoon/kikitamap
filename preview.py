@@ -80,7 +80,25 @@ def archive(selected, posts):
     {"".join(section(year, items) for year, items in years)}"""
 
 
-def page(title, content):
+def page(title, content, *, searchable=False):
+    button = """
+        <button id="open-search" aria-label="搜索文章 / Search" aria-haspopup="dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>
+          </svg>
+        </button>""" if searchable else ""
+    search = """
+      <dialog id="search" aria-label="搜索文章 / Search">
+        <div role="search">
+          <input type="search" autofocus aria-label="搜索标题和正文" placeholder="搜索标题和正文">
+          <button id="clear-search">清空</button>
+          <button id="close-search">关闭</button>
+        </div>
+        <div role="status"></div>
+        <ul></ul>
+      </dialog>
+      <script src="/journal-search.js" defer></script>""" if searchable else ""
     return f"""<!doctype html>
     <html lang="zh-CN"><head>
       <meta charset="utf-8">
@@ -97,7 +115,9 @@ def page(title, content):
           <a href="/about/">About</a>
           <a href="/en/">EN</a>
         </nav>
+        {button}
       </header>
+      {search}
       <main>{content}</main>
       <footer>© KikitaMap</footer>
     </body></html>""".encode()
@@ -120,7 +140,7 @@ class Preview(SimpleHTTPRequestHandler):
         posts = [post for post in POSTS
                  if not category or post.findtext("categories/category") == category]
         if is_home:
-            body = page("KikitaMap", home(category, posts))
+            body = page("KikitaMap", home(category, posts), searchable=True)
         else:
             body = page("Archive · KikitaMap", archive(category, posts))
         self.send_response(200)

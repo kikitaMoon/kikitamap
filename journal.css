@@ -26,7 +26,7 @@ header nav, figcaption {
   text-transform: uppercase;
   letter-spacing: .06em;
 }
-header nav { gap: 0 2rem; }
+header nav { gap: 0 2rem; margin-left: auto; }
 header nav a { position: relative; padding: 8px 0; }
 header nav a + a::before {
   content: "·" / "";
@@ -35,6 +35,44 @@ header nav a + a::before {
   transform: translateX(-50%);
   opacity: .65;
 }
+button {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font: 14px/1.5 system-ui, sans-serif;
+  padding: 10px 6px;
+  white-space: nowrap;
+}
+button:hover { color: var(--ink); }
+#open-search { align-self: center; padding: 12px; margin: -6px -12px -6px 0; }
+#open-search svg { display: block; }
+#search {
+  width: min(620px, 92vw);
+  max-width: none;
+  box-sizing: border-box;
+  max-height: 75dvh;
+  margin: 10dvh auto auto;
+  padding: 0 var(--gutter) 24px;
+  background: #faf9f5;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  overscroll-behavior: contain;
+}
+#search::backdrop { background: rgb(36 35 31 / 20%); }
+#search [role="search"] {
+  position: sticky;
+  top: 0;
+  background: inherit;
+  display: flex;
+  gap: 6px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+#search input { flex: 1; min-width: 0; background: none; border: 0; font: inherit; color: inherit; }
+#search input::-webkit-search-cancel-button { display: none; }
+#search [role="status"] { color: var(--muted); font-size: 14px; margin-top: 20px; }
+#search li { margin-top: 24px; }
 time, footer { color: var(--muted); font: 13px/1.5 Menlo, monospace; white-space: nowrap; }
 article {
   display: grid;
@@ -106,8 +144,10 @@ footer { padding: 100px 0 48px; font-size: 10px; }
   .filters { gap: 12px 20px; }
   .filters a:last-child { margin-left: 0; }
 }
-@media (max-width: 600px) {
-  header { display: block; padding: 24px 0 32px; }
+@media (max-width: 660px) {
+  header { display: block; position: relative; padding: 24px 0 32px; }
+  #open-search { position: absolute; top: 24px; right: 0; }
+  #search input { font-size: 16px; }
   header nav { margin-top: 8px; column-gap: 1.25rem; }
   header nav a { padding: 13px 0; }
   header nav a + a::before { left: -.625rem; }
