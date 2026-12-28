@@ -32,7 +32,22 @@ def section(title, posts):
     return f'<section><h2>{title}</h2><ul>{"".join(entries(posts))}</ul></section>'
 
 
-def home():
+def category_query(category):
+    return "?" + urlencode({"category": category}) if category else ""
+
+
+def category_links(selected, *, recent=False):
+    categories = sorted(CATEGORIES, key=lambda name: name != "Tech Notes") if recent else CATEGORIES
+    links = []
+    for category in ["", *categories]:
+        query = category_query(category)
+        href = f"/{query}#recent" if recent else f"/archives/{query}"
+        current = ' aria-current="page"' if selected == category else ""
+        links.append(f'<a href="{href}"{current}>{escape(category or "All")}</a>')
+    return "".join(links)
+
+
+def home(selected, posts):
     essay = "/2022/02/13/theSummerPalace/"
     return f"""
     <article>
@@ -48,22 +63,18 @@ def home():
         <figcaption>Beijing</figcaption>
       </figure>
     </article>
-    {section("近作", POSTS[:6])}
-    <a class="more" href="/archives/">Archive →</a>"""
+    <nav id="recent" aria-label="Recent writing by category">
+      {category_links(selected, recent=True)}
+    </nav>
+    {section("近作", posts[:6])}
+    <a class="more" href="/archives/{category_query(selected)}">{escape(selected)} Archive →</a>"""
 
 
-def archive(selected):
-    links = []
-    for category in ["", *CATEGORIES]:
-        query = "?" + urlencode({"category": category}) if category else ""
-        current = ' aria-current="page"' if selected == category else ""
-        links.append(f'<a href="/archives/{query}"{current}>{escape(category or "All")}</a>')
-    posts = (post for post in POSTS
-             if not selected or post.findtext("categories/category") == selected)
+def archive(selected, posts):
     years = groupby(posts, key=lambda post: post.findtext("url")[1:5])
     return f"""
     <h1>Archive</h1>
-    <nav class="filters" aria-label="Categories">{"".join(links)}
+    <nav class="filters" aria-label="Categories">{category_links(selected)}
       <a href="/tags/">Browse by tags ↗</a>
     </nav>
     {"".join(section(year, items) for year, items in years)}"""
@@ -93,16 +104,19 @@ class Preview(SimpleHTTPRequestHandler):
         if not path.is_relative_to(ROOT) or ".git" in path.parts:
             self.send_error(404)
             return
-        if url.path in ("/", "/index.html"):
-            body = page("KikitaMap", home())
-        elif url.path in ("/archives/", "/archives/index.html", "/archive"):
-            category = parse_qs(url.query).get("category", [""])[0]
-            if category and category not in CATEGORIES:
-                self.send_error(404, "Unknown category")
-                return
-            body = page("Archive · KikitaMap", archive(category))
-        else:
+        is_home = url.path in ("/", "/index.html")
+        if not is_home and url.path not in ("/archives/", "/archives/index.html", "/archive"):
             return super().send_head()
+        category = parse_qs(url.query).get("category", [""])[0]
+        if category and category not in CATEGORIES:
+            self.send_error(404, "Unknown category")
+            return
+        posts = [post for post in POSTS
+                 if not category or post.findtext("categories/category") == category]
+        if is_home:
+            body = page("KikitaMap", home(category, posts))
+        else:
+            body = page("Archive · KikitaMap", archive(category, posts))
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))

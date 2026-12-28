@@ -60,6 +60,24 @@ li a:hover { text-decoration: none; }
 li span { overflow-wrap: anywhere; }
 li time { font-size: 11px; }
 .more { display: block; width: fit-content; margin-left: auto; }
+#recent {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 0 40%;
+  flex-wrap: wrap;
+  gap: 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+#recent a { position: relative; padding: 10px 0; white-space: nowrap; }
+#recent a + a { margin-left: 2em; }
+#recent a + a::before {
+  content: "·" / "";
+  position: absolute;
+  left: -1em;
+  color: var(--muted);
+}
+#recent a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#recent + section { border-top: 0; padding-top: 22px; }
 .filters { flex-wrap: wrap; font-size: 17px; color: var(--muted); margin-bottom: 32px; }
 .filters a:last-child { margin-left: auto; }
 footer { padding: 100px 0 48px; font-size: 10px; }
@@ -71,6 +89,9 @@ footer { padding: 100px 0 48px; font-size: 10px; }
   article h1 { margin: 28px 0 36px; font-size: clamp(35px, 10.6vw, 60px); }
   p { font-size: 18px; margin-bottom: 24px; }
   figure { width: min(48vw, 210px); justify-self: end; }
+  #recent { padding-left: 0; font-size: clamp(14px, 4vw, 17px); }
+  #recent a + a { margin-left: 1.2em; }
+  #recent a + a::before { left: -.7em; }
   section { padding: 28px 0; gap: 24px; }
   li a { gap: 16px; font-size: 17px; }
   .filters { gap: 12px 20px; }
