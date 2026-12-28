@@ -26,6 +26,15 @@ header nav, figcaption {
   text-transform: uppercase;
   letter-spacing: .06em;
 }
+header nav { gap: 0 2rem; }
+header nav a { position: relative; padding: 8px 0; }
+header nav a + a::before {
+  content: "·" / "";
+  position: absolute;
+  left: -1rem;
+  transform: translateX(-50%);
+  opacity: .65;
+}
 time, footer { color: var(--muted); font: 13px/1.5 Menlo, monospace; white-space: nowrap; }
 article {
   display: grid;
@@ -96,4 +105,14 @@ footer { padding: 100px 0 48px; font-size: 10px; }
   li a { gap: 16px; font-size: 17px; }
   .filters { gap: 12px 20px; }
   .filters a:last-child { margin-left: 0; }
+}
+@media (max-width: 600px) {
+  header { display: block; padding: 24px 0 32px; }
+  header nav { margin-top: 8px; column-gap: 1.25rem; }
+  header nav a { padding: 13px 0; }
+  header nav a + a::before { left: -.625rem; }
+}
+@media (max-width: 425px) {
+  header nav { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+  header nav a:nth-child(4)::before { content: none; }
 }

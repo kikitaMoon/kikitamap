@@ -89,8 +89,14 @@ def page(title, content):
       <link rel="stylesheet" href="/journal.css">
     </head><body>
       <header><a href="/">KikitaMap</a>
-        <nav aria-label="Main"><a href="/archives/">Archive</a>
-          <a href="/about/">About</a><a href="/en/" lang="en">EN</a></nav>
+        <nav aria-label="Main" lang="en">
+          <a href="/">Home</a>
+          <a href="/#recent">Categories</a>
+          <a href="/tags/">Tags</a>
+          <a href="/archives/">Archive</a>
+          <a href="/about/">About</a>
+          <a href="/en/">EN</a>
+        </nav>
       </header>
       <main>{content}</main>
       <footer>© KikitaMap</footer>
