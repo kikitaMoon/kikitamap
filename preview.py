@@ -1,5 +1,6 @@
 """Run `python3 preview.py` for a local overlay on the published Hexo site."""
 
+import re
 from base64 import b64decode
 from collections import Counter
 from html import escape
@@ -7,7 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 from itertools import groupby
 from pathlib import Path
-from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.parse import parse_qs, unquote, urlencode, urlsplit
 from xml.etree import ElementTree
 
 
@@ -17,8 +18,28 @@ POSTS = sorted(
     key=lambda post: post.findtext("url")[1:11],
     reverse=True,
 )
-CATEGORIES = sorted({post.findtext("categories/category") for post in POSTS})
 TAG_COUNTS = Counter(tag.text for post in POSTS for tag in post.findall("tags/tag"))
+CATEGORY_COUNTS = Counter(post.findtext("categories/category") for post in POSTS)
+CATEGORIES = sorted(CATEGORY_COUNTS)
+POST_FILES = {ROOT / unquote(post.findtext("url")).strip("/") / "index.html" for post in POSTS}
+EN_INDEX = ROOT / "en/index.html"
+HOME_INDEX = ROOT / "index.html"
+OLDER_PAGES = set((ROOT / "page").glob("*/index.html"))
+
+
+def excerpts():
+    result = {}
+    for path in [HOME_INDEX, *OLDER_PAGES, EN_INDEX]:
+        for article in re.findall(r"<article\b.*?</article>", path.read_text(encoding="utf-8"), re.S):
+            if 'class="post-button"' not in article:
+                continue
+            url = re.search(r'<a href="([^"]+)" class="post-title-link"', article)[1]
+            excerpt = article.split('itemprop="articleBody">', 1)[1].split("<!--noindex-->", 1)[0]
+            result[ROOT / unquote(url).strip("/") / "index.html"] = excerpt.strip()
+    return result
+
+
+EXCERPTS = excerpts()
 
 
 def entries(posts):
@@ -33,6 +54,41 @@ def entries(posts):
 
 def section(title, posts):
     return f'<section><h2>{title}</h2><ul>{"".join(entries(posts))}</ul></section>'
+
+
+def pagination(html):
+    pager = re.search(r'<nav class="pagination">.*?</nav>', html, re.S)
+    return pager[0] if pager else ""
+
+
+def collection(path):
+    html = path.read_text(encoding="utf-8")
+    family, *parts = path.relative_to(ROOT).parts[:-1]
+    if "page" in parts:
+        parts = parts[:parts.index("page")]
+    if family == "archives":
+        title = "Archive" + (" · " + ".".join(parts) if parts else "")
+        label = re.search(r'<span class="collection-header">([^<]+)</span>', html)[1]
+        heading = f'<h1>{title}</h1><div class="collection-note">{label}</div>{archive_filters("")}'
+    else:
+        title, kind = re.search(r'<h1 class="collection-header">(.*?)\s*<small>(.*?)</small>', html, re.S).groups()
+        counts = CATEGORY_COUNTS if family == "categories" else TAG_COUNTS
+        heading = f"""<div class="collection-note">
+          <a href="/{family}/#{family}">{kind}</a> · {counts[title]}
+        </div><h1>{title}</h1>"""
+
+    # Use the actual page boundaries, order and local publication dates, including ties.
+    years = []
+    for group in html.split('<div class="collection-year">')[1:]:
+        year = re.search(r'<span class="collection-header">(.*?)</span>\s*</div>', group, re.S)[1]
+        rows = []
+        for article in re.findall(r"<article\b.*?</article>", group, re.S):
+            time = re.search(r"<time .*?</time>", article, re.S)[0]
+            link = re.search(r'<a class="post-title-link".*?</a>', article, re.S)[0]
+            rows.append(f'<li>{link.removesuffix("</a>")}{time}</a></li>')
+        years.append(f'<section><h2>{year}</h2><ul>{"".join(rows)}</ul></section>')
+    return page(f"{title} · KikitaMap",
+                f'<div class="collection">{heading}{"".join(years)}{pagination(html)}</div>')
 
 
 def category_query(category):
@@ -69,30 +125,34 @@ def home(selected, posts):
     <nav id="recent" aria-label="Recent writing by category">
       {category_links(selected, recent=True)}
     </nav>
-    {section("近作", posts[:6])}
+    {section("近作", posts)}
     <a class="more" href="/archives/{category_query(selected)}">{escape(selected)} Archive →</a>"""
+
+
+def archive_filters(selected):
+    return f"""<nav class="filters" aria-label="Categories">{category_links(selected)}
+      <a href="/tags/#tags">Browse by tags ↗</a>
+    </nav>"""
 
 
 def archive(selected, posts):
     years = groupby(posts, key=lambda post: post.findtext("url")[1:5])
     return f"""
     <h1>Archive</h1>
-    <nav class="filters" aria-label="Categories">{category_links(selected)}
-      <a href="/tags/#tags">Browse by tags ↗</a>
-    </nav>
+    {archive_filters(selected)}
     {"".join(section(year, items) for year, items in years)}"""
 
 
-def published_fragment(directory, css_class):
+def published_fragment(path, css_class):
     # Keep the published NexT links and nesting rather than rebuilding slugs.
-    html = (ROOT / directory / "index.html").read_text(encoding="utf-8")
+    html = path.read_text(encoding="utf-8")
     start = f'<div class="{css_class}">'
     return html.split(start, 1)[1].split("</div>", 1)[0].strip()
 
 
-def browse():
-    categories = published_fragment("categories", "category-all")
-    cloud = published_fragment("tags", "tag-cloud-tags")
+def browse(root=ROOT):
+    categories = published_fragment(root / "categories/index.html", "category-all")
+    cloud = published_fragment(root / "tags/index.html", "tag-cloud-tags")
     links = ElementTree.fromstring(f"<div>{cloud}</div>")
     tags = []
     for link in links.findall("a"):
@@ -114,8 +174,8 @@ def browse():
     </div>"""
 
 
-def about():
-    fragment = published_fragment("about", "post-body").replace("<br>", "<br/>")
+def about(path):
+    fragment = published_fragment(path, "post-body").replace("<br>", "<br/>")
     body = ElementTree.fromstring(f'<div class="about">{fragment}</div>')
     # NexT normally restores these links and lazy-loaded images with its own scripts.
     for link in body.findall('.//span[@class="exturl"]'):
@@ -123,22 +183,129 @@ def about():
         link.tag = "a"
         link.attrib = {"href": href}
         link[:] = []
+    qr = "Wechat Official Account - 木工开物" if path.parent.name == "en" else "微信公众号「木工开物」二维码"
     for image in body.findall("img"):
         src = image.attrib.pop("data-src")
         image.set("src", src)
-        image.set("alt", "Kikita" if src.endswith("profile.jpg") else "微信公众号「木工开物」二维码")
+        image.set("alt", "Kikita" if src.endswith("profile.jpg") else qr)
     return '<h1>About</h1>' + ElementTree.tostring(body, encoding="unicode", method="html")
 
 
-def page(title, content, *, searchable=False):
-    button = """
+def external_link(match):
+    url, attrs, text = match.groups()
+    href = escape(b64decode(url, validate=True).decode())
+    return f'<a href="{href}"{attrs} target="_blank" rel="noopener external nofollow noreferrer">{text}</a>'
+
+
+def edition(html):
+    brand = html.split('<div class="site-meta">', 1)[1].split("</div>", 1)[0]
+    author = re.search(r'<div class="site-author animated".*?</div>\s*</div>', html, re.S)[0]
+    menu = html.split('<ul class="main-menu menu">', 1)[1].split("</ul>", 1)[0]
+    links = re.findall(r'<a href="/(?:tags|schedule|app)/".*?</a>', menu)
+    for url, name in re.findall(r'data-url="([^"]+)" title="([^"]+?) → ', html):
+        links.append(f'<a href="{escape(b64decode(url, validate=True).decode())}">{name}</a>')
+    stats = html.split('<nav class="site-state">', 1)[1].split("</nav>", 1)[0]
+    credits = re.search(r'<div class="footer-inner">.*?</footer>', html, re.S)[0].removesuffix("</footer>")
+    return (f'<div class="edition">{brand}</div>',
+            f'<aside class="byline">{author}<div class="stats">{stats}</div>{" ".join(links)}{credits}</aside>')
+
+
+def special_page(path):
+    html = path.read_text(encoding="utf-8")
+    title = html.split("<title>", 1)[1].split("</title>", 1)[0].strip()
+    heading = re.search(r'<h1 class="post-title"[^>]*>(.*?)</h1>', html, re.S)[1].strip()
+    if path.parent.name == "schedule":
+        content = re.search(r'<div class="event-list">.*?</script>', html, re.S)[0]
+    else:
+        content = published_fragment(path, "post-body")
+        content = re.sub(r"<style>.*?</style>", "", content, flags=re.S).replace("<img data-src=", "<img src=")
+        description = re.search(r'<div class="post-description">.*?</div>', html)
+        if description:
+            content = description[0] + content
+    head = html[html.index('<script class="next-config"'):html.index("<title>")]
+    comments = re.search(r'<div class="comments".*?</div>', html, re.S)
+    if comments:
+        content += comments[0] + '<script src="/js/utils.js"></script>'
+        content += html[html.index('<script class="next-config" data-name="disqus"'):html.index("</body>")]
+    return page(title, f'<div class="special"><h1>{heading}</h1>{content}</div>',
+                lang="zh-CN" if path == ROOT / "404.html" else "en", head=head)
+
+
+def reading_page(path):
+    html = path.read_text(encoding="utf-8")
+    # Keep NexT's canonical metadata, page config and article fragments, not its layout.
+    head = html[html.index('<script class="next-config"'):html.index("<title>")]
+    title = html.split("<title>", 1)[1].split("</title>", 1)[0]
+    articles = re.findall(r"<article\b.*?</article>", html, re.S)
+    intro = ""
+    if path == EN_INDEX:
+        english = True
+        intro, extra = edition(html)
+    elif path in OLDER_PAGES:
+        english = False
+        extra = pagination(html)
+    else:
+        # The published theme marks every post "en", including Chinese posts.
+        prose = articles[0].split('itemprop="articleBody">', 1)[1].split("<footer", 1)[0]
+        english = not re.search(r"[\u4e00-\u9fff]", re.sub("<[^>]+>", "", prose))
+        # The published Read more links have no corresponding fragment in the posts.
+        excerpt = EXCERPTS.get(path)
+        if excerpt and 'id="more"' not in prose:
+            # NexT normalizes some legacy inline spans only on listing pages.
+            if excerpt not in prose:
+                excerpt = "\n".join(prose.lstrip().split("\n")[:excerpt.count("\n") + 1])
+            articles[0] = articles[0].replace(excerpt, excerpt + '<span id="more"></span>', 1)
+        toc = re.search(r'<div class="post-toc animated"><ol .*?</div>', html, re.S)
+        if toc:
+            contents = f'<details><summary>Table of Contents</summary>{toc[0]}</details>'
+            articles[0] = articles[0].replace("</header>", "</header>" + contents, 1)
+        extra = re.search(r'<div class="comments".*?</div>', html, re.S)[0]
+
+    content = intro + "".join(articles) + extra
+    # Only rewrite NexT's generated media and external-link markers, never the prose.
+    content = content.replace('<img data-src=', '<img loading="lazy" src=')
+    content = re.sub(r'<span class="exturl" data-url="([^"]+)"([^>]*)>(.*?)'
+                     r'<i class="fa fa-external-link-alt"></i></span>', external_link, content, flags=re.S)
+    if path in POST_FILES and not english:
+        content = content.replace('class="post-content" lang="en"', 'class="post-content" lang="zh-CN"')
+    gallery = re.search(r'<link [^>]+/fancybox/[^>]+>', html)[0]
+    gallery_js = re.search(r'<script src="[^"]+/fancybox/.*?</script>', html)[0]
+    disqus = html[html.index('<script class="next-config" data-name="disqus"'):html.index("</body>")]
+    scripts = f"""
+      <script src="/js/utils.js"></script>
+      {gallery_js.replace('<script ', '<script defer ')}
+      <script src="/journal-reading.js"></script>
+      {disqus}"""
+    if path in POST_FILES:
+        scripts += '<script src="/js/third-party/addtoany.js"></script>'
+    return page(title, f'<div class="reading">{content}</div>{scripts}',
+                lang="en" if english else "zh-CN",
+                head=head + gallery + '<link rel="stylesheet" href="/journal-reading.css">', landing=path == EN_INDEX)
+
+
+def page(title, content, *, lang="zh-CN", head="", landing=False):
+    return f"""<!doctype html>
+    <html lang="{lang}"><head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      {head}<title>{title}</title>
+      <link rel="stylesheet" href="/journal.css">
+    </head><body>
+      <header><a href="/">KikitaMap</a>
+        <nav aria-label="Main" lang="en">
+          <a href="/">Home</a>
+          <a href="/categories/">Categories &amp; Tags</a>
+          <a href="/archives/">Archive</a>
+          <a href="/about/">About</a>
+          <a href="/en/"{' aria-current="page"' if landing else ''}>EN</a>
+        </nav>
         <button id="open-search" aria-label="搜索文章 / Search" aria-haspopup="dialog">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
             <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>
           </svg>
-        </button>""" if searchable else ""
-    search = """
+        </button>
+      </header>
       <dialog id="search" aria-label="搜索文章 / Search">
         <div role="search">
           <input type="search" autofocus aria-label="搜索标题和正文" placeholder="搜索标题和正文">
@@ -148,27 +315,9 @@ def page(title, content, *, searchable=False):
         <div role="status"></div>
         <ul></ul>
       </dialog>
-      <script src="/journal-search.js" defer></script>""" if searchable else ""
-    return f"""<!doctype html>
-    <html lang="zh-CN"><head>
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width,initial-scale=1">
-      <title>{title}</title>
-      <link rel="stylesheet" href="/journal.css">
-    </head><body>
-      <header><a href="/">KikitaMap</a>
-        <nav aria-label="Main" lang="en">
-          <a href="/">Home</a>
-          <a href="/categories/">Categories &amp; Tags</a>
-          <a href="/archives/">Archive</a>
-          <a href="/about/">About</a>
-          <a href="/en/">EN</a>
-        </nav>
-        {button}
-      </header>
-      {search}
+      <script src="/journal-search.js" defer></script>
       <main>{content}</main>
-      <footer>© KikitaMap</footer>
+      <footer>© KikitaMap <a href="/schedule/">Schedule</a> <a href="/app/">Apps</a></footer>
     </body></html>""".encode()
 
 
@@ -179,25 +328,45 @@ class Preview(SimpleHTTPRequestHandler):
         if not path.is_relative_to(ROOT) or ".git" in path.parts:
             self.send_error(404)
             return
-        is_home = url.path in ("/", "/index.html")
-        if url.path in ("/about/", "/about/index.html"):
-            body = page("About · KikitaMap", about())
-        elif url.path in ("/categories/", "/categories/index.html", "/tags/", "/tags/index.html"):
-            body = page("Categories &amp; Tags · KikitaMap", browse())
-        elif is_home or url.path in ("/archives/", "/archives/index.html", "/archive"):
+        status = 200
+        index = path / "index.html" if url.path.endswith("/") else path
+        route = index.relative_to(ROOT).as_posix()
+        if index == EN_INDEX or index in POST_FILES or index in OLDER_PAGES:
+            body = reading_page(index)
+        elif route in ("about/index.html", "en/about.html"):
+            body = page("About · KikitaMap", about(index), lang="en" if route.startswith("en/") else "zh-CN")
+        elif route in ("categories/index.html", "tags/index.html", "en/categories/index.html", "en/tags/index.html"):
+            body = page("Categories &amp; Tags · KikitaMap", browse(index.parent.parent), lang="en")
+        elif route in ("schedule/index.html", "en/schedule/index.html", "404.html", "en/404.html", "app/index.html"):
+            body = special_page(index)
+        elif index == HOME_INDEX or route in ("archives/index.html", "archive"):
             category = parse_qs(url.query).get("category", [""])[0]
             if category and category not in CATEGORIES:
-                self.send_error(404, "Unknown category")
-                return
-            posts = [post for post in POSTS
-                     if not category or post.findtext("categories/category") == category]
-            if is_home:
-                body = page("KikitaMap", home(category, posts), searchable=True)
+                status = 404
+                body = special_page(ROOT / "404.html")
+            elif index == HOME_INDEX and not category:
+                html = HOME_INDEX.read_text(encoding="utf-8")
+                by_url = {post.findtext("url"): post for post in POSTS}
+                recent = [by_url[url] for url in re.findall(r'<a href="([^"]+)" class="post-title-link"', html)]
+                body = page("KikitaMap", home("", recent) + pagination(html))
+            elif route == "archives/index.html" and not category:
+                body = collection(index)
             else:
-                body = page("Archive · KikitaMap", archive(category, posts))
+                posts = [post for post in POSTS
+                         if not category or post.findtext("categories/category") == category]
+                if index == HOME_INDEX:
+                    body = page("KikitaMap", home(category, posts[:6]))
+                else:
+                    body = page("Archive · KikitaMap", archive(category, posts))
+        elif (route.startswith(("categories/", "tags/", "archives/"))
+              and index.name == "index.html" and index.is_file()):
+            body = collection(index)
+        elif not path.exists() and (url.path.endswith("/") or path.suffix in ("", ".html")):
+            status = 404
+            body = special_page(ROOT / ("en/404.html" if route.startswith("en/") else "404.html"))
         else:
             return super().send_head()
-        self.send_response(200)
+        self.send_response(status)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
