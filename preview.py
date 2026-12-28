@@ -1,5 +1,6 @@
 """Run `python3 preview.py` for a local overlay on the published Hexo site."""
 
+from base64 import b64decode
 from collections import Counter
 from html import escape
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -82,7 +83,7 @@ def archive(selected, posts):
     {"".join(section(year, items) for year, items in years)}"""
 
 
-def taxonomy_fragment(directory, css_class):
+def published_fragment(directory, css_class):
     # Keep the published NexT links and nesting rather than rebuilding slugs.
     html = (ROOT / directory / "index.html").read_text(encoding="utf-8")
     start = f'<div class="{css_class}">'
@@ -90,8 +91,8 @@ def taxonomy_fragment(directory, css_class):
 
 
 def browse():
-    categories = taxonomy_fragment("categories", "category-all")
-    cloud = taxonomy_fragment("tags", "tag-cloud-tags")
+    categories = published_fragment("categories", "category-all")
+    cloud = published_fragment("tags", "tag-cloud-tags")
     links = ElementTree.fromstring(f"<div>{cloud}</div>")
     tags = []
     for link in links.findall("a"):
@@ -111,6 +112,22 @@ def browse():
         <ul>{"".join(tags)}</ul>
       </section>
     </div>"""
+
+
+def about():
+    fragment = published_fragment("about", "post-body").replace("<br>", "<br/>")
+    body = ElementTree.fromstring(f'<div class="about">{fragment}</div>')
+    # NexT normally restores these links and lazy-loaded images with its own scripts.
+    for link in body.findall('.//span[@class="exturl"]'):
+        href = b64decode(link.attrib["data-url"], validate=True).decode()
+        link.tag = "a"
+        link.attrib = {"href": href}
+        link[:] = []
+    for image in body.findall("img"):
+        src = image.attrib.pop("data-src")
+        image.set("src", src)
+        image.set("alt", "Kikita" if src.endswith("profile.jpg") else "微信公众号「木工开物」二维码")
+    return '<h1>About</h1>' + ElementTree.tostring(body, encoding="unicode", method="html")
 
 
 def page(title, content, *, searchable=False):
@@ -163,7 +180,9 @@ class Preview(SimpleHTTPRequestHandler):
             self.send_error(404)
             return
         is_home = url.path in ("/", "/index.html")
-        if url.path in ("/categories/", "/categories/index.html", "/tags/", "/tags/index.html"):
+        if url.path in ("/about/", "/about/index.html"):
+            body = page("About · KikitaMap", about())
+        elif url.path in ("/categories/", "/categories/index.html", "/tags/", "/tags/index.html"):
             body = page("Categories &amp; Tags · KikitaMap", browse())
         elif is_home or url.path in ("/archives/", "/archives/index.html", "/archive"):
             category = parse_qs(url.query).get("category", [""])[0]
