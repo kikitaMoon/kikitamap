@@ -27,7 +27,7 @@ header nav, figcaption {
   letter-spacing: .06em;
 }
 header nav { gap: 0 2rem; margin-left: auto; }
-header nav a { position: relative; padding: 8px 0; }
+header nav a { position: relative; padding: 8px 0; white-space: nowrap; }
 header nav a + a::before {
   content: "·" / "";
   position: absolute;
@@ -127,6 +127,22 @@ li time { font-size: 11px; }
 #recent + section { border-top: 0; padding-top: 22px; }
 .filters { flex-wrap: wrap; font-size: 17px; color: var(--muted); margin-bottom: 32px; }
 .filters a:last-child { margin-left: auto; }
+.browse h2 { font-size: 21px; color: var(--ink); }
+.browse small, .category-list-count { color: var(--muted); font: 12px Menlo, monospace; }
+.browse small { margin-left: .5em; }
+.browse li { margin: 0; }
+.category-list-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  font-size: 23px;
+  padding: 6px 0;
+}
+.category-list-item ul { grid-column: 1 / -1; padding-left: 1em; }
+.category-list-link:hover, #tags a:hover span { text-decoration: underline; }
+#tags ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+#tags a { gap: 0; padding: 8px 0; }
+#tags { scroll-margin-top: 24px; }
 footer { padding: 100px 0 48px; font-size: 10px; }
 @media (max-width: 768px) {
   header { padding: 32px 0 48px; gap: 12px; }
@@ -153,6 +169,8 @@ footer { padding: 100px 0 48px; font-size: 10px; }
   header nav a + a::before { left: -.625rem; }
 }
 @media (max-width: 425px) {
-  header nav { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+  header nav { flex-wrap: wrap; justify-content: center; max-width: 300px; margin-inline: auto; }
+  header nav a { min-width: 32px; text-align: center; }
   header nav a:nth-child(4)::before { content: none; }
+  #tags ul { grid-template-columns: 1fr; }
 }

@@ -1,5 +1,6 @@
 """Run `python3 preview.py` for a local overlay on the published Hexo site."""
 
+from collections import Counter
 from html import escape
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
@@ -16,6 +17,7 @@ POSTS = sorted(
     reverse=True,
 )
 CATEGORIES = sorted({post.findtext("categories/category") for post in POSTS})
+TAG_COUNTS = Counter(tag.text for post in POSTS for tag in post.findall("tags/tag"))
 
 
 def entries(posts):
@@ -75,9 +77,40 @@ def archive(selected, posts):
     return f"""
     <h1>Archive</h1>
     <nav class="filters" aria-label="Categories">{category_links(selected)}
-      <a href="/tags/">Browse by tags ↗</a>
+      <a href="/tags/#tags">Browse by tags ↗</a>
     </nav>
     {"".join(section(year, items) for year, items in years)}"""
+
+
+def taxonomy_fragment(directory, css_class):
+    # Keep the published NexT links and nesting rather than rebuilding slugs.
+    html = (ROOT / directory / "index.html").read_text(encoding="utf-8")
+    start = f'<div class="{css_class}">'
+    return html.split(start, 1)[1].split("</div>", 1)[0].strip()
+
+
+def browse():
+    categories = taxonomy_fragment("categories", "category-all")
+    cloud = taxonomy_fragment("tags", "tag-cloud-tags")
+    links = ElementTree.fromstring(f"<div>{cloud}</div>")
+    tags = []
+    for link in links.findall("a"):
+        name = link.text
+        href = escape(link.attrib["href"])
+        tags.append(f'<li><a href="{href}"><span>{escape(name)}</span>'
+                    f'<small>{TAG_COUNTS[name]}</small></a></li>')
+    return f"""
+    <div class="browse" lang="en">
+      <h1>Categories &amp; Tags</h1>
+      <section id="categories">
+        <h2>Categories <small>{len(CATEGORIES)}</small></h2>
+        {categories}
+      </section>
+      <section id="tags">
+        <h2>Tags <small>{len(tags)}</small></h2>
+        <ul>{"".join(tags)}</ul>
+      </section>
+    </div>"""
 
 
 def page(title, content, *, searchable=False):
@@ -109,8 +142,7 @@ def page(title, content, *, searchable=False):
       <header><a href="/">KikitaMap</a>
         <nav aria-label="Main" lang="en">
           <a href="/">Home</a>
-          <a href="/#recent">Categories</a>
-          <a href="/tags/">Tags</a>
+          <a href="/categories/">Categories &amp; Tags</a>
           <a href="/archives/">Archive</a>
           <a href="/about/">About</a>
           <a href="/en/">EN</a>
@@ -131,18 +163,21 @@ class Preview(SimpleHTTPRequestHandler):
             self.send_error(404)
             return
         is_home = url.path in ("/", "/index.html")
-        if not is_home and url.path not in ("/archives/", "/archives/index.html", "/archive"):
-            return super().send_head()
-        category = parse_qs(url.query).get("category", [""])[0]
-        if category and category not in CATEGORIES:
-            self.send_error(404, "Unknown category")
-            return
-        posts = [post for post in POSTS
-                 if not category or post.findtext("categories/category") == category]
-        if is_home:
-            body = page("KikitaMap", home(category, posts), searchable=True)
+        if url.path in ("/categories/", "/categories/index.html", "/tags/", "/tags/index.html"):
+            body = page("Categories &amp; Tags · KikitaMap", browse())
+        elif is_home or url.path in ("/archives/", "/archives/index.html", "/archive"):
+            category = parse_qs(url.query).get("category", [""])[0]
+            if category and category not in CATEGORIES:
+                self.send_error(404, "Unknown category")
+                return
+            posts = [post for post in POSTS
+                     if not category or post.findtext("categories/category") == category]
+            if is_home:
+                body = page("KikitaMap", home(category, posts), searchable=True)
+            else:
+                body = page("Archive · KikitaMap", archive(category, posts))
         else:
-            body = page("Archive · KikitaMap", archive(category, posts))
+            return super().send_head()
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
