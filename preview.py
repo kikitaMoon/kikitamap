@@ -118,7 +118,7 @@ def category_links(selected, *, recent=False):
     return "".join(links)
 
 
-def home(selected, posts):
+def home(selected, posts, pager=""):
     essay = "/2022/02/13/theSummerPalace/"
     return f"""
     <article>
@@ -134,11 +134,14 @@ def home(selected, posts):
         <figcaption>Beijing</figcaption>
       </figure>
     </article>
-    <nav id="recent" aria-label="Recent writing by category">
-      {category_links(selected, recent=True)}
-    </nav>
-    {section("近作", entries(posts))}
-    <a class="more" href="/archives/{category_query(selected)}">{escape(selected)} Archive →</a>"""
+    <div class="recent">
+      <nav id="recent" aria-label="Recent writing by category">
+        {category_links(selected, recent=True)}
+      </nav>
+      {section("近作", entries(posts))}
+      <a class="more" href="/archives/{category_query(selected)}">{escape(selected)} Archive →</a>
+      {pager}
+    </div>"""
 
 
 def archive_filters(selected):
@@ -292,6 +295,8 @@ def page(title, content, *, lang="zh-CN", head="", landing=False):
     <html lang="{lang}"><head>
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&amp;display=swap">
       {head}<title>{title}</title>
       <link rel="stylesheet" href="/journal.css">
     </head><body>
@@ -352,7 +357,7 @@ class Preview(SimpleHTTPRequestHandler):
                 html = HOME_INDEX.read_text(encoding="utf-8")
                 by_url = {post.findtext("url"): post for post in POSTS}
                 recent = [by_url[url] for url in re.findall(r'<a href="([^"]+)" class="post-title-link"', html)]
-                body = page("KikitaMap", home("", recent) + pagination(html))
+                body = page("KikitaMap", home("", recent, pagination(html)))
             elif route == "archives/index.html" and not category:
                 body = collection(index)
             else:

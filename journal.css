@@ -1,11 +1,15 @@
-@import url("https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap");
-
 :root {
   scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   --ink: #24231f;
   --muted: #6c6962;
   --line: #e8e6df;
   --gutter: clamp(20px, 5vw, 32px);
+  --footer-space: 100px;
+}
+@supports not (scrollbar-gutter: stable) {
+  html { overflow-y: scroll; }
 }
 body {
   max-width: 960px;
@@ -109,6 +113,8 @@ li a:hover { text-decoration: none; }
 li span { overflow-wrap: anywhere; }
 li time { font-size: 11px; }
 .more { display: block; width: fit-content; margin-left: auto; }
+/* Short filtered lists still need enough scroll range to land at #recent. */
+.recent:has(#recent:target) { min-height: calc(100svh - var(--footer-space)); }
 #recent {
   border-top: 1px solid var(--line);
   padding: 24px 0 0 40%;
@@ -129,7 +135,7 @@ li time { font-size: 11px; }
 #recent + section { border-top: 0; padding-top: 22px; }
 .filters { flex-wrap: wrap; font-size: 17px; color: var(--muted); margin-bottom: 32px; }
 .filters a:last-child { margin-left: auto; }
-.collection, .special { max-width: 760px; margin: auto; overflow-wrap: anywhere; }
+.collection, .special, .reading { max-width: 760px; overflow-wrap: anywhere; }
 .collection h1 { margin-bottom: 32px; }
 .collection-note, .special .post-description {
   color: var(--muted);
@@ -137,7 +143,7 @@ li time { font-size: 11px; }
   margin-bottom: 20px;
 }
 .collection section { grid-template-columns: 18% minmax(0, 1fr); padding: 32px 0; }
-.collection h2 { font-size: 22px; }
+.collection h2 { font-size: 22px; font-variant-numeric: tabular-nums; }
 .collection-year-count { margin-left: .75em; font: 11px Menlo, monospace; }
 .collection li + li { margin-top: 22px; }
 .collection time { margin-left: auto; }
@@ -182,7 +188,7 @@ body > footer a { margin-left: 16px; }
 .about {
   display: grid;
   grid-template-columns: min(35%, 264px) min(30%, 232px) min(35%, 264px);
-  justify-content: center;
+  justify-content: start;
   border-top: 1px solid var(--line);
   padding-top: 40px;
   font-size: 18px;
@@ -224,7 +230,7 @@ body > footer a { margin-left: 16px; }
   .about img:last-of-type { grid-area: 5 / 1; }
 }
 .about img:last-of-type { width: min(80%, 196px); }
-footer { padding: 100px 0 48px; font-size: 10px; }
+footer { padding: var(--footer-space) 0 48px; font-size: 10px; }
 @media (max-width: 768px) {
   .collection section { grid-template-columns: 1fr; padding: 24px 0; gap: 16px; }
   .collection li a { gap: 12px; }
