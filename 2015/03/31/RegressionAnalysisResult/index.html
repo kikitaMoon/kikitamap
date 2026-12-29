@@ -1,31 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>空间统计（五）诊断回归分析结果 | kikita &amp; Maps</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
   <link rel="mask-icon" href="/images/logo.svg" color="#222">
-  <link rel="manifest" href="/image/manifest.json">
+  <link rel="manifest" href="/images/manifest.json">
   <meta name="google-site-verification" content="D7-VIdezAZxRhdHLyeHi4PbgNGtvMEITdfvlHsTzq40">
   <meta name="msvalidate.01" content="269e6924d5038746f000dbb6ca5057d4">
   <meta name="yandex-verification" content="c1d44182f015562a">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha256-5eIC48iZUHmSlSUz9XtjRyK2mzQkHScZY1WdMaoz74E=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"kikitamap.com","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.21.1","exturl":true,"sidebar":{"position":"right","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"copycode":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":5,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
-
-    <meta name="description" content="为了理解、解释、预测某个问题，我们会进行回归分析。上一篇中提到了回归模型中的因变量和解释变量的概念，用一组解释变量来建模解释因变量，但事实上，选择一组优质的解释变量并不是那么容易。通常我们会根据一些常识、理论基础、某些研究、专家的意见、参考文献等等选择一组解释变量，来进行解释变量的筛选。在ArcGIS Desktop中，当我们使用 普通最小二乘法（OLS）执行回归分析的时候，工具会进行诊断测试，提">
+  
+  <meta name="description" content="为了理解、解释、预测某个问题，我们会进行回归分析。上一篇中提到了回归模型中的因变量和解释变量的概念，用一组解释变量来建模解释因变量，但事实上，选择一组优质的解释变量并不是那么容易。通常我们会根据一些常识、理论基础、某些研究、专家的意见、参考文献等等选择一组解释变量，来进行解释变量的筛选。在ArcGIS Desktop中，当我们使用 普通最小二乘法（OLS）执行回归分析的时候，工具会进行诊断测试，提">
 <meta property="og:type" content="article">
 <meta property="og:title" content="空间统计（五）诊断回归分析结果">
 <meta property="og:url" content="https://kikitamap.com/2015/03/31/RegressionAnalysisResult/index.html">
@@ -49,250 +40,56 @@
 <meta property="article:tag" content="Spatial Statistics">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/RegressionAnalysisResult_Check1.png">
+  <link rel="canonical" href="https://kikitamap.com/2015/03/31/RegressionAnalysisResult/">
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
+  <link rel="stylesheet" href="/notebook/css/tokens.css?v=6afcd6bb">
+  <link rel="stylesheet" href="/notebook/css/base.css?v=cb271293">
+  <link rel="stylesheet" href="/notebook/css/lists.css?v=ea272b69">
+  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
+  <link rel="stylesheet" href="/notebook/css/pages.css?v=e3c8af15">
+  <style>:root{--ink:#20282b}@media (prefers-color-scheme:dark){:root{--ink:#d9ddd8}}</style>
 
-
-<link rel="canonical" href="https://kikitamap.com/2015/03/31/RegressionAnalysisResult/">
-
-
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://kikitamap.com/2015/03/31/RegressionAnalysisResult/","path":"2015/03/31/RegressionAnalysisResult/","title":"空间统计（五）诊断回归分析结果"}</script>
-
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>空间统计（五）诊断回归分析结果 | kikita & Maps</title>
-  
-
-
-
-
-
-
-
-
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
-
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
-
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="Toggle navigation bar" role="button">
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">kikita & Maps</p>
-      <i class="logo-line"></i>
-    </a>
-      <p class="site-subtitle" itemprop="description">GIS,spatial and artificial intellegence learning and share</p>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger" aria-label="Search" role="button">
-        <i class="fa fa-search fa-fw fa-lg"></i>
-    </div>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li><li class="menu-item menu-item-schedule"><a href="/schedule/" rel="section"><i class="fa fa-calendar fa-fw"></i>Schedule</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-en"><a href="/en/" rel="section"><i class="fa fa-globe fa-fw"></i>EN</a></li><li class="menu-item menu-item-apps"><a href="/app/" rel="section"><i class="fa fa-th-large fa-fw"></i>Apps</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  <div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="Searching..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</header>
-        
-  
-  <aside class="sidebar">
-
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          Table of Contents
-        </li>
-        <li class="sidebar-nav-overview">
-          Overview
-        </li>
-      </ul>
-
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%AD%E9%A1%B9%E6%A3%80%E6%9F%A5"><span class="nav-text">六项检查</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Check-1-%E8%A7%A3%E9%87%8A%E5%8F%98%E9%87%8F%E4%B8%8E%E5%9B%A0%E5%8F%98%E9%87%8F%E5%85%B7%E6%9C%89%E9%A2%84%E6%9C%9F%E7%9A%84%E5%85%B3%E7%B3%BB%E5%90%A6%EF%BC%9F"><span class="nav-text">Check #1  解释变量与因变量具有预期的关系否？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Check-2-%E8%A7%A3%E9%87%8A%E5%8F%98%E9%87%8F%E5%AF%B9%E6%A8%A1%E5%9E%8B%E6%9C%89%E5%B8%AE%E5%8A%A9%E5%90%A6%EF%BC%9F"><span class="nav-text">Check #2  解释变量对模型有帮助否？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Check-3-%E6%AE%8B%E5%B7%AE%E6%98%AF%E5%90%A6%E6%9C%89%E7%A9%BA%E9%97%B4%E8%81%9A%E7%B1%BB%EF%BC%9F"><span class="nav-text">Check #3  残差是否有空间聚类？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Check-4-%E6%A8%A1%E5%9E%8B%E6%98%AF%E5%90%A6%E5%87%BA%E7%8E%B0%E4%BA%86%E5%80%BE%E5%90%91%E6%80%A7%EF%BC%9F"><span class="nav-text">Check #4  模型是否出现了倾向性？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Check-5-%E8%A7%A3%E9%87%8A%E5%8F%98%E9%87%8F%E4%B8%AD%E5%AD%98%E5%9C%A8%E5%86%97%E4%BD%99%E5%90%97%EF%BC%9F"><span class="nav-text">Check #5  解释变量中存在冗余吗？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Check-6-%E8%AF%84%E4%BC%B0%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%80%A7%E8%83%BD"><span class="nav-text">Check #6  评估模型的性能</span></a></li></ol></li></ol></div>
-        </div>
-        <!--/noindex-->
-
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="Xiaoyan MU"
-      src="/images/avatar.gif">
-  <p class="site-author-name" itemprop="name">Xiaoyan MU</p>
-  <div class="site-description" itemprop="description">kikita's Blog | For Tech and Fun</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">213</span>
-          <span class="site-state-item-name">posts</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">3</span>
-        <span class="site-state-item-name">categories</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-          <a href="/tags/">
-        <span class="site-state-item-count">57</span>
-        <span class="site-state-item-name">tags</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL2tpa2l0YW1vb24=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;kikitamoon"><i class="fab fa-github fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="bWFpbHRvOmtpa2l0YS5tYXBAb3V0bG9vay5jb20=" title="E-Mail → mailto:kikita.map@outlook.com"><i class="fa fa-envelope fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly90d2l0dGVyLmNvbS9raWtpdGFtb29u" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;kikitamoon"><i class="fab fa-twitter fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL2tpa2l0YW1vb24=" title="FB Page → https:&#x2F;&#x2F;www.facebook.com&#x2F;kikitamoon"><i class="fab fa-facebook fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly95b3V0dWJlLmNvbS9raWtpdGF5YW4=" title="YouTube → https:&#x2F;&#x2F;youtube.com&#x2F;kikitayan"><i class="fab fa-youtube fa-fw"></i></span>
-      </span>
-  </div>
-
-        </div>
-      </div>
-    </div>
-
+<body class="post-page">
+  <a class="skip" href="#content" lang="en">Skip to content</a>
+  <header class="masthead">
+    <a class="site-name" href="/">KikitaMap</a>
+    <nav aria-label="Main" lang="en"><a href="/">Home</a><a href="/categories/">Categories</a><a href="/archives/">Archive</a><a href="/about/">About</a><a href="/en/">EN</a></nav>
     
-  </aside>
+    <button id="open-search" type="button" aria-label="搜索文章 / Search" aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/></svg>
+    </button>
+    
+  </header>
 
-
-    </div>
-
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
-    <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/03/31/RegressionAnalysisResult/">
-
+  <main id="content">
+    <div class="ink-line" aria-hidden="true"><i></i></div>
+    
+<article class="post" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/03/31/RegressionAnalysisResult/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
       <meta itemprop="name" content="Xiaoyan MU">
     </span>
-
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita & Maps">
-      <meta itemprop="description" content="kikita's Blog | For Tech and Fun">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
     </span>
 
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="空间统计（五）诊断回归分析结果 | kikita & Maps">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          空间统计（五）诊断回归分析结果
-        </h1>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2015-03-31 14:52:06" itemprop="dateCreated datePublished" datetime="2015-03-31T14:52:06+08:00">2015-03-31</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">In</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Tech-Notes/" itemprop="url" rel="index"><span itemprop="name">Tech Notes</span></a>
-        </span>
-    </span>
+  <h1 class="post-title" itemprop="name headline">空间统计（五）诊断回归分析结果</h1>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2015-03-31 14:52:06" itemprop="dateCreated datePublished" datetime="2015-03-31T14:52:06+08:00">2015.03.31</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2015/03/31/RegressionAnalysisResult/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2015/03/31/RegressionAnalysisResult/">Disqus</span></a>
+  </div>
 
   
+  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%AD%E9%A1%B9%E6%A3%80%E6%9F%A5"><span class="nav-text">六项检查</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Check-1-%E8%A7%A3%E9%87%8A%E5%8F%98%E9%87%8F%E4%B8%8E%E5%9B%A0%E5%8F%98%E9%87%8F%E5%85%B7%E6%9C%89%E9%A2%84%E6%9C%9F%E7%9A%84%E5%85%B3%E7%B3%BB%E5%90%A6%EF%BC%9F"><span class="nav-text">Check #1  解释变量与因变量具有预期的关系否？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Check-2-%E8%A7%A3%E9%87%8A%E5%8F%98%E9%87%8F%E5%AF%B9%E6%A8%A1%E5%9E%8B%E6%9C%89%E5%B8%AE%E5%8A%A9%E5%90%A6%EF%BC%9F"><span class="nav-text">Check #2  解释变量对模型有帮助否？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Check-3-%E6%AE%8B%E5%B7%AE%E6%98%AF%E5%90%A6%E6%9C%89%E7%A9%BA%E9%97%B4%E8%81%9A%E7%B1%BB%EF%BC%9F"><span class="nav-text">Check #3  残差是否有空间聚类？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Check-4-%E6%A8%A1%E5%9E%8B%E6%98%AF%E5%90%A6%E5%87%BA%E7%8E%B0%E4%BA%86%E5%80%BE%E5%90%91%E6%80%A7%EF%BC%9F"><span class="nav-text">Check #4  模型是否出现了倾向性？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Check-5-%E8%A7%A3%E9%87%8A%E5%8F%98%E9%87%8F%E4%B8%AD%E5%AD%98%E5%9C%A8%E5%86%97%E4%BD%99%E5%90%97%EF%BC%9F"><span class="nav-text">Check #5  解释变量中存在冗余吗？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Check-6-%E8%AF%84%E4%BC%B0%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%80%A7%E8%83%BD"><span class="nav-text">Check #6  评估模型的性能</span></a></li></ol></li></ol></nav></details>
   
-  <span class="post-meta-item">
-    
-      <span class="post-meta-item-icon">
-        <i class="far fa-comment"></i>
-      </span>
-      <span class="post-meta-item-text">Disqus: </span>
-    
-    <a title="disqus" href="/2015/03/31/RegressionAnalysisResult/#disqus_thread" itemprop="discussionUrl">
-      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2015/03/31/RegressionAnalysisResult/" itemprop="commentCount"></span>
-    </a>
-  </span>
-  
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody"><p>为了理解、解释、预测某个问题，我们会进行回归分析。上一篇中提到了回归模型中的因变量和解释变量的概念，用一组解释变量来建模解释因变量，但事实上，选择一组优质的解释变量并不是那么容易。通常我们会根据一些常识、理论基础、某些研究、专家的意见、参考文献等等选择一组解释变量，来进行解释变量的筛选。在ArcGIS Desktop中，当我们使用 普通最小二乘法（OLS）执行回归分析的时候，工具会进行诊断测试，提供一个汇总报告，帮助我们诊断回归分析的质量。这篇文章咱们就围绕这个话题展开——回归分析的结果诊断。</p>
+  <div class="post-body" itemprop="articleBody"><p>为了理解、解释、预测某个问题，我们会进行回归分析。上一篇中提到了回归模型中的因变量和解释变量的概念，用一组解释变量来建模解释因变量，但事实上，选择一组优质的解释变量并不是那么容易。通常我们会根据一些常识、理论基础、某些研究、专家的意见、参考文献等等选择一组解释变量，来进行解释变量的筛选。在ArcGIS Desktop中，当我们使用 普通最小二乘法（OLS）执行回归分析的时候，工具会进行诊断测试，提供一个汇总报告，帮助我们诊断回归分析的质量。这篇文章咱们就围绕这个话题展开——回归分析的结果诊断。</p>
 <br>
 
 
@@ -307,8 +104,8 @@
 <br>
 
 
-<h2 id="Check-1-解释变量与因变量具有预期的关系否？"><a href="#Check-1-解释变量与因变量具有预期的关系否？" class="headerlink" title="Check #1  解释变量与因变量具有预期的关系否？"></a>Check #1  解释变量与因变量具有预期的关系否？</h2><p><img data-src="/images/blogImg/RegressionAnalysisResult_Check1.png"></p>
-<p>每个解释变量都会有一个系数，系数具有+&#x2F;-号，来表示解释变量与因变量的关系。从工具的得到的报告中，我们看到的系数的正负，每个解释变量应该是我们期望的关系。如果有非常不符合逻辑的系数，我们就应该考虑剔除它了。</p>
+<h2 id="Check-1-解释变量与因变量具有预期的关系否？"><a href="#Check-1-解释变量与因变量具有预期的关系否？" class="headerlink" title="Check #1  解释变量与因变量具有预期的关系否？"></a>Check #1  解释变量与因变量具有预期的关系否？</h2><p><img loading="lazy" src="/images/blogImg/RegressionAnalysisResult_Check1.png"></p>
+<p>每个解释变量都会有一个系数，系数具有+&#x2F;-号，来表示解释变量与因变量的关系。从工具的得到的报告中，我们看到的系数的正负，每个解释变量应该是我们期望的关系。如果有非常不符合逻辑的系数，我们就应该考虑剔除它了。</p><span id="more"></span>
 <p>当然，有时也可能得到与常识不同的结论。举个例子，假如我们在研究森林火灾，我们通常认为降雨充沛的区域火灾的发生率会相对较低，也就是所谓的负相关，但是，这片森林火灾频发的原因可能是闪电雷击，这样降雨量这个解释变量可能就不是常识中的负相关的关系了。</p>
 <p>因此，我们除了验证解释变量的系数与先验知识是否相符外，还有继续结合其他项检查继续诊断，从而得出更可靠的结论。</p>
 <br>
@@ -318,7 +115,7 @@
 
 
 <h2 id="Check-2-解释变量对模型有帮助否？"><a href="#Check-2-解释变量对模型有帮助否？" class="headerlink" title="Check #2  解释变量对模型有帮助否？"></a>Check #2  解释变量对模型有帮助否？</h2><p>解释变量对模型有无帮助说的就是解释变量是否有显著性，同样我们可以从 OLS 工具的汇总报表中得出些结论。</p>
-<p><img data-src="/images/blogImg/RegressionAnalysisResult_Check2.png"></p>
+<p><img loading="lazy" src="/images/blogImg/RegressionAnalysisResult_Check2.png"></p>
 <p>那如何了解这些解释变量是否有<strong>显著性</strong>呢？</p>
 <p>OLS 工具除了对模型中的每个解释变量计算一个系数外，还执行统计检验以确定这些解释变量是否对模型有所帮助。</p>
 <p>如果解释变量的系数为零（或非常接近零），我们认为这个解释变量对模型没有帮助，统计检验就用来计算系数为零的概率。如果统计检验返回一个小概率值（p 值），则表示系数为零的概率很小。如果概率小于 0.05，OLS 汇总报告上 <strong>概率（Probability）</strong> 旁边的一个 <strong>星号（*）</strong> 表示相关解释变量对模型非常重要。换句话说，其系数在 95% 置信度上具有统计显著性。</p>
@@ -330,7 +127,7 @@
 <br>
 
 <h2 id="Check-3-残差是否有空间聚类？"><a href="#Check-3-残差是否有空间聚类？" class="headerlink" title="Check #3  残差是否有空间聚类？"></a>Check #3  残差是否有空间聚类？</h2><p>残差在空间上应该是随机分布的，而不应该出现聚类。这项检查我们可以使用 <strong>空间自相关工具（Spatial Autocorrelation Tool）</strong>工具进行检查。</p>
-<p><img data-src="/images/blogImg/RegressionAnalysisResult_Check3.png"></p>
+<p><img loading="lazy" src="/images/blogImg/RegressionAnalysisResult_Check3.png"></p>
 <br>
 
 
@@ -339,24 +136,24 @@
 <h2 id="Check-4-模型是否出现了倾向性？"><a href="#Check-4-模型是否出现了倾向性？" class="headerlink" title="Check #4  模型是否出现了倾向性？"></a>Check #4  模型是否出现了倾向性？</h2><p>我们以前听过政治老师说过，不要戴着“有色眼镜”看人！也可能是历史老师？这不重要。。同样，回归分析模型中，也不要带有“成见”，不能具有倾向性，否则，这不是个客观合理的模型。</p>
 <p>我们都知道正态分布是个极好的分布模式，如果我们正确的构建了回归分析模型，那么模型的残差会符合完美的正态分布，其图形为钟形曲线。</p>
 <p>当模型出现偏差时，可能我们看到的图形也是诡异的，这样我们就无法完全信任所预测的结果。</p>
-<p><img data-src="/images/blogImg/RegressionAnalysisResult_Check4.png"></p>
+<p><img loading="lazy" src="/images/blogImg/RegressionAnalysisResult_Check4.png"></p>
 <br>
 
 
 <p><strong>如何检验呢？</strong></p>
 <p>在 OLS 汇总报告中，有一个具有统计显著性的 Jarque-Bera 诊断表示模型是否出现偏差。如下图中是没有偏差的模型，如果有偏差，在篮框中会出现星号。</p>
-<p><img data-src="/images/blogImg/RegressionAnalysisResult_Check4JBS.png"></p>
+<p><img loading="lazy" src="/images/blogImg/RegressionAnalysisResult_Check4JBS.png"></p>
 <p>因此，判断自己的模型没有偏差的最直观的方法就是：<strong>Jarque-Bera 诊断中没有星号</strong>。</p>
 <br>
 
 
 <p><strong>解决偏差！</strong></p>
 <p>为了解决模型偏差，最好为所有模型变量创建一个<strong>散点图矩阵</strong>。因变量和一个解释变量之间存在非线性关系，这是出现模型偏差的常见原因。这些在散点图矩阵中看起来像一条曲线。</p>
-<p><img data-src="/images/blogImg/RegressionAnalysisResult_Check4Scatter.png"></p>
+<p><img loading="lazy" src="/images/blogImg/RegressionAnalysisResult_Check4Scatter.png"></p>
 <p>OLS 是一种线性回归方法，假设您正在建模的关系是线性关系。如果不是，可尝试变换您的变量，以查看这样做是否可创建出线性更明显的关系。常见变换包括对数变换和指数变换。</p>
-<p><img data-src="/images/blogImg/RegressionAnalysisResult_Check4Transform.png"></p>
+<p><img loading="lazy" src="/images/blogImg/RegressionAnalysisResult_Check4Transform.png"></p>
 <p>另外，散点矩阵图还可以显示出数据异常值。要了解一个异常值是否正在影响您的模型，请尝试在含有和不含有异常值的情况下分别运行 OLS，从而了解异常值对模型性能的更改程度，以及移除异常值是否会校正模型偏差。</p>
-<p><img data-src="/images/blogImg/RegressionAnalysisResult_Check4Outlier.png"></p>
+<p><img loading="lazy" src="/images/blogImg/RegressionAnalysisResult_Check4Outlier.png"></p>
 <br>
 
 
@@ -366,7 +163,7 @@
 <h2 id="Check-5-解释变量中存在冗余吗？"><a href="#Check-5-解释变量中存在冗余吗？" class="headerlink" title="Check #5  解释变量中存在冗余吗？"></a>Check #5  解释变量中存在冗余吗？</h2><p>在我们建模的过程中，应尽量去选择表示各个不同方面的解释变量，也就是尽量避免传达相同或相似信息的解释变量。要清楚，引入了冗余变量的模型是不足以信任的。</p>
 <p>那么问题来了，<strong>如何判断是否存在冗余解释变量？</strong></p>
 <p>OLS工具会为每个变量计算膨胀因子（Variance Inflation Factor，VIF），VIF 值是对变量冗余度的一种度量，可辅助决定在不削弱模型解释能力的情况下可从中移除哪些变量。根据经验，<strong>VIF 值超过 <em>7.5</em> 就有问题</strong>。如果有两个或更多解释变量的 VIF 值超过了 7.5，应该一次移除其中一个变量并重新运行 OLS，直到冗余消失。记住，不要全部移除掉哦！</p>
-<p><img data-src="/images/blogImg/RegressionAnalysisResult_Check5.png"></p>
+<p><img loading="lazy" src="/images/blogImg/RegressionAnalysisResult_Check5.png"></p>
 <br>
 
 
@@ -375,7 +172,7 @@
 
 
 <h2 id="Check-6-评估模型的性能"><a href="#Check-6-评估模型的性能" class="headerlink" title="Check #6  评估模型的性能"></a>Check #6  评估模型的性能</h2><p>最后需要做的是，评估模型的性能。 <strong>矫正R<sup>2</sup>值</strong> 是评估解释变量对因变量建模的重要度量。</p>
-<p><img data-src="/images/blogImg/RegressionAnalysisResult_Check6.png"></p>
+<p><img loading="lazy" src="/images/blogImg/RegressionAnalysisResult_Check6.png"></p>
 <p>这项检查应该放到<strong>最后</strong>。一旦我们通过了前面的所有检验，接下来就可以进行评估矫正R<sup>2</sup>值。</p>
 <p>R<sup>2</sup>值的范围介于 0 和 1 之间，以百分比形式表示。假设正在为犯罪率建模，并找到一个通过之前所有五项检查的模型，其校正 R<sup>2</sup> 值为 0.65。这样就可以了解到模型中的解释变量说明犯罪率是 65%（更技术一些来说就是，模型解释了犯罪率因变量中 65% 的变化量）。在有些科学领域，能够解释复杂现象的 23% 就会让人兴奋不已。在其他领域，一个R<sup>2</sup>值可能需要更靠近 80% 或 90% 才能引起别人的注意。不管采用哪一种方式，校正 R2 值都会帮我们判断自己模型的性能。</p>
 <p>另一项辅助评估模型性能的重要诊断是修正的 Akaike 信息准则 &#x2F;Akaike’s information criterion (AICc)。AICc 值是用于比较多个模型的一项有用度量。例如，可能希望尝试用几组不同的解释变量为学生的分数建模。在一个模型中仅使用人口统计变量，而在另一个模型选择有关学校和教室的变量，如每位学生的支出和师生比。只要所有进行比较的模型的因变量（在本示例中为学生测试分数）相同，我们就可以使用来自每个模型的 AICc 值确定哪一个的表现更好。<strong>模型的 AICc 值越小，越适合观测的数据。</strong></p>
@@ -383,123 +180,79 @@
 
 
 <p>有关回归分析结果诊断就说这么多了，希望看起来不是那么枯燥无味……</p>
-
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-          <div class="post-tags">
-              <a href="/tags/Geoprocessing/" rel="tag"><i class="fa fa-tag"></i> Geoprocessing</a>
-              <a href="/tags/Spatial-Statistics/" rel="tag"><i class="fa fa-tag"></i> Spatial Statistics</a>
-          </div>
-
-        
-  <div class="social-like a2a_kit a2a_kit_size_32 a2a_default_style">
-    <a class="a2a_dd" target="_blank" rel="noopener" href="https://www.addtoany.com/share"></a>
-      <a class="a2a_button_x"></a>
-      <a class="a2a_button_linkedin"></a>
-      <a class="a2a_button_facebook"></a>
-      <a class="a2a_button_wechat"></a>
-      <a class="a2a_button_sina_weibo"></a>
-      <a class="a2a_button_pinterest"></a>
-      <a class="a2a_button_email"></a>
-      <a class="a2a_button_copy_link"></a>
-  </div>
-
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/2015/03/20/RegressionAnalysis/" rel="prev" title="空间统计（四）回归分析探索">
-                  <i class="fa fa-angle-left"></i> 空间统计（四）回归分析探索
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/2015/04/01/ArcGISEditorforOSM103xDesktop/" rel="next" title="ArcGIS Editor for OSM, 10.3.x Desktop">
-                  ArcGIS Editor for OSM, 10.3.x Desktop <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
-    </footer>
-  </article>
 </div>
-
-
-
-
-
+  <footer class="post-footer" lang="en">
+    
+    <div class="post-tags"><a href="/tags/Geoprocessing/" rel="tag">Geoprocessing</a><a href="/tags/Spatial-Statistics/" rel="tag">Spatial Statistics</a></div>
+    
+    
+    <div class="share a2a_kit a2a_kit_size_32 a2a_default_style"><a class="a2a_dd" target="_blank" rel="noopener" href="https://www.addtoany.com/share"></a><a class="a2a_button_x"></a><a class="a2a_button_linkedin"></a><a class="a2a_button_facebook"></a><a class="a2a_button_wechat"></a><a class="a2a_button_sina_weibo"></a><a class="a2a_button_pinterest"></a><a class="a2a_button_email"></a><a class="a2a_button_copy_link"></a></div>
+    
+    <nav class="post-nav" aria-label="Posts"><a href="/2015/03/20/RegressionAnalysis/" rel="prev" lang="zh-CN">空间统计（四）回归分析探索</a><a href="/2015/04/01/ArcGISEditorforOSM103xDesktop/" rel="next">ArcGIS Editor for OSM, 10.3.x Desktop</a></nav>
+  </footer>
+</article>
 
     
-  <div class="comments" id="disqus_thread">
-    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
-  </div>
-  
-</div>
+    
+    <section class="comments" id="comments" aria-label="Disqus" lang="en">
+      <button type="button" aria-expanded="false" aria-controls="disqus_thread" hidden class="comments-line"><span class="disqus-comment-count" data-disqus-identifier="2015/03/31/RegressionAnalysisResult/">Disqus</span></button>
+      <p class="comments-status" role="status"></p>
+      <div id="disqus_thread" hidden></div>
+      <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+    </section>
+
+    
   </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 2012 – 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class=""></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">Xiaoyan MU</span>
-  </div>
-  <div class="powered-by">Powered by <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZy9tdXNlLw==">NexT.Muse</span>
-  </div>
-
+  <footer class="colophon" lang="en">
+    <div class="colophon-author">
+      <img src="/images/avatar.gif" alt="" width="56" height="56">
+      <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
+    <nav aria-label="Site">
+      <a href="/archives/">213 posts</a>
+      <a href="/categories/">3 categories</a>
+      <a href="/tags/">57 tags</a>
+      <a href="/schedule/">Schedule</a>
+      <a href="/app/">Apps</a>
+      
+    </nav>
+    <nav aria-label="Elsewhere">
+      <a target="_blank" rel="noopener" href="https://github.com/kikitamoon">GitHub</a>
+      <a href="mailto:kikita.map@outlook.com">E-Mail</a>
+      <a target="_blank" rel="noopener" href="https://twitter.com/kikitamoon">Twitter</a>
+      <a target="_blank" rel="noopener" href="https://www.facebook.com/kikitamoon">FB Page</a>
+      <a target="_blank" rel="noopener" href="https://youtube.com/kikitayan">YouTube</a>
+      
+    </nav>
+    <p class="credits">&copy; 2012 – 2026 Xiaoyan MU<br>Powered by <a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a></p>
   </footer>
 
-  
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
+  <div class="reading-tools" lang="en">
+    <button id="bookmark" type="button" aria-label="Bookmark this position" title="Bookmark this position">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16l-5.5 4.5z"/></svg>
+    </button>
+    <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4.5M5.5 11L12 4.5l6.5 6.5"/></svg>
+    </button>
   </div>
-  <div class="sidebar-dimmer"></div>
-  <div class="back-to-top" role="button" aria-label="Back to top">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
-  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
 
-  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL2tpa2l0YW1vb24=" title="Follow me on GitHub" aria-label="Follow me on GitHub"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+  <dialog id="search" lang="zh-CN" aria-label="搜索文章 / Search">
+    <div role="search">
+      <input type="search" autofocus aria-label="搜索标题和正文" placeholder="搜索标题和正文">
+      <button id="clear-search" type="button">清空</button>
+      <button id="close-search" type="button">关闭</button>
+    </div>
+    <div role="status"></div>
+    <ul></ul>
+  </dialog>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-
-
+  <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/03/31/RegressionAnalysisResult/","identifier":"2015/03/31/RegressionAnalysisResult/","title":"空间统计（五）诊断回归分析结果"}</script>
+  <script src="/notebook/js/comments.js?v=02fb6a3f" defer></script>
+  <script src="/notebook/js/notebook.js?v=1d23e9f5" defer></script>
+  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
+  <script src="/notebook/js/share.js?v=617fd781" defer></script>
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous"></script>
-<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/sidebar.js"></script><script src="/js/next-boot.js"></script><script src="/js/bookmark.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.4.1/search.js" integrity="sha256-1kfA5uHPf65M5cphT2dvymhkuyHPQp5A53EGZOnOLmc=" crossorigin="anonymous"></script>
-<script src="/js/third-party/search/local-search.js"></script>
-
-
-
-
-  <script src="/js/third-party/fancybox.js"></script>
-
-
-  <script src="/js/third-party/addtoany.js"></script>
-
-  
-
-
-
-
-<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"kikitamap","count":true,"i18n":{"disqus":"disqus"}}</script>
-<script src="/js/third-party/comments/disqus.js"></script>
 
 </body>
 </html>

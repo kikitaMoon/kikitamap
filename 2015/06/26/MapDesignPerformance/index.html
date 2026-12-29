@@ -1,31 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>ArcGIS地图设计性能优化 | kikita &amp; Maps</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
   <link rel="mask-icon" href="/images/logo.svg" color="#222">
-  <link rel="manifest" href="/image/manifest.json">
+  <link rel="manifest" href="/images/manifest.json">
   <meta name="google-site-verification" content="D7-VIdezAZxRhdHLyeHi4PbgNGtvMEITdfvlHsTzq40">
   <meta name="msvalidate.01" content="269e6924d5038746f000dbb6ca5057d4">
   <meta name="yandex-verification" content="c1d44182f015562a">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha256-5eIC48iZUHmSlSUz9XtjRyK2mzQkHScZY1WdMaoz74E=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"kikitamap.com","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.21.1","exturl":true,"sidebar":{"position":"right","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"copycode":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":5,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
-
-    <meta name="description" content="制作一幅较高性能的地图检查如下方面是否注意到了 ？      1 内容组织：     · 空间参考&#x2F;Spatial Reference在ArcMap中配置地图文档，要尽可能将所有数据与数据框使用相同的空间参考，特别是编辑或创建要提供服务的数据的时候。虽然ArcMap可以进行动态投影，但是这样做可以避免动态投影计算所造成的性能损耗。 对于不同空间参考的数据，可以使用工具 Project 进">
+  
+  <meta name="description" content="制作一幅较高性能的地图检查如下方面是否注意到了 ？      1 内容组织：     · 空间参考&#x2F;Spatial Reference在ArcMap中配置地图文档，要尽可能将所有数据与数据框使用相同的空间参考，特别是编辑或创建要提供服务的数据的时候。虽然ArcMap可以进行动态投影，但是这样做可以避免动态投影计算所造成的性能损耗。 对于不同空间参考的数据，可以使用工具 Project 进">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ArcGIS地图设计性能优化">
 <meta property="og:url" content="https://kikitamap.com/2015/06/26/MapDesignPerformance/index.html">
@@ -37,250 +28,56 @@
 <meta property="article:author" content="Xiaoyan MU">
 <meta property="article:tag" content="Mapping">
 <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://kikitamap.com/2015/06/26/MapDesignPerformance/">
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
+  <link rel="stylesheet" href="/notebook/css/tokens.css?v=6afcd6bb">
+  <link rel="stylesheet" href="/notebook/css/base.css?v=cb271293">
+  <link rel="stylesheet" href="/notebook/css/lists.css?v=ea272b69">
+  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
+  <link rel="stylesheet" href="/notebook/css/pages.css?v=e3c8af15">
+  <style>:root{--ink:#20282b}@media (prefers-color-scheme:dark){:root{--ink:#d9ddd8}}</style>
 
-
-<link rel="canonical" href="https://kikitamap.com/2015/06/26/MapDesignPerformance/">
-
-
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://kikitamap.com/2015/06/26/MapDesignPerformance/","path":"2015/06/26/MapDesignPerformance/","title":"ArcGIS地图设计性能优化"}</script>
-
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>ArcGIS地图设计性能优化 | kikita & Maps</title>
-  
-
-
-
-
-
-
-
-
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
-
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
-
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="Toggle navigation bar" role="button">
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">kikita & Maps</p>
-      <i class="logo-line"></i>
-    </a>
-      <p class="site-subtitle" itemprop="description">GIS,spatial and artificial intellegence learning and share</p>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger" aria-label="Search" role="button">
-        <i class="fa fa-search fa-fw fa-lg"></i>
-    </div>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li><li class="menu-item menu-item-schedule"><a href="/schedule/" rel="section"><i class="fa fa-calendar fa-fw"></i>Schedule</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-en"><a href="/en/" rel="section"><i class="fa fa-globe fa-fw"></i>EN</a></li><li class="menu-item menu-item-apps"><a href="/app/" rel="section"><i class="fa fa-th-large fa-fw"></i>Apps</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  <div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="Searching..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</header>
-        
-  
-  <aside class="sidebar">
-
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          Table of Contents
-        </li>
-        <li class="sidebar-nav-overview">
-          Overview
-        </li>
-      </ul>
-
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E5%86%85%E5%AE%B9%E7%BB%84%E7%BB%87%EF%BC%9A"><span class="nav-text">1 内容组织：</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E7%A9%BA%E9%97%B4%E5%8F%82%E8%80%83-Spatial-Reference"><span class="nav-text">· 空间参考&#x2F;Spatial Reference</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E8%BF%9E%E6%8E%A5%E4%B8%8E%E5%85%B3%E8%81%94-Join-Relate"><span class="nav-text">· 连接与关联&#x2F;Join &amp; Relate</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E7%B4%A2%E5%BC%95-Index"><span class="nav-text">· 索引&#x2F;Index</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E6%95%B0%E6%8D%AE%E7%AE%80%E5%8C%96-Data-Simplification"><span class="nav-text">· 数据简化&#x2F;Data Simplification</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E5%BA%95%E5%9B%BE%E5%9B%BE%E5%B1%82-Basemap"><span class="nav-text">· 底图图层&#x2F;Basemap</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E9%9A%90%E8%97%8F%E5%9B%BE%E5%B1%82%E6%88%96%E8%A6%81%E7%B4%A0"><span class="nav-text">· 隐藏图层或要素</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E8%A6%81%E7%B4%A0%E7%BC%93%E5%AD%98-Feature-Cache"><span class="nav-text">· 要素缓存&#x2F;Feature Cache</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E6%A0%85%E6%A0%BC%E6%95%B0%E6%8D%AE%E9%87%91%E5%AD%97%E5%A1%94-Pyramid"><span class="nav-text">· 栅格数据金字塔&#x2F;Pyramid</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E5%B8%83%E5%B1%80%E8%A7%86%E5%9B%BE-Layout"><span class="nav-text">· 布局视图&#x2F;Layout</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E5%9C%B0%E5%9B%BE%E7%AC%A6%E5%8F%B7"><span class="nav-text">2 地图符号</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E6%A0%87%E8%AE%B0%E7%AC%A6%E5%8F%B7-Marker-Symbol"><span class="nav-text">· 标记符号&#x2F;Marker Symbol</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E7%BA%BF%E7%AC%A6%E5%8F%B7-Line-Symbol"><span class="nav-text">· 线符号&#x2F;Line Symbol</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E9%9D%A2%E7%AC%A6%E5%8F%B7-Fill-Symbol"><span class="nav-text">· 面符号&#x2F;Fill Symbol</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%9C%B0%E5%9B%BE%E6%96%87%E6%9C%AC"><span class="nav-text">3 地图文本</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E9%80%9A%E7%94%A8"><span class="nav-text">· 通用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E6%A0%87%E6%B3%A8"><span class="nav-text">· 标注</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E6%B3%A8%E8%AE%B0"><span class="nav-text">· 注记</span></a></li></ol></li></ol></div>
-        </div>
-        <!--/noindex-->
-
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="Xiaoyan MU"
-      src="/images/avatar.gif">
-  <p class="site-author-name" itemprop="name">Xiaoyan MU</p>
-  <div class="site-description" itemprop="description">kikita's Blog | For Tech and Fun</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">213</span>
-          <span class="site-state-item-name">posts</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">3</span>
-        <span class="site-state-item-name">categories</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-          <a href="/tags/">
-        <span class="site-state-item-count">57</span>
-        <span class="site-state-item-name">tags</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL2tpa2l0YW1vb24=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;kikitamoon"><i class="fab fa-github fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="bWFpbHRvOmtpa2l0YS5tYXBAb3V0bG9vay5jb20=" title="E-Mail → mailto:kikita.map@outlook.com"><i class="fa fa-envelope fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly90d2l0dGVyLmNvbS9raWtpdGFtb29u" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;kikitamoon"><i class="fab fa-twitter fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL2tpa2l0YW1vb24=" title="FB Page → https:&#x2F;&#x2F;www.facebook.com&#x2F;kikitamoon"><i class="fab fa-facebook fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly95b3V0dWJlLmNvbS9raWtpdGF5YW4=" title="YouTube → https:&#x2F;&#x2F;youtube.com&#x2F;kikitayan"><i class="fab fa-youtube fa-fw"></i></span>
-      </span>
-  </div>
-
-        </div>
-      </div>
-    </div>
-
+<body class="post-page">
+  <a class="skip" href="#content" lang="en">Skip to content</a>
+  <header class="masthead">
+    <a class="site-name" href="/">KikitaMap</a>
+    <nav aria-label="Main" lang="en"><a href="/">Home</a><a href="/categories/">Categories</a><a href="/archives/">Archive</a><a href="/about/">About</a><a href="/en/">EN</a></nav>
     
-  </aside>
+    <button id="open-search" type="button" aria-label="搜索文章 / Search" aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/></svg>
+    </button>
+    
+  </header>
 
-
-    </div>
-
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
-    <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/06/26/MapDesignPerformance/">
-
+  <main id="content">
+    <div class="ink-line" aria-hidden="true"><i></i></div>
+    
+<article class="post" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/06/26/MapDesignPerformance/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
       <meta itemprop="name" content="Xiaoyan MU">
     </span>
-
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita & Maps">
-      <meta itemprop="description" content="kikita's Blog | For Tech and Fun">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
     </span>
 
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="ArcGIS地图设计性能优化 | kikita & Maps">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          ArcGIS地图设计性能优化
-        </h1>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2015-06-26 13:00:00" itemprop="dateCreated datePublished" datetime="2015-06-26T13:00:00+08:00">2015-06-26</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">In</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Tech-Notes/" itemprop="url" rel="index"><span itemprop="name">Tech Notes</span></a>
-        </span>
-    </span>
+  <h1 class="post-title" itemprop="name headline">ArcGIS地图设计性能优化</h1>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2015-06-26 13:00:00" itemprop="dateCreated datePublished" datetime="2015-06-26T13:00:00+08:00">2015.06.26</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2015/06/26/MapDesignPerformance/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2015/06/26/MapDesignPerformance/">Disqus</span></a>
+  </div>
 
   
+  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E5%86%85%E5%AE%B9%E7%BB%84%E7%BB%87%EF%BC%9A"><span class="nav-text">1 内容组织：</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E7%A9%BA%E9%97%B4%E5%8F%82%E8%80%83-Spatial-Reference"><span class="nav-text">· 空间参考&#x2F;Spatial Reference</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E8%BF%9E%E6%8E%A5%E4%B8%8E%E5%85%B3%E8%81%94-Join-Relate"><span class="nav-text">· 连接与关联&#x2F;Join &amp; Relate</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E7%B4%A2%E5%BC%95-Index"><span class="nav-text">· 索引&#x2F;Index</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E6%95%B0%E6%8D%AE%E7%AE%80%E5%8C%96-Data-Simplification"><span class="nav-text">· 数据简化&#x2F;Data Simplification</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E5%BA%95%E5%9B%BE%E5%9B%BE%E5%B1%82-Basemap"><span class="nav-text">· 底图图层&#x2F;Basemap</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E9%9A%90%E8%97%8F%E5%9B%BE%E5%B1%82%E6%88%96%E8%A6%81%E7%B4%A0"><span class="nav-text">· 隐藏图层或要素</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E8%A6%81%E7%B4%A0%E7%BC%93%E5%AD%98-Feature-Cache"><span class="nav-text">· 要素缓存&#x2F;Feature Cache</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E6%A0%85%E6%A0%BC%E6%95%B0%E6%8D%AE%E9%87%91%E5%AD%97%E5%A1%94-Pyramid"><span class="nav-text">· 栅格数据金字塔&#x2F;Pyramid</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E5%B8%83%E5%B1%80%E8%A7%86%E5%9B%BE-Layout"><span class="nav-text">· 布局视图&#x2F;Layout</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E5%9C%B0%E5%9B%BE%E7%AC%A6%E5%8F%B7"><span class="nav-text">2 地图符号</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E6%A0%87%E8%AE%B0%E7%AC%A6%E5%8F%B7-Marker-Symbol"><span class="nav-text">· 标记符号&#x2F;Marker Symbol</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E7%BA%BF%E7%AC%A6%E5%8F%B7-Line-Symbol"><span class="nav-text">· 线符号&#x2F;Line Symbol</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E9%9D%A2%E7%AC%A6%E5%8F%B7-Fill-Symbol"><span class="nav-text">· 面符号&#x2F;Fill Symbol</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%9C%B0%E5%9B%BE%E6%96%87%E6%9C%AC"><span class="nav-text">3 地图文本</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E9%80%9A%E7%94%A8"><span class="nav-text">· 通用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E6%A0%87%E6%B3%A8"><span class="nav-text">· 标注</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7-%E6%B3%A8%E8%AE%B0"><span class="nav-text">· 注记</span></a></li></ol></li></ol></nav></details>
   
-  <span class="post-meta-item">
-    
-      <span class="post-meta-item-icon">
-        <i class="far fa-comment"></i>
-      </span>
-      <span class="post-meta-item-text">Disqus: </span>
-    
-    <a title="disqus" href="/2015/06/26/MapDesignPerformance/#disqus_thread" itemprop="discussionUrl">
-      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2015/06/26/MapDesignPerformance/" itemprop="commentCount"></span>
-    </a>
-  </span>
-  
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody"><p>制作一幅较高性能的地图检查如下方面是否注意到了 ？</p>
+  <div class="post-body" itemprop="articleBody"><p>制作一幅较高性能的地图检查如下方面是否注意到了 ？</p>
 <br>
 
 <br>
@@ -293,14 +90,14 @@
 
 <h2 id="·-空间参考-Spatial-Reference"><a href="#·-空间参考-Spatial-Reference" class="headerlink" title="· 空间参考&#x2F;Spatial Reference"></a>· 空间参考&#x2F;Spatial Reference</h2><p>在ArcMap中配置地图文档，要尽可能将所有数据与数据框使用相同的空间参考，特别是编辑或创建要提供服务的数据的时候。虽然ArcMap可以进行动态投影，但是这样做可以避免动态投影计算所造成的性能损耗。</p>
 <p>对于不同空间参考的数据，可以使用工具 Project 进行转换。</p>
-<h2 id="·-连接与关联-Join-Relate"><a href="#·-连接与关联-Join-Relate" class="headerlink" title="· 连接与关联&#x2F;Join &amp; Relate"></a>· 连接与关联&#x2F;Join &amp; Relate</h2><p>我们有时会通过Join表中的字段进行标注或符号化，也可能会通过Relate操作来执行查询等。然而，通过连接和关联访问数据可能会降低性能，需要执行额外的工作来维护连接。</p>
+<h2 id="·-连接与关联-Join-Relate"><a href="#·-连接与关联-Join-Relate" class="headerlink" title="· 连接与关联&#x2F;Join &amp; Relate"></a>· 连接与关联&#x2F;Join &amp; Relate</h2><p>我们有时会通过Join表中的字段进行标注或符号化，也可能会通过Relate操作来执行查询等。然而，通过连接和关联访问数据可能会降低性能，需要执行额外的工作来维护连接。</p><span id="more"></span>
 <p>对于需要使用Join过来的字段内容，可以考虑导出数据，获得包含连接字段的新要素类。</p>
 <h2 id="·-索引-Index"><a href="#·-索引-Index" class="headerlink" title="· 索引&#x2F;Index"></a>· 索引&#x2F;Index</h2><p>这里说的索引包含空间索引和属性索引。空间索引在大多数情况下，ArcGIS 都会自动维护。如果遇到没有自动更新的情况，可以手动更新创建；如果数据源允许使用索引，则应为所有查询字段或渲染字段建立索引。</p>
 <p>有关创建删除索引，ArcToolbox有个工具箱 Index可以找到需要的工具。</p>
 <h2 id="·-数据简化-Data-Simplification"><a href="#·-数据简化-Data-Simplification" class="headerlink" title="· 数据简化&#x2F;Data Simplification"></a>· 数据简化&#x2F;Data Simplification</h2><p>如果需要使用小比例尺出图，无需展示非常详细细节，那就可以考虑简化、概化数据。如果将图层简化为具有更少的折点和线段，图层在小比例下将绘制得更快并且差别不大。此外，简化的数据可以提高查询和识别操作的性能。</p>
 <p>需要的工具在工具箱也可以找到，例如：Simplify Polyline、Simplify Polygon。</p>
 <h2 id="·-底图图层-Basemap"><a href="#·-底图图层-Basemap" class="headerlink" title="· 底图图层&#x2F;Basemap"></a>· 底图图层&#x2F;Basemap</h2><p>使用底图图层以优化绘制性能，底图图层支持本地硬盘缓存。我们可以把不经常更新的数据作为底图图层，例如衬托在业务数据下的数据图层、影像数据图层等。</p>
-<p>如何配置地图图层不啰嗦，点这里看<span class="exturl" data-url="aHR0cDovL2Rlc2t0b3AuYXJjZ2lzLmNvbS96aC1jbi9kZXNrdG9wL2xhdGVzdC9tYXAvd29ya2luZy13aXRoLWxheWVycy93b3JraW5nLXdpdGgtYmFzZW1hcC1sYXllcnMuaHRt">帮助<i class="fa fa-external-link-alt"></i></span></p>
+<p>如何配置地图图层不啰嗦，点这里看<a target="_blank" rel="noopener" href="http://desktop.arcgis.com/zh-cn/desktop/latest/map/working-with-layers/working-with-basemap-layers.htm">帮助</a></p>
 <h2 id="·-隐藏图层或要素"><a href="#·-隐藏图层或要素" class="headerlink" title="· 隐藏图层或要素"></a>· 隐藏图层或要素</h2><p>通过设置图层属性中的可见比例尺范围（Scale Range）和定义查询（Query Defination）来避免绘制不必要的图层或者要素。</p>
 <h2 id="·-要素缓存-Feature-Cache"><a href="#·-要素缓存-Feature-Cache" class="headerlink" title="· 要素缓存&#x2F;Feature Cache"></a>· 要素缓存&#x2F;Feature Cache</h2><p>ArcMap 要素缓存可以将 ArcMap 当前地图显示中的要素临时存储到本地计算机的内存中。由于从本地内存中检索要素是一个非常快的操作，因此使用要素缓存通常可以提高性能。例如：绘制较大或复杂的数据集；标注、编辑和选择要素；为地图上的多个图层检索相同的要素；使用定义查询来绘制要素。</p>
 <h2 id="·-栅格数据金字塔-Pyramid"><a href="#·-栅格数据金字塔-Pyramid" class="headerlink" title="· 栅格数据金字塔&#x2F;Pyramid"></a>· 栅格数据金字塔&#x2F;Pyramid</h2><p>改善和缩短显示大型栅格数据集时间的最好方法是创建金字塔，目的在于提高显示速度及降低 CPU 使用率。ArcMap 使用合适的分辨率等级来快速绘制整个数据集。如果不使用金字塔，则必须从磁盘中读取整个数据集，然后将其重采样为更精细的大小。对于镶嵌数据集需要创建概视图（Overview）。</p>
@@ -362,122 +159,78 @@
 <h2 id="·-注记"><a href="#·-注记" class="headerlink" title="· 注记"></a><strong>· 注记</strong></h2><p>使用 ArcMap 创建注记时，可以存储在地图文档的注记组中，或存储在Geodatabase的注记要素类中。</p>
 <p>一般情况下，应该将注记存储在地理数据库中，因为相比地图文档注记，ArcMap 可以更快地访问和显示地理数据库注记。这是推荐的方式。</p>
 <p>如果要创建一张地图并且注记文本只应用到当前地图上，那么可以将文本存储到地图文档的一个或多个注记组中。这种情况很少。如果删除了地图，则该注记也被删除，因为其存储在地图文档中。另外，每个添加到注记组的注记都会增大地图文档文件 (.mxd) 的大小。</p>
-
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-          <div class="post-tags">
-              <a href="/tags/Mapping/" rel="tag"><i class="fa fa-tag"></i> Mapping</a>
-          </div>
-
-        
-  <div class="social-like a2a_kit a2a_kit_size_32 a2a_default_style">
-    <a class="a2a_dd" target="_blank" rel="noopener" href="https://www.addtoany.com/share"></a>
-      <a class="a2a_button_x"></a>
-      <a class="a2a_button_linkedin"></a>
-      <a class="a2a_button_facebook"></a>
-      <a class="a2a_button_wechat"></a>
-      <a class="a2a_button_sina_weibo"></a>
-      <a class="a2a_button_pinterest"></a>
-      <a class="a2a_button_email"></a>
-      <a class="a2a_button_copy_link"></a>
-  </div>
-
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/2015/06/10/DeployAGSLMonLinux/" rel="prev" title="在Linux上安装ArcGIS许可管理器备忘录">
-                  <i class="fa fa-angle-left"></i> 在Linux上安装ArcGIS许可管理器备忘录
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/2015/07/07/PythonList/" rel="next" title="Python列表常用操作">
-                  Python列表常用操作 <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
-    </footer>
-  </article>
 </div>
-
-
-
-
-
+  <footer class="post-footer" lang="en">
+    
+    <div class="post-tags"><a href="/tags/Mapping/" rel="tag">Mapping</a></div>
+    
+    
+    <div class="share a2a_kit a2a_kit_size_32 a2a_default_style"><a class="a2a_dd" target="_blank" rel="noopener" href="https://www.addtoany.com/share"></a><a class="a2a_button_x"></a><a class="a2a_button_linkedin"></a><a class="a2a_button_facebook"></a><a class="a2a_button_wechat"></a><a class="a2a_button_sina_weibo"></a><a class="a2a_button_pinterest"></a><a class="a2a_button_email"></a><a class="a2a_button_copy_link"></a></div>
+    
+    <nav class="post-nav" aria-label="Posts"><a href="/2015/06/10/DeployAGSLMonLinux/" rel="prev" lang="zh-CN">在Linux上安装ArcGIS许可管理器备忘录</a><a href="/2015/07/07/PythonList/" rel="next" lang="zh-CN">Python列表常用操作</a></nav>
+  </footer>
+</article>
 
     
-  <div class="comments" id="disqus_thread">
-    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
-  </div>
-  
-</div>
+    
+    <section class="comments" id="comments" aria-label="Disqus" lang="en">
+      <button type="button" aria-expanded="false" aria-controls="disqus_thread" hidden class="comments-line"><span class="disqus-comment-count" data-disqus-identifier="2015/06/26/MapDesignPerformance/">Disqus</span></button>
+      <p class="comments-status" role="status"></p>
+      <div id="disqus_thread" hidden></div>
+      <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+    </section>
+
+    
   </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 2012 – 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class=""></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">Xiaoyan MU</span>
-  </div>
-  <div class="powered-by">Powered by <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZy9tdXNlLw==">NexT.Muse</span>
-  </div>
-
+  <footer class="colophon" lang="en">
+    <div class="colophon-author">
+      <img src="/images/avatar.gif" alt="" width="56" height="56">
+      <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
+    <nav aria-label="Site">
+      <a href="/archives/">213 posts</a>
+      <a href="/categories/">3 categories</a>
+      <a href="/tags/">57 tags</a>
+      <a href="/schedule/">Schedule</a>
+      <a href="/app/">Apps</a>
+      
+    </nav>
+    <nav aria-label="Elsewhere">
+      <a target="_blank" rel="noopener" href="https://github.com/kikitamoon">GitHub</a>
+      <a href="mailto:kikita.map@outlook.com">E-Mail</a>
+      <a target="_blank" rel="noopener" href="https://twitter.com/kikitamoon">Twitter</a>
+      <a target="_blank" rel="noopener" href="https://www.facebook.com/kikitamoon">FB Page</a>
+      <a target="_blank" rel="noopener" href="https://youtube.com/kikitayan">YouTube</a>
+      
+    </nav>
+    <p class="credits">&copy; 2012 – 2026 Xiaoyan MU<br>Powered by <a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a></p>
   </footer>
 
-  
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
+  <div class="reading-tools" lang="en">
+    <button id="bookmark" type="button" aria-label="Bookmark this position" title="Bookmark this position">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16l-5.5 4.5z"/></svg>
+    </button>
+    <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4.5M5.5 11L12 4.5l6.5 6.5"/></svg>
+    </button>
   </div>
-  <div class="sidebar-dimmer"></div>
-  <div class="back-to-top" role="button" aria-label="Back to top">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
-  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
 
-  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL2tpa2l0YW1vb24=" title="Follow me on GitHub" aria-label="Follow me on GitHub"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+  <dialog id="search" lang="zh-CN" aria-label="搜索文章 / Search">
+    <div role="search">
+      <input type="search" autofocus aria-label="搜索标题和正文" placeholder="搜索标题和正文">
+      <button id="clear-search" type="button">清空</button>
+      <button id="close-search" type="button">关闭</button>
+    </div>
+    <div role="status"></div>
+    <ul></ul>
+  </dialog>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-
-
+  <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/06/26/MapDesignPerformance/","identifier":"2015/06/26/MapDesignPerformance/","title":"ArcGIS地图设计性能优化"}</script>
+  <script src="/notebook/js/comments.js?v=02fb6a3f" defer></script>
+  <script src="/notebook/js/notebook.js?v=1d23e9f5" defer></script>
+  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/share.js?v=617fd781" defer></script>
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous"></script>
-<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/sidebar.js"></script><script src="/js/next-boot.js"></script><script src="/js/bookmark.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.4.1/search.js" integrity="sha256-1kfA5uHPf65M5cphT2dvymhkuyHPQp5A53EGZOnOLmc=" crossorigin="anonymous"></script>
-<script src="/js/third-party/search/local-search.js"></script>
-
-
-
-
-  <script src="/js/third-party/fancybox.js"></script>
-
-
-  <script src="/js/third-party/addtoany.js"></script>
-
-  
-
-
-
-
-<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"kikitamap","count":true,"i18n":{"disqus":"disqus"}}</script>
-<script src="/js/third-party/comments/disqus.js"></script>
 
 </body>
 </html>

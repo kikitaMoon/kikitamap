@@ -1,0 +1,133 @@
+*, ::before, ::after { box-sizing: border-box; }
+/* Lining figures: old-style ones look uneven in dates and list numbers beside Chinese. Every element,
+   and !important, because the font shorthand resets this. */
+*, ::before, ::after, ::marker { font-variant-numeric: lining-nums !important; }
+html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--text)/1.9 var(--hand);
+  text-autospace: normal;
+  text-spacing-trim: trim-start;
+  hanging-punctuation: allow-end;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+a { color: inherit; text-decoration: none; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+/* Under the pointer or the keyboard: ink and an underline. */
+:is(a, button, summary):is(:hover, :focus-visible) { color: var(--ink) !important; text-decoration: underline; text-decoration-color: var(--ink) !important; }
+:is(a, button):is(:hover, :focus-visible) > svg { box-shadow: 0 2px var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
+h1, h2, h3, h4, h5, h6, p, ul { margin: 0; }
+h1, h2 { font-weight: 400; }
+h1 { font-size: var(--title); line-height: 1.35; text-wrap: balance; }
+h1:has(wbr), h2:has(wbr) { word-break: keep-all; }
+ul { padding: 0; list-style: none; }
+img { max-width: 100%; height: auto; }
+small { font-size: .8em; color: var(--ink-mid); }
+button { padding: 8px; border: 0; background: none; color: var(--ink-mid); font: var(--small)/1.5 var(--hand); cursor: pointer; }
+button svg { display: block; }
+.skip { position: absolute; top: 8px; left: var(--gutter); z-index: 5; padding: 4px 12px; background: var(--paper); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+.masthead { display: flex; align-items: center; padding: 44px 0 56px; }
+.site-name { margin-right: auto; font-size: 1.5rem; line-height: 1.5; }
+.masthead nav { display: flex; gap: 28px; margin-right: 20px; }
+.masthead nav a { padding: 6px 0; line-height: 1.5; }
+.masthead [aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; }
+#open-search { margin-right: -8px; padding: 12px 8px; color: var(--ink); }
+
+/* The writing keeps the left; notes keep the right; the carpenter's line runs between. */
+main { position: relative; flex: 1; padding-right: calc(var(--margin-note) + var(--margin-gap)); }
+.ink-line { position: absolute; inset: 0 calc(var(--margin-note) + var(--margin-gap) / 2 - 4px) 0 auto; width: 8px; pointer-events: none; }
+.ink-line i { position: sticky; top: 0; display: block; height: min(100vh, 100%); }
+.ink-line i::before, .ink-line i::after { content: ""; position: absolute; inset: 0; }
+.ink-line i::before { left: 3.5px; width: 1px; background: var(--ink-light); }
+.ink-line i::after {
+  background: var(--ink);
+  -webkit-mask: url("../img/ink-line.svg") repeat-y;
+  mask: url("../img/ink-line.svg") repeat-y;
+  clip-path: inset(0 0 calc(100% - var(--read, 1) * 100%) 0);
+}
+.ink-line b { position: absolute; left: -3px; width: 14px; height: 2px; background: var(--ink); }
+
+/* Lists turn this around: the line is an axis on the left, drawn at full length and inked down to where the reader is. */
+.list-page main { padding-right: 0; }
+.timeline, .featured { position: relative; }
+.axis i { position: absolute; inset: 0; height: auto; }
+.timeline > .axis { inset: 0 auto 0 calc(var(--axis) - 4px); }
+
+/* Anything written in the margin beside its line of text. */
+:is(.lead-note, .post-meta, .toc, .collection-note, .year > h2, .edition p, .description) {
+  color: var(--ink-mid);
+  font-size: var(--small);
+  line-height: 1.75;
+}
+
+.reading-tools { position: fixed; z-index: 2; bottom: 20px; left: 50%; width: 100%; max-width: var(--page); display: flex; justify-content: flex-end; pointer-events: none; transform: translateX(-50%); visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+.reading-tools.on { visibility: visible; opacity: 1; }
+.reading-tools button { padding: 12px; background: var(--paper); border-radius: 50%; pointer-events: auto; }
+
+.colophon { margin-top: 112px; padding: 0 0 56px; display: grid; grid-template-columns: minmax(0, 1fr) var(--margin-note); column-gap: var(--margin-gap); row-gap: 12px; align-items: center; font-size: var(--small); line-height: 1.7; color: var(--ink-mid); }
+.colophon-author { display: flex; align-items: center; gap: 16px; color: var(--ink); }
+.colophon-author img { border-radius: 50%; }
+.colophon-author span { color: var(--ink-mid); }
+.colophon nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.colophon a { padding: 5px 0; }
+.credits a { text-decoration: underline; text-decoration-color: var(--ink-light); }
+
+#search { width: min(680px, calc(100vw - 32px)); max-height: 78dvh; margin: 9dvh auto auto; padding: 0 28px 28px; border: 1px solid var(--ink-light); background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
+#search::backdrop { background: rgb(16 24 30 / 45%); }
+#search [role="search"] { position: sticky; top: 0; display: flex; gap: 4px; padding: 16px 0 10px; background: var(--paper); border-bottom: 1.5px solid var(--ink); }
+#search input { flex: 1; min-width: 0; padding: 4px 0; border: 0; outline: 0; background: none; color: inherit; font: 1.25rem/1.6 var(--hand); }
+#search input::placeholder { color: var(--ink-mid); }
+#search input::-webkit-search-cancel-button { display: none; }
+#search [role="status"] { margin: 16px 0 8px; font-size: var(--small); color: var(--ink-mid); }
+#search li a { display: block; padding: 12px 0; line-height: 1.6; }
+#search li time { float: right; margin-left: 16px; font-size: var(--small); color: var(--ink-mid); }
+#search li p { font-size: var(--small); color: var(--ink-mid); }
+mark { background: none; color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+
+.comments { margin-top: 28px; color: var(--ink-mid); font-size: var(--small); line-height: 1.75; scroll-margin-top: 24px; }
+.comments-line { padding: 8px 0; color: inherit; font: inherit; }
+button.comments-line::after { content: " ↓"; content: " ↓" / ""; }
+button.comments-line[aria-expanded="true"]::after { content: " ↑"; content: " ↑" / ""; }
+#disqus_thread { margin-top: 32px; color: var(--ink); font-size: var(--text); }
+#disqus_thread:empty { margin: 0; }
+.pagination { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 48px 0 0 -10px; }
+.pagination > * { min-width: 36px; padding: 4px 10px; text-align: center; }
+.pagination { color: var(--ink-mid); }
+.pagination .current { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .35em; }
+.pagination .prev::before { content: "←"; }
+.pagination .next::after { content: "→"; }
+
+@media (max-width: 720px) {
+  .masthead { flex-wrap: wrap; padding: 20px 0 36px; }
+  .masthead nav { order: 3; width: 100%; margin: 6px 0 0; justify-content: space-between; gap: 8px; }
+  .masthead nav a { padding: 9px 0; }
+  .featured > .axis { display: none; }
+  .ink-line:not(.axis) { position: fixed; inset: 0 0 auto; z-index: 3; width: auto; height: 3px; }
+  .ink-line:not(.axis) i { position: absolute; inset: 0; height: auto; }
+  .ink-line:not(.axis) i::before { display: none; }
+  .ink-line:not(.axis) i::after { -webkit-mask: none; mask: none; height: 2px; clip-path: inset(0 calc(100% - var(--read, 1) * 100%) 0 0); }
+  .ink-line:not(.axis) b { display: none; }
+  .reading-tools { bottom: 12px; padding-right: 10px; }
+  .colophon { grid-template-columns: minmax(0, 1fr); margin-top: 80px; padding-bottom: 88px; }
+  .colophon a { padding: 8px 0; }
+  #search { padding: 0 18px 20px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* The one moment of movement: the line is snapped onto the page. */
+  .ink-line i::after { animation: snap .9s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes snap { from { clip-path: inset(0 0 100% 0); } }
+}
+@media print { .masthead nav, #open-search, .reading-tools, .comments, .share, .ink-line { display: none; } main { padding: 0; } }
+/* Safari hangs punctuation into the margin; a phone margin is too narrow for it. */
+@media (max-width: 720px) { body { hanging-punctuation: none; } }

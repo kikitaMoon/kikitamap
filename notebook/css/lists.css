@@ -1,0 +1,66 @@
+/* One row: date, axis, title. The columns are --axis and --entry in tokens.css. */
+.entry a { display: grid; grid-template-columns: var(--entry) minmax(0, 1fr); align-items: baseline; padding: .5em 0; line-height: 1.6; }
+.entry time { color: var(--ink-mid); font-size: var(--small); white-space: nowrap; }
+.entry a:is(:hover, :focus-visible) { text-decoration: none; }
+.entry a:is(:hover, :focus-visible) span { text-decoration: underline; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 0 24px; margin-left: -1px; }
+.filters { color: var(--ink-mid); }
+.filters a { padding: 6px 0; }
+.filters [aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .4em; }
+.by-tags { margin-left: 24px; }
+
+.lead { position: relative; display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 32px; }
+.lead h1 { grid-column: 1 / -1; margin-bottom: 28px; }
+.lead-lines { writing-mode: vertical-rl; justify-self: end; font-size: 2.25rem; line-height: 2.1; letter-spacing: .12em; }
+.lead-note { position: absolute; top: 0; left: calc(100% + var(--margin-gap)); width: var(--margin-note); display: grid; gap: 4px; justify-items: start; padding-top: .7em; }
+.lead-note .read { margin-top: 12px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink-light); }
+
+/* A kept print: white border, no effects. */
+.print, .post[data-practice="visual"] .post-body a:has(> img), .post[data-practice="inner"] .post-body a:has(> img) {
+  display: block; width: fit-content; max-width: 100%; padding: 10px; background: var(--print-border); box-shadow: 0 0 0 1px var(--ink-light);
+}
+.print img { display: block; width: 100%; }
+
+/* Home: the featured essay, then a darker sheet as wide as the window down to the end of the page. */
+.home main { display: flex; flex-direction: column; }
+.featured { padding-right: calc(var(--margin-note) + var(--margin-gap)); }
+.home :is(.recent, .colophon) { border-image: linear-gradient(var(--paper-shade), var(--paper-shade)) fill 0 / 0 / 0 100vw; }
+.home .colophon { margin-top: -1px; padding-top: 113px; }
+.home .reading-tools button { background: var(--paper-shade); }
+.recent { flex: 1; margin-top: 80px; padding-top: 52px; }
+.recent-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; margin-bottom: 24px; }
+.recent h2 { font-size: var(--heading); line-height: 1.5; }
+.recent .timeline { margin-bottom: 24px; }
+.recent .more { color: var(--ink-mid); }
+
+.collection-note { margin-top: 4px; }
+.collection-note a { text-decoration: underline; }
+.collection .filters { margin: 16px 0 28px; }
+.year + .year { margin-top: 20px; }
+.timeline > section > h2 { position: relative; color: var(--ink); font-size: var(--subheading); line-height: 1.5; }
+.timeline > section > h2::before { content: ""; position: absolute; top: calc(.75em - 1px); left: calc(var(--axis) - 7px); width: 14px; height: 2px; background: var(--ink); }
+
+@media (max-width: 1000px) {
+  .lead { grid-template-columns: minmax(0, 270px) minmax(0, 1fr); }
+  .lead-lines { font-size: 1.5rem; line-height: 1.95; }
+}
+@media (max-width: 720px) {
+  /* The axis stands at the left edge, and each date sits just above its title. */
+  .entry a { display: block; padding: .5em 0 .5em var(--entry); }
+  .entry time { display: block; line-height: 1.5; }
+  .timeline > section > h2 { padding-left: var(--entry); }
+  .timeline > section > h2::before { left: var(--axis); width: 11px; }
+  .filters { gap: 0 18px; }
+  .filters a { padding: 8px 0; font-size: 1rem; }
+  .by-tags { margin-left: 0; }
+  .lead { grid-template-columns: minmax(0, 54%) minmax(0, 1fr); column-gap: 14px; }
+  .lead h1 { margin-bottom: 18px; }
+  .lead-lines { font-size: 1.25rem; line-height: 1.8; letter-spacing: .04em; }
+  .print { padding: 7px; }
+  .lead-note { position: static; grid-column: 1 / -1; width: auto; }
+  .recent { margin-top: 48px; padding-top: 36px; }
+  .recent-head { margin-bottom: 16px; }
+  .home .colophon { padding-top: 81px; }
+  .collection .filters { margin-bottom: 20px; }
+}
