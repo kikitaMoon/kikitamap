@@ -46,11 +46,6 @@
 
 .description { margin-bottom: 1em; }
 .page-body { margin-top: 24px; }
-.event { display: block; padding: 14px 0; }
-.event-summary { font-size: var(--subheading); }
-.event-relative-time, .event-details { color: var(--ink-mid); font-size: var(--small); }
-.event-details { display: block; }
-.event-status { color: var(--ink-mid); }
 
 @media (max-width: 720px) {
   .taxonomy section { display: block; }

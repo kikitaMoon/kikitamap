@@ -173,15 +173,6 @@
   </url>
   
   <url>
-    <loc>https://kikitamap.com/en/schedule/index.html</loc>
-    
-    <lastmod>2024-12-27</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://kikitamap.com/en/tags/index.html</loc>
     
     <lastmod>2024-12-27</lastmod>
@@ -230,15 +221,6 @@
     <loc>https://kikitamap.com/404.html</loc>
     
     <lastmod>2024-12-27</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://kikitamap.com/schedule/index.html</loc>
-    
-    <lastmod>2024-12-25</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
