@@ -263,7 +263,7 @@ footer { padding: var(--footer-space) 0 48px; font-size: 10px; }
   header nav a + a::before { left: -.625rem; }
 }
 @media (max-width: 425px) {
-  header nav { flex-wrap: wrap; justify-content: center; max-width: 300px; margin-inline: auto; }
+  header nav { flex-wrap: wrap; justify-content: center; max-width: 240px; margin-inline: auto; }
   header nav a { min-width: 32px; text-align: center; }
   header nav a:nth-child(4)::before { content: none; }
   #tags ul { grid-template-columns: 1fr; }

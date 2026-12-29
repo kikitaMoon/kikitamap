@@ -310,7 +310,7 @@ def page(title, content, *, lang="zh-CN", head="", landing=False):
       <header><a href="/">KikitaMap</a>
         <nav aria-label="Main" lang="en">
           <a href="/">Home</a>
-          <a href="/categories/">Categories &amp; Tags</a>
+          <a href="/categories/">Categories</a>
           <a href="/archives/">Archive</a>
           <a href="/about/">About</a>
           <a href="/en/"{' aria-current="page"' if landing else ''}>EN</a>
@@ -360,7 +360,8 @@ class Preview(SimpleHTTPRequestHandler):
         elif route in ("about/index.html", "en/about.html"):
             body = page("About · KikitaMap", about(index), lang="en" if route.startswith("en/") else "zh-CN")
         elif route in ("categories/index.html", "tags/index.html", "en/categories/index.html", "en/tags/index.html"):
-            body = page("Categories &amp; Tags · KikitaMap", browse(index.parent.parent), lang="en")
+            title = "Categories" if index.parent.name == "categories" else "Categories &amp; Tags"
+            body = page(f"{title} · KikitaMap", browse(index.parent.parent), lang="en")
         elif route in ("schedule/index.html", "en/schedule/index.html", "404.html", "en/404.html", "app/index.html"):
             body = special_page(index)
         elif index == HOME_INDEX or route in ("archives/index.html", "archive"):
