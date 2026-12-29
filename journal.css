@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap");
 
 :root {
+  scrollbar-gutter: stable;
   --ink: #24231f;
   --muted: #6c6962;
   --line: #e8e6df;
@@ -48,6 +49,7 @@ button:hover { color: var(--ink); }
 #open-search { align-self: center; padding: 12px; margin: -6px -12px -6px 0; }
 #open-search svg { display: block; }
 #search {
+  scrollbar-gutter: stable;
   width: min(620px, 92vw);
   max-width: none;
   box-sizing: border-box;
@@ -225,7 +227,7 @@ body > footer a { margin-left: 16px; }
 footer { padding: 100px 0 48px; font-size: 10px; }
 @media (max-width: 768px) {
   .collection section { grid-template-columns: 1fr; padding: 24px 0; gap: 16px; }
-  .collection .post-title-link { gap: 12px; }
+  .collection li a { gap: 12px; }
   .pagination .page-number, .pagination .extend { padding: 8px; }
   .about { grid-template-columns: minmax(0, 1fr); font-size: 17px; padding-top: 28px; }
   .about img:first-of-type { margin: 24px auto 0; width: min(75%, 264px); }

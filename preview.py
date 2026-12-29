@@ -42,18 +42,19 @@ def excerpts():
 EXCERPTS = excerpts()
 
 
-def entries(posts):
+def entries(posts, *, grouped=False):
     for post in posts:
         url = post.findtext("url")
-        date = url[1:11]
+        date = url[1:11].replace("/", "-")
+        label = date[5:] if grouped else date.replace("-", ".")
         yield f"""<li><a href="{escape(url)}">
             <span>{escape(post.findtext("title"))}</span>
-            <time datetime="{date.replace('/', '-')}">{date.replace('/', '.')}</time>
+            <time datetime="{date}">{label}</time>
         </a></li>"""
 
 
-def section(title, posts):
-    return f'<section><h2>{title}</h2><ul>{"".join(entries(posts))}</ul></section>'
+def section(title, rows):
+    return f'<section><h2>{title}</h2><ul>{"".join(rows)}</ul></section>'
 
 
 def pagination(html):
@@ -61,24 +62,8 @@ def pagination(html):
     return pager[0] if pager else ""
 
 
-def collection(path):
-    html = path.read_text(encoding="utf-8")
-    family, *parts = path.relative_to(ROOT).parts[:-1]
-    if "page" in parts:
-        parts = parts[:parts.index("page")]
-    if family == "archives":
-        title = "Archive" + (" · " + ".".join(parts) if parts else "")
-        label = re.search(r'<span class="collection-header">([^<]+)</span>', html)[1]
-        heading = f'<h1>{title}</h1><div class="collection-note">{label}</div>{archive_filters("")}'
-    else:
-        title, kind = re.search(r'<h1 class="collection-header">(.*?)\s*<small>(.*?)</small>', html, re.S).groups()
-        counts = CATEGORY_COUNTS if family == "categories" else TAG_COUNTS
-        heading = f"""<div class="collection-note">
-          <a href="/{family}/#{family}">{kind}</a> · {counts[title]}
-        </div><h1>{title}</h1>"""
-
-    # Use the actual page boundaries, order and local publication dates, including ties.
-    years = []
+def published_years(html):
+    # Keep the published page boundaries, order and local publication dates, including ties.
     for group in html.split('<div class="collection-year">')[1:]:
         year = re.search(r'<span class="collection-header">(.*?)</span>\s*</div>', group, re.S)[1]
         rows = []
@@ -86,9 +71,36 @@ def collection(path):
             time = re.search(r"<time .*?</time>", article, re.S)[0]
             link = re.search(r'<a class="post-title-link".*?</a>', article, re.S)[0]
             rows.append(f'<li>{link.removesuffix("</a>")}{time}</a></li>')
-        years.append(f'<section><h2>{year}</h2><ul>{"".join(rows)}</ul></section>')
+        yield section(year, rows)
+
+
+def filtered_years(posts):
+    for year, items in groupby(posts, key=lambda post: post.findtext("url")[1:5]):
+        items = list(items)
+        heading = f'{year}<span class="collection-year-count">{len(items)}</span>'
+        yield section(heading, entries(items, grouped=True))
+
+
+def collection(path, *, selected="", posts=None):
+    html = path.read_text(encoding="utf-8")
+    family, *parts = path.relative_to(ROOT).parts[:-1]
+    if "page" in parts:
+        parts = parts[:parts.index("page")]
+    if family == "archives":
+        title = "Archive" + (" · " + ".".join(parts) if parts else "")
+        label = re.search(r'<span class="collection-header">([^<]+)</span>', html)[1]
+        heading = f'<h1>{title}</h1><div class="collection-note">{label}</div>{archive_filters(selected)}'
+    else:
+        title, kind = re.search(r'<h1 class="collection-header">(.*?)\s*<small>(.*?)</small>', html, re.S).groups()
+        counts = CATEGORY_COUNTS if family == "categories" else TAG_COUNTS
+        heading = f"""<div class="collection-note">
+          <a href="/{family}/#{family}">{kind}</a> · {counts[title]}
+        </div><h1>{title}</h1>"""
+
+    years = published_years(html) if posts is None else filtered_years(posts)
+    pager = pagination(html) if posts is None else ""
     return page(f"{title} · KikitaMap",
-                f'<div class="collection">{heading}{"".join(years)}{pagination(html)}</div>')
+                f'<div class="collection">{heading}{"".join(years)}{pager}</div>')
 
 
 def category_query(category):
@@ -125,7 +137,7 @@ def home(selected, posts):
     <nav id="recent" aria-label="Recent writing by category">
       {category_links(selected, recent=True)}
     </nav>
-    {section("近作", posts)}
+    {section("近作", entries(posts))}
     <a class="more" href="/archives/{category_query(selected)}">{escape(selected)} Archive →</a>"""
 
 
@@ -133,14 +145,6 @@ def archive_filters(selected):
     return f"""<nav class="filters" aria-label="Categories">{category_links(selected)}
       <a href="/tags/#tags">Browse by tags ↗</a>
     </nav>"""
-
-
-def archive(selected, posts):
-    years = groupby(posts, key=lambda post: post.findtext("url")[1:5])
-    return f"""
-    <h1>Archive</h1>
-    {archive_filters(selected)}
-    {"".join(section(year, items) for year, items in years)}"""
 
 
 def published_fragment(path, css_class):
@@ -306,7 +310,7 @@ def page(title, content, *, lang="zh-CN", head="", landing=False):
           </svg>
         </button>
       </header>
-      <dialog id="search" aria-label="搜索文章 / Search">
+      <dialog id="search" lang="zh-CN" aria-label="搜索文章 / Search">
         <div role="search">
           <input type="search" autofocus aria-label="搜索标题和正文" placeholder="搜索标题和正文">
           <button id="clear-search">清空</button>
@@ -357,7 +361,7 @@ class Preview(SimpleHTTPRequestHandler):
                 if index == HOME_INDEX:
                     body = page("KikitaMap", home(category, posts[:6]))
                 else:
-                    body = page("Archive · KikitaMap", archive(category, posts))
+                    body = collection(ROOT / "archives/index.html", selected=category, posts=posts)
         elif (route.startswith(("categories/", "tags/", "archives/"))
               and index.name == "index.html" and index.is_file()):
             body = collection(index)
