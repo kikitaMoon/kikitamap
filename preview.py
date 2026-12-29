@@ -3,6 +3,7 @@
 import re
 from base64 import b64decode
 from collections import Counter
+from hashlib import sha256
 from html import escape
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
@@ -238,6 +239,11 @@ def special_page(path):
                 lang="zh-CN" if path == ROOT / "404.html" else "en", head=head)
 
 
+def asset_url(name):
+    version = sha256((ROOT / name).read_bytes()).hexdigest()[:16]
+    return f"/{name}?v={version}"
+
+
 def reading_page(path):
     html = path.read_text(encoding="utf-8")
     # Keep NexT's canonical metadata, page config and article fragments, not its layout.
@@ -281,13 +287,14 @@ def reading_page(path):
     scripts = f"""
       <script src="/js/utils.js"></script>
       {gallery_js.replace('<script ', '<script defer ')}
-      <script src="/journal-reading.js"></script>
+      <script src="{asset_url('journal-reading.js')}"></script>
       {disqus}"""
     if path in POST_FILES:
         scripts += '<script src="/js/third-party/addtoany.js"></script>'
     return page(title, f'<div class="reading">{content}</div>{scripts}',
                 lang="en" if english else "zh-CN",
-                head=head + gallery + '<link rel="stylesheet" href="/journal-reading.css">', landing=path == EN_INDEX)
+                head=head + gallery + f'<link rel="stylesheet" href="{asset_url("journal-reading.css")}">',
+                landing=path == EN_INDEX)
 
 
 def page(title, content, *, lang="zh-CN", head="", landing=False):
@@ -298,7 +305,7 @@ def page(title, content, *, lang="zh-CN", head="", landing=False):
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&amp;display=swap">
       {head}<title>{title}</title>
-      <link rel="stylesheet" href="/journal.css">
+      <link rel="stylesheet" href="{asset_url('journal.css')}">
     </head><body>
       <header><a href="/">KikitaMap</a>
         <nav aria-label="Main" lang="en">
@@ -324,14 +331,22 @@ def page(title, content, *, lang="zh-CN", head="", landing=False):
         <div role="status"></div>
         <ul></ul>
       </dialog>
-      <script src="/journal-search.js" defer></script>
+      <script src="{asset_url('journal-search.js')}" defer></script>
       <main>{content}</main>
       <footer>© KikitaMap <a href="/schedule/">Schedule</a> <a href="/app/">Apps</a></footer>
     </body></html>""".encode()
 
 
 class Preview(SimpleHTTPRequestHandler):
+    no_store = True
+
+    def end_headers(self):
+        if self.no_store:
+            self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def send_head(self):
+        self.no_store = True
         url = urlsplit(self.path)
         path = Path(self.translate_path(self.path)).resolve()
         if not path.is_relative_to(ROOT) or ".git" in path.parts:
@@ -374,6 +389,9 @@ class Preview(SimpleHTTPRequestHandler):
             status = 404
             body = special_page(ROOT / ("en/404.html" if route.startswith("en/") else "404.html"))
         else:
+            self.no_store = index.suffix in (".html", ".htm") or (
+                route.startswith("journal") and index.suffix in (".css", ".js")
+            )
             return super().send_head()
         self.send_response(status)
         self.send_header("Content-Type", "text/html; charset=utf-8")
