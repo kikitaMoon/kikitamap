@@ -1,31 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>不规则三角网（TIN） | kikita &amp; Maps</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
   <link rel="mask-icon" href="/images/logo.svg" color="#222">
-  <link rel="manifest" href="/image/manifest.json">
+  <link rel="manifest" href="/images/manifest.json">
   <meta name="google-site-verification" content="D7-VIdezAZxRhdHLyeHi4PbgNGtvMEITdfvlHsTzq40">
   <meta name="msvalidate.01" content="269e6924d5038746f000dbb6ca5057d4">
   <meta name="yandex-verification" content="c1d44182f015562a">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha256-5eIC48iZUHmSlSUz9XtjRyK2mzQkHScZY1WdMaoz74E=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"kikitamap.com","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.21.1","exturl":true,"sidebar":{"position":"right","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"copycode":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":5,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
-
-    <meta name="description" content="数字高程模型（DEM）地球表面高低起伏，呈现一种连续变化的曲面，这种曲面无法用平面地图来确切表示。于是我们就利用一种全新的数字地球表面的方法——&nbsp;数字高程模型&nbsp;的方法，这种方法已被普遍广泛采用。数字高程模型即DEM（Digital Elevation Model），是以数字形式按一定结构组织在一起，表示实际地形特征空间分布的模型，也是地形形状大小和起伏的数字描述。 DEM有三种">
+  
+  <meta name="description" content="数字高程模型（DEM）地球表面高低起伏，呈现一种连续变化的曲面，这种曲面无法用平面地图来确切表示。于是我们就利用一种全新的数字地球表面的方法——&nbsp;数字高程模型&nbsp;的方法，这种方法已被普遍广泛采用。数字高程模型即DEM（Digital Elevation Model），是以数字形式按一定结构组织在一起，表示实际地形特征空间分布的模型，也是地形形状大小和起伏的数字描述。 DEM有三种">
 <meta property="og:type" content="article">
 <meta property="og:title" content="不规则三角网（TIN）">
 <meta property="og:url" content="https://kikitamap.com/2012/12/06/AboutTIN/index.html">
@@ -48,250 +39,56 @@
 <meta property="article:tag" content="3D">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/AboutTIN_Points.png">
+  <link rel="canonical" href="https://kikitamap.com/2012/12/06/AboutTIN/">
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
+  <link rel="stylesheet" href="/notebook/css/tokens.css?v=6afcd6bb">
+  <link rel="stylesheet" href="/notebook/css/base.css?v=cb271293">
+  <link rel="stylesheet" href="/notebook/css/lists.css?v=ea272b69">
+  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
+  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
+  <style>:root{--ink:#20282b}@media (prefers-color-scheme:dark){:root{--ink:#d9ddd8}}</style>
 
-
-<link rel="canonical" href="https://kikitamap.com/2012/12/06/AboutTIN/">
-
-
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://kikitamap.com/2012/12/06/AboutTIN/","path":"2012/12/06/AboutTIN/","title":"不规则三角网（TIN）"}</script>
-
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>不规则三角网（TIN） | kikita & Maps</title>
-  
-
-
-
-
-
-
-
-
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
-
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
-
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="Toggle navigation bar" role="button">
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">kikita & Maps</p>
-      <i class="logo-line"></i>
-    </a>
-      <p class="site-subtitle" itemprop="description">GIS,spatial and artificial intellegence learning and share</p>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger" aria-label="Search" role="button">
-        <i class="fa fa-search fa-fw fa-lg"></i>
-    </div>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li><li class="menu-item menu-item-schedule"><a href="/schedule/" rel="section"><i class="fa fa-calendar fa-fw"></i>Schedule</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-en"><a href="/en/" rel="section"><i class="fa fa-globe fa-fw"></i>EN</a></li><li class="menu-item menu-item-apps"><a href="/app/" rel="section"><i class="fa fa-th-large fa-fw"></i>Apps</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  <div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="Searching..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</header>
-        
-  
-  <aside class="sidebar">
-
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          Table of Contents
-        </li>
-        <li class="sidebar-nav-overview">
-          Overview
-        </li>
-      </ul>
-
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%95%B0%E5%AD%97%E9%AB%98%E7%A8%8B%E6%A8%A1%E5%9E%8B%EF%BC%88DEM%EF%BC%89"><span class="nav-text">数字高程模型（DEM）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#TIN%E7%9A%84%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86"><span class="nav-text">TIN的基本知识</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A2-TIN%E5%9C%A8ArcGIS%E4%B8%AD%E7%9A%84%E5%AD%98%E5%82%A8"><span class="nav-text">Ⅲ TIN在ArcGIS中的存储</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A3-%E5%A6%82%E4%BD%95%E5%88%9B%E5%BB%BATIN"><span class="nav-text">Ⅳ 如何创建TIN</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E4%BB%8E%E7%9F%A2%E9%87%8F%E6%95%B0%E6%8D%AE%E5%88%9B%E5%BB%BA"><span class="nav-text">1. 从矢量数据创建</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E4%BB%8E%E6%A0%85%E6%A0%BC%E6%95%B0%E6%8D%AE%E5%88%9B%E5%BB%BA"><span class="nav-text">2. 从栅格数据创建</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E4%BB%8E%E5%85%B6%E4%BB%96%E6%95%B0%E6%8D%AE%E5%88%9B%E5%BB%BA"><span class="nav-text">3. 从其他数据创建</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A4-%E7%BC%96%E8%BE%91%E5%B7%B2%E6%9C%89TIN"><span class="nav-text">Ⅴ 编辑已有TIN</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A5-%E4%BB%8ETIN%E4%B8%AD%E8%BE%93%E5%87%BA%E5%87%A0%E4%BD%95%E4%BF%A1%E6%81%AF"><span class="nav-text">Ⅵ 从TIN中输出几何信息</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A6-%E5%85%B6%E4%BB%96%E4%BB%85%E9%80%82%E7%94%A8%E4%BA%8ETIN%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">Ⅶ 其他仅适用于TIN的工具</span></a></li></ol></div>
-        </div>
-        <!--/noindex-->
-
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="Xiaoyan MU"
-      src="/images/avatar.gif">
-  <p class="site-author-name" itemprop="name">Xiaoyan MU</p>
-  <div class="site-description" itemprop="description">kikita's Blog | For Tech and Fun</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">213</span>
-          <span class="site-state-item-name">posts</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">3</span>
-        <span class="site-state-item-name">categories</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-          <a href="/tags/">
-        <span class="site-state-item-count">57</span>
-        <span class="site-state-item-name">tags</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL2tpa2l0YW1vb24=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;kikitamoon"><i class="fab fa-github fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="bWFpbHRvOmtpa2l0YS5tYXBAb3V0bG9vay5jb20=" title="E-Mail → mailto:kikita.map@outlook.com"><i class="fa fa-envelope fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly90d2l0dGVyLmNvbS9raWtpdGFtb29u" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;kikitamoon"><i class="fab fa-twitter fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL2tpa2l0YW1vb24=" title="FB Page → https:&#x2F;&#x2F;www.facebook.com&#x2F;kikitamoon"><i class="fab fa-facebook fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly95b3V0dWJlLmNvbS9raWtpdGF5YW4=" title="YouTube → https:&#x2F;&#x2F;youtube.com&#x2F;kikitayan"><i class="fab fa-youtube fa-fw"></i></span>
-      </span>
-  </div>
-
-        </div>
-      </div>
-    </div>
-
+<body class="post-page">
+  <a class="skip" href="#content" lang="en">Skip to content</a>
+  <header class="masthead">
+    <a class="site-name" href="/">KikitaMap</a>
+    <nav aria-label="Main" lang="en"><a href="/">Home</a><a href="/categories/">Categories</a><a href="/archives/">Archive</a><a href="/about/">About</a><a href="/en/">EN</a></nav>
     
-  </aside>
+    <button id="open-search" type="button" aria-label="搜索文章 / Search" aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/></svg>
+    </button>
+    
+  </header>
 
-
-    </div>
-
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
-    <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/12/06/AboutTIN/">
-
+  <main id="content">
+    <div class="ink-line" aria-hidden="true"><i></i></div>
+    
+<article class="post" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/12/06/AboutTIN/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
       <meta itemprop="name" content="Xiaoyan MU">
     </span>
-
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita & Maps">
-      <meta itemprop="description" content="kikita's Blog | For Tech and Fun">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
     </span>
 
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="不规则三角网（TIN） | kikita & Maps">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          不规则三角网（TIN）
-        </h1>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2012-12-06 09:29:33" itemprop="dateCreated datePublished" datetime="2012-12-06T09:29:33+08:00">2012-12-06</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">In</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Tech-Notes/" itemprop="url" rel="index"><span itemprop="name">Tech Notes</span></a>
-        </span>
-    </span>
+  <h1 class="post-title" itemprop="name headline">不规则三角网（TIN）</h1>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2012-12-06 09:29:33" itemprop="dateCreated datePublished" datetime="2012-12-06T09:29:33+08:00">2012.12.06</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2012/12/06/AboutTIN/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/12/06/AboutTIN/">Disqus</span></a>
+  </div>
 
   
+  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%95%B0%E5%AD%97%E9%AB%98%E7%A8%8B%E6%A8%A1%E5%9E%8B%EF%BC%88DEM%EF%BC%89"><span class="nav-text">数字高程模型（DEM）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#TIN%E7%9A%84%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86"><span class="nav-text">TIN的基本知识</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A2-TIN%E5%9C%A8ArcGIS%E4%B8%AD%E7%9A%84%E5%AD%98%E5%82%A8"><span class="nav-text">Ⅲ TIN在ArcGIS中的存储</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A3-%E5%A6%82%E4%BD%95%E5%88%9B%E5%BB%BATIN"><span class="nav-text">Ⅳ 如何创建TIN</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E4%BB%8E%E7%9F%A2%E9%87%8F%E6%95%B0%E6%8D%AE%E5%88%9B%E5%BB%BA"><span class="nav-text">1. 从矢量数据创建</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E4%BB%8E%E6%A0%85%E6%A0%BC%E6%95%B0%E6%8D%AE%E5%88%9B%E5%BB%BA"><span class="nav-text">2. 从栅格数据创建</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E4%BB%8E%E5%85%B6%E4%BB%96%E6%95%B0%E6%8D%AE%E5%88%9B%E5%BB%BA"><span class="nav-text">3. 从其他数据创建</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A4-%E7%BC%96%E8%BE%91%E5%B7%B2%E6%9C%89TIN"><span class="nav-text">Ⅴ 编辑已有TIN</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A5-%E4%BB%8ETIN%E4%B8%AD%E8%BE%93%E5%87%BA%E5%87%A0%E4%BD%95%E4%BF%A1%E6%81%AF"><span class="nav-text">Ⅵ 从TIN中输出几何信息</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A6-%E5%85%B6%E4%BB%96%E4%BB%85%E9%80%82%E7%94%A8%E4%BA%8ETIN%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">Ⅶ 其他仅适用于TIN的工具</span></a></li></ol></nav></details>
   
-  <span class="post-meta-item">
-    
-      <span class="post-meta-item-icon">
-        <i class="far fa-comment"></i>
-      </span>
-      <span class="post-meta-item-text">Disqus: </span>
-    
-    <a title="disqus" href="/2012/12/06/AboutTIN/#disqus_thread" itemprop="discussionUrl">
-      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2012/12/06/AboutTIN/" itemprop="commentCount"></span>
-    </a>
-  </span>
-  
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody"><h1 id="数字高程模型（DEM）"><a href="#数字高程模型（DEM）" class="headerlink" title="数字高程模型（DEM）"></a>数字高程模型（DEM）</h1><p>地球表面高低起伏，呈现一种连续变化的曲面，这种曲面无法用平面地图来确切表示。于是我们就利用一种全新的数字地球表面的方法——&nbsp;<strong>数字高程模型&nbsp;<strong>的方法，这种方法已被普遍广泛采用。数字高程模型即</strong>DEM（Digital Elevation Model）</strong>，是以数字形式按一定结构组织在一起，表示实际地形特征空间分布的模型，也是地形形状大小和起伏的数字描述。</p>
+  <div class="post-body" itemprop="articleBody"><h1 id="数字高程模型（DEM）"><a href="#数字高程模型（DEM）" class="headerlink" title="数字高程模型（DEM）"></a>数字高程模型（DEM）</h1><p>地球表面高低起伏，呈现一种连续变化的曲面，这种曲面无法用平面地图来确切表示。于是我们就利用一种全新的数字地球表面的方法——&nbsp;<strong>数字高程模型&nbsp;<strong>的方法，这种方法已被普遍广泛采用。数字高程模型即</strong>DEM（Digital Elevation Model）</strong>，是以数字形式按一定结构组织在一起，表示实际地形特征空间分布的模型，也是地形形状大小和起伏的数字描述。</p>
 <p>DEM有三种主要的表示模型：<strong>规则格网模型，等高线模型和不规则三角网</strong>。</p>
 <p>格网（即GRID）DEM在地形平坦的地方，存在大量的数据冗余，在不改变格网大小情况下，难以表达复杂地形的突变现象，在某些计算，如通视问题，过分强调网格的轴方向。不规则三角网（简称TIN，即Triangulated Irregular Network）是另外一种表示数字高程模型的的方法（Peuker等，1978），它既减少了规则格网带来的数据冗余，同时在计算（如坡度）效率方面又优于纯粹基于等高线的方法。不规则三角网能随地形起伏变化的复杂性而改变采样点的密度和决定采样点的位置，因而它能够避免地形起伏平坦时的数据冗余，又能按地形特征点如山脊，山谷线，地形变化线等表示数字高程特征。</p>
 <br>
@@ -299,7 +96,7 @@
 <h1 id="TIN的基本知识"><a href="#TIN的基本知识" class="headerlink" title="TIN的基本知识"></a>TIN的基本知识</h1><p>在TIN中，满足最佳三角形的条件为：尽可能的保证三角形的三个角都是锐角，三角形的三条边近似相等，最小角最大化。</p>
 <p>TIN 是基于矢量的数字地理数据的一种形式，通过将一系列折点（点）组成三角形来构建。形成这些三角形的插值方法有很多种，例如 Delaunay 三角测量法或距离排序法。ArcGIS 支持 Delaunay 三角测量方法。</p>
 <p>TIN 的单位是英尺或米等长度单位，而不是度分秒。当使用地理坐标系的角度坐标进行构建时，Delaunay 三角测量无效。创建&nbsp;TIN 时，应使用<strong>投影坐标系（PCS）</strong>。</p>
-<p>TIN 模型的适用范围不及栅格表面模型那么广泛，且构建和处理所需的开销更大。获得优良源数据的成本可能会很高，并且，由于数据结构非常复杂，处理 TIN 的效率要比处理栅格数据低。</p>
+<p>TIN 模型的适用范围不及栅格表面模型那么广泛，且构建和处理所需的开销更大。获得优良源数据的成本可能会很高，并且，由于数据结构非常复杂，处理 TIN 的效率要比处理栅格数据低。</p><span id="more"></span>
 <p>TIN 通常用于较小区域的高精度建模（如在工程应用中），此时 TIN 非常有用，因为它们允许计算平面面积、表面积和体积。</p>
 <br>
 
@@ -313,7 +110,7 @@
 <h2 id="1-从矢量数据创建"><a href="#1-从矢量数据创建" class="headerlink" title="1. 从矢量数据创建"></a>1. 从矢量数据创建</h2><p>这是最常用的一种方法。可以通过点、线、面来构建TIN，不同的几何类型可以提供不同的表面要素类型（SF_Type），我们一起来了解下不同的 SF_Type。</p>
 <p><strong>（1） 离散多点（Mass Point）</strong></p>
 <p>离散多点是 TIN 中的主要输入要素，由它们来决定表面的总体形状。</p>
-<p><img data-src="/images/blogImg/AboutTIN_Points.png"><img data-src="/images/blogImg/AboutTIN_Points2.png"></p>
+<p><img loading="lazy" src="/images/blogImg/AboutTIN_Points.png"><img loading="lazy" src="/images/blogImg/AboutTIN_Points2.png"></p>
 <p><strong>(2) 隔断线（Breakline）</strong></p>
 <p>隔断线通常用于呈现自然要素（如山脊线或河流）或建筑要素（如道路）。隔断线有以下两种：硬隔断线与软隔断线。</p>
 <p>隔断线可以有高程信息，也可以没有高程信息。</p>
@@ -332,28 +129,28 @@
 <p><strong>Z Tolerance</strong> ：输入栅格与输出 TIN 之间所允许的最大高度差（z 单位）。默认情况下，z 容差是输入栅格 z 范围的 1&#x2F;10。</p>
 <p><strong>Max point</strong>：用于控制将在处理过程终止前添加到 TIN 的最大点数。默认情况下，该过程将一直持续到所有点被添加完。</p>
 <p>对比如下设置了默认 Z 容差和 500 的Z容差的TIN 效果：</p>
-<p><img data-src="/images/blogImg/AboutTIN_Tolerance.png"></p>
+<p><img loading="lazy" src="/images/blogImg/AboutTIN_Tolerance.png"></p>
 <h2 id="3-从其他数据创建"><a href="#3-从其他数据创建" class="headerlink" title="3. 从其他数据创建"></a>3. 从其他数据创建</h2><p>（1）将 ArcGIS terrain dataset 数据转成 TIN。使用工具 terrain to TIN。</p>
 <p>可使用 terrain 金字塔等级的 z 容差或窗口大小分辨率来决定TIN的精细程度。默认值为 0（z 容差），或全分辨率（窗口大小）。</p>
 <p>（2）将 LAS Dataset 转成 TIN，使用工具 LAS Dataset to TIN。可通过一定得细化类型和细化方法生成TIN。</p>
-<p>（3）使用工具&nbsp;LandXML to TIN，将 LandXML 数据转为TIN。什么是 LandXML？在网上找了个连接：<span class="exturl" data-url="aHR0cDovL3d3dy5wcm9mc3Vydi5jb20vbWFnYXppbmUvYXJ0aWNsZS5hc3B4P2k9NzA5MjM=">点击<i class="fa fa-external-link-alt"></i></span>。</p>
+<p>（3）使用工具&nbsp;LandXML to TIN，将 LandXML 数据转为TIN。什么是 LandXML？在网上找了个连接：<a target="_blank" rel="noopener" href="http://www.profsurv.com/magazine/article.aspx?i=70923">点击</a>。</p>
 <p>有关 LAS Dataset 和 Terrain Dataset 后面会再整理总结。</p>
 <br>
 
 <h1 id="Ⅴ-编辑已有TIN"><a href="#Ⅴ-编辑已有TIN" class="headerlink" title="Ⅴ 编辑已有TIN"></a>Ⅴ 编辑已有TIN</h1><p>如果使用矢量数据批量编辑TIN，可以使用工具 Edit TIN，位于ArcToolbox中的3D分析工具箱。</p>
 <p>如果需要进行交互式的TIN编辑，可以使用ArcMap中提供的 TIN Editing 工具条。</p>
-<p><img data-src="/images/blogImg/AboutTIN_TINEditor.png"></p>
+<p><img loading="lazy" src="/images/blogImg/AboutTIN_TINEditor.png"></p>
 <p>如果调出TIN Editing工具条后，工具都是灰色的，那是因为没有设置编辑对象。</p>
 <p>要编辑的 TIN 必须是 3D Analyst 工具条的下拉菜单中的选定图层。</p>
-<p><img data-src="/images/blogImg/AboutTIN_3DAnalyst.png"></p>
+<p><img loading="lazy" src="/images/blogImg/AboutTIN_3DAnalyst.png"></p>
 <p>可见，TIN编辑的功能是依赖于3D分析扩展许可的。</p>
 <p>交互式的TIN编辑中有个GP工具没有的功能：</p>
 <p><strong>从中心线分级（Grade from centralline ……）</strong>，可用于向 TIN 表面添加道路、堤坝和类似护堤的要素。需要事先选中某一矢量线要素。</p>
-<p><img data-src="/images/blogImg/AboutTIN_Grade.png"></p>
+<p><img loading="lazy" src="/images/blogImg/AboutTIN_Grade.png"></p>
 <br>
 
 <h1 id="Ⅵ-从TIN中输出几何信息"><a href="#Ⅵ-从TIN中输出几何信息" class="headerlink" title="Ⅵ 从TIN中输出几何信息"></a><strong>Ⅵ 从TIN中输出几何信息</strong></h1><p>使用ArcToolbox中的工具可以将TIN中的信息提取为矢量要素。位于3D分析工具箱中的转换工具集下：</p>
-<p><img data-src="/images/blogImg/AboutTIN_FromTIN.png"></p>
+<p><img loading="lazy" src="/images/blogImg/AboutTIN_FromTIN.png"></p>
 <ol>
 <li><p><strong>TIN Domain</strong>：获得TIN的范围，可以选择生成线或者面。</p>
 </li>
@@ -368,7 +165,7 @@
 <li><p><strong>TIN Triangle</strong>： 生成构成TIN的三角形面。并为每个三角形提供山体阴影的坡度、坡向和可选属性以及标签值。</p>
 </li>
 </ol>
-<p><img data-src="/images/blogImg/AboutTIN_Triangle.png"></p>
+<p><img loading="lazy" src="/images/blogImg/AboutTIN_Triangle.png"></p>
 <ol start="7">
 <li><strong>TIN to Raster</strong>： 将TIN生成栅格数据。可选插值方法、数据类型、数据格式等。</li>
 </ol>
@@ -376,129 +173,84 @@
 
 <h1 id="Ⅶ-其他仅适用于TIN的工具"><a href="#Ⅶ-其他仅适用于TIN的工具" class="headerlink" title="Ⅶ 其他仅适用于TIN的工具"></a>Ⅶ 其他仅适用于TIN的工具</h1><p>（1）如果使用的10.0之后的版本，TIN的存储版本有区别，可以使用<strong>Copy TIN</strong> 工具将 TIN 数据转成低版本（10.0之前）的 TIN 数据。</p>
 <p>（2）如果需要裁剪TIN的边界，可以使用工具<strong>Delineate TIN Data Area</strong> 工具，设置最长边参数，删除 TIN 中的长边。</p>
-<p><img data-src="/images/blogImg/AboutTIN_Delineate.gif"></p>
+<p><img loading="lazy" src="/images/blogImg/AboutTIN_Delineate.gif"></p>
 <p>（3） 如果需要比较两个TIN的差异，使用工具<strong>Compare TIN</strong>。</p>
 <br>
 <br>
 
 <p>O了，至此有关TIN的一个概况结束喽。</p>
-
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-          <div class="post-tags">
-              <a href="/tags/Geodata/" rel="tag"><i class="fa fa-tag"></i> Geodata</a>
-              <a href="/tags/3D/" rel="tag"><i class="fa fa-tag"></i> 3D</a>
-          </div>
-
-        
-  <div class="social-like a2a_kit a2a_kit_size_32 a2a_default_style">
-    <a class="a2a_dd" target="_blank" rel="noopener" href="https://www.addtoany.com/share"></a>
-      <a class="a2a_button_x"></a>
-      <a class="a2a_button_linkedin"></a>
-      <a class="a2a_button_facebook"></a>
-      <a class="a2a_button_wechat"></a>
-      <a class="a2a_button_sina_weibo"></a>
-      <a class="a2a_button_pinterest"></a>
-      <a class="a2a_button_email"></a>
-      <a class="a2a_button_copy_link"></a>
-  </div>
-
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/2012/11/21/3DConversionTool/" rel="prev" title="3D分析之常用转换工具">
-                  <i class="fa fa-angle-left"></i> 3D分析之常用转换工具
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/2012/12/13/ArcGIS-Terrain-Dataset/" rel="next" title="ArcGIS Terrain Dataset">
-                  ArcGIS Terrain Dataset <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
-    </footer>
-  </article>
 </div>
-
-
-
-
-
+  <footer class="post-footer" lang="en">
+    
+    <div class="post-tags"><a href="/tags/Geodata/" rel="tag">Geodata</a><a href="/tags/3D/" rel="tag">3D</a></div>
+    
+    
+    <div class="share a2a_kit a2a_kit_size_32 a2a_default_style"><a class="a2a_dd" target="_blank" rel="noopener" href="https://www.addtoany.com/share"></a><a class="a2a_button_x"></a><a class="a2a_button_linkedin"></a><a class="a2a_button_facebook"></a><a class="a2a_button_wechat"></a><a class="a2a_button_sina_weibo"></a><a class="a2a_button_pinterest"></a><a class="a2a_button_email"></a><a class="a2a_button_copy_link"></a></div>
+    
+    <nav class="post-nav" aria-label="Posts"><a href="/2012/11/21/3DConversionTool/" rel="prev" lang="zh-CN">3D分析之常用转换工具</a><a href="/2012/12/13/ArcGIS-Terrain-Dataset/" rel="next">ArcGIS Terrain Dataset</a></nav>
+  </footer>
+</article>
 
     
-  <div class="comments" id="disqus_thread">
-    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
-  </div>
-  
-</div>
+    
+    <section class="comments" id="comments" aria-label="Disqus" lang="en">
+      <button type="button" aria-expanded="false" aria-controls="disqus_thread" hidden class="comments-line"><span class="disqus-comment-count" data-disqus-identifier="2012/12/06/AboutTIN/">Disqus</span></button>
+      <p class="comments-status" role="status"></p>
+      <div id="disqus_thread" hidden></div>
+      <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+    </section>
+
+    
   </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 2012 – 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class=""></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">Xiaoyan MU</span>
-  </div>
-  <div class="powered-by">Powered by <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZy9tdXNlLw==">NexT.Muse</span>
-  </div>
-
+  <footer class="colophon" lang="en">
+    <div class="colophon-author">
+      <img src="/images/avatar.gif" alt="" width="56" height="56">
+      <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
+    <nav aria-label="Site">
+      <a href="/archives/">213 posts</a>
+      <a href="/categories/">3 categories</a>
+      <a href="/tags/">57 tags</a>
+      <a href="/app/">Apps</a>
+      
+    </nav>
+    <nav aria-label="Elsewhere">
+      <a target="_blank" rel="noopener" href="https://github.com/kikitamoon">GitHub</a>
+      <a href="mailto:kikita.map@outlook.com">E-Mail</a>
+      <a target="_blank" rel="noopener" href="https://twitter.com/kikitamoon">Twitter</a>
+      <a target="_blank" rel="noopener" href="https://www.facebook.com/kikitamoon">FB Page</a>
+      <a target="_blank" rel="noopener" href="https://youtube.com/kikitayan">YouTube</a>
+      
+    </nav>
+    <p class="credits">&copy; 2012 – 2026 Xiaoyan MU<br>Powered by <a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a></p>
   </footer>
 
-  
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
+  <div class="reading-tools" lang="en">
+    <button id="bookmark" type="button" aria-label="Bookmark this position" title="Bookmark this position">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16l-5.5 4.5z"/></svg>
+    </button>
+    <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4.5M5.5 11L12 4.5l6.5 6.5"/></svg>
+    </button>
   </div>
-  <div class="sidebar-dimmer"></div>
-  <div class="back-to-top" role="button" aria-label="Back to top">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
-  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
 
-  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL2tpa2l0YW1vb24=" title="Follow me on GitHub" aria-label="Follow me on GitHub"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+  <dialog id="search" lang="zh-CN" aria-label="搜索文章 / Search">
+    <div role="search">
+      <input type="search" autofocus aria-label="搜索标题和正文" placeholder="搜索标题和正文">
+      <button id="clear-search" type="button">清空</button>
+      <button id="close-search" type="button">关闭</button>
+    </div>
+    <div role="status"></div>
+    <ul></ul>
+  </dialog>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-
-
+  <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/12/06/AboutTIN/","identifier":"2012/12/06/AboutTIN/","title":"不规则三角网（TIN）"}</script>
+  <script src="/notebook/js/comments.js?v=02fb6a3f" defer></script>
+  <script src="/notebook/js/notebook.js?v=1d23e9f5" defer></script>
+  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
+  <script src="/notebook/js/share.js?v=617fd781" defer></script>
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous"></script>
-<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/sidebar.js"></script><script src="/js/next-boot.js"></script><script src="/js/bookmark.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.4.1/search.js" integrity="sha256-1kfA5uHPf65M5cphT2dvymhkuyHPQp5A53EGZOnOLmc=" crossorigin="anonymous"></script>
-<script src="/js/third-party/search/local-search.js"></script>
-
-
-
-
-  <script src="/js/third-party/fancybox.js"></script>
-
-
-  <script src="/js/third-party/addtoany.js"></script>
-
-  
-
-
-
-
-<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"kikitamap","count":true,"i18n":{"disqus":"disqus"}}</script>
-<script src="/js/third-party/comments/disqus.js"></script>
 
 </body>
 </html>

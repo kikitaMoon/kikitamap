@@ -1,31 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>在Linux上安装ArcGIS许可管理器备忘录 | kikita &amp; Maps</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
   <link rel="mask-icon" href="/images/logo.svg" color="#222">
-  <link rel="manifest" href="/image/manifest.json">
+  <link rel="manifest" href="/images/manifest.json">
   <meta name="google-site-verification" content="D7-VIdezAZxRhdHLyeHi4PbgNGtvMEITdfvlHsTzq40">
   <meta name="msvalidate.01" content="269e6924d5038746f000dbb6ca5057d4">
   <meta name="yandex-verification" content="c1d44182f015562a">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha256-5eIC48iZUHmSlSUz9XtjRyK2mzQkHScZY1WdMaoz74E=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"kikitamap.com","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.21.1","exturl":true,"sidebar":{"position":"right","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"copycode":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":5,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
-
-    <meta name="description" content="这篇文章中使用的环境信息： Red Hat Enterprise Linux Server release 6.4Red Hat Enterprise Linux Server release 5.8ArcGIS License Manager 10.2.2Xmanager 5    **★ 安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点 这里**。   1. 准备安装文件我的Li">
+  
+  <meta name="description" content="这篇文章中使用的环境信息： Red Hat Enterprise Linux Server release 6.4Red Hat Enterprise Linux Server release 5.8ArcGIS License Manager 10.2.2Xmanager 5    **★ 安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点 这里**。   1. 准备安装文件我的Li">
 <meta property="og:type" content="article">
 <meta property="og:title" content="在Linux上安装ArcGIS许可管理器备忘录">
 <meta property="og:url" content="https://kikitamap.com/2015/06/10/DeployAGSLMonLinux/index.html">
@@ -52,274 +43,80 @@
 <meta property="article:tag" content="Linux">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/DeployAGSLMonLinux_vsftp.png">
+  <link rel="canonical" href="https://kikitamap.com/2015/06/10/DeployAGSLMonLinux/">
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
+  <link rel="stylesheet" href="/notebook/css/tokens.css?v=6afcd6bb">
+  <link rel="stylesheet" href="/notebook/css/base.css?v=cb271293">
+  <link rel="stylesheet" href="/notebook/css/lists.css?v=ea272b69">
+  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
+  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
+  <style>:root{--ink:#20282b}@media (prefers-color-scheme:dark){:root{--ink:#d9ddd8}}</style>
 
-
-<link rel="canonical" href="https://kikitamap.com/2015/06/10/DeployAGSLMonLinux/">
-
-
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://kikitamap.com/2015/06/10/DeployAGSLMonLinux/","path":"2015/06/10/DeployAGSLMonLinux/","title":"在Linux上安装ArcGIS许可管理器备忘录"}</script>
-
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>在Linux上安装ArcGIS许可管理器备忘录 | kikita & Maps</title>
-  
-
-
-
-
-
-
-
-
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
-
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
-
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="Toggle navigation bar" role="button">
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">kikita & Maps</p>
-      <i class="logo-line"></i>
-    </a>
-      <p class="site-subtitle" itemprop="description">GIS,spatial and artificial intellegence learning and share</p>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger" aria-label="Search" role="button">
-        <i class="fa fa-search fa-fw fa-lg"></i>
-    </div>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li><li class="menu-item menu-item-schedule"><a href="/schedule/" rel="section"><i class="fa fa-calendar fa-fw"></i>Schedule</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-en"><a href="/en/" rel="section"><i class="fa fa-globe fa-fw"></i>EN</a></li><li class="menu-item menu-item-apps"><a href="/app/" rel="section"><i class="fa fa-th-large fa-fw"></i>Apps</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  <div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="Searching..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</header>
-        
-  
-  <aside class="sidebar">
-
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          Table of Contents
-        </li>
-        <li class="sidebar-nav-overview">
-          Overview
-        </li>
-      </ul>
-
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E2%98%85-%E5%AE%89%E8%A3%85%E4%B9%8B%E5%89%8D%E4%B8%80%E5%AE%9A%E8%A6%81%E4%BA%86%E8%A7%A3%E7%B3%BB%E7%BB%9F%E8%A6%81%E6%B1%82%EF%BC%8C%E8%BF%99%E4%B8%80%E6%AD%A5%E5%BE%88%E9%87%8D%E8%A6%81%EF%BC%8C%E8%BF%99%E9%87%8C%E4%B8%8D%E5%95%B0%E5%97%A6%EF%BC%8C%E8%AF%A6%E6%83%85%E7%82%B9-%E8%BF%99%E9%87%8C-%E3%80%82"><span class="nav-text">**★ 安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点 这里**。</span></a></li></ol></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E5%87%86%E5%A4%87%E5%AE%89%E8%A3%85%E6%96%87%E4%BB%B6"><span class="nav-text">1. 准备安装文件</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E5%88%9B%E5%BB%BA%E8%B4%A6%E6%88%B7"><span class="nav-text">2. 创建账户</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%88%9B%E5%BB%BA-Trusted-Storage%E7%9B%AE%E5%BD%95%E5%B9%B6%E8%B5%8B%E6%9D%83"><span class="nav-text">3. 创建 Trusted Storage目录并赋权</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-%E5%AE%89%E8%A3%85-ArcGIS-License-Manager"><span class="nav-text">4. 安装 ArcGIS License Manager</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-1-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2%E5%AE%89%E8%A3%85"><span class="nav-text">Option 1 图形界面安装</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-2-%E9%9D%99%E9%BB%98%E5%AE%89%E8%A3%85"><span class="nav-text">Option 2 静默安装</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-%E6%8E%88%E6%9D%83%E8%AE%B8%E5%8F%AF"><span class="nav-text">5. 授权许可</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E8%B5%84%E6%BA%90%E6%95%B4%E7%90%86"><span class="nav-text">相关资源整理</span></a></div>
-        </div>
-        <!--/noindex-->
-
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="Xiaoyan MU"
-      src="/images/avatar.gif">
-  <p class="site-author-name" itemprop="name">Xiaoyan MU</p>
-  <div class="site-description" itemprop="description">kikita's Blog | For Tech and Fun</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">213</span>
-          <span class="site-state-item-name">posts</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">3</span>
-        <span class="site-state-item-name">categories</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-          <a href="/tags/">
-        <span class="site-state-item-count">57</span>
-        <span class="site-state-item-name">tags</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL2tpa2l0YW1vb24=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;kikitamoon"><i class="fab fa-github fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="bWFpbHRvOmtpa2l0YS5tYXBAb3V0bG9vay5jb20=" title="E-Mail → mailto:kikita.map@outlook.com"><i class="fa fa-envelope fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly90d2l0dGVyLmNvbS9raWtpdGFtb29u" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;kikitamoon"><i class="fab fa-twitter fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL2tpa2l0YW1vb24=" title="FB Page → https:&#x2F;&#x2F;www.facebook.com&#x2F;kikitamoon"><i class="fab fa-facebook fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly95b3V0dWJlLmNvbS9raWtpdGF5YW4=" title="YouTube → https:&#x2F;&#x2F;youtube.com&#x2F;kikitayan"><i class="fab fa-youtube fa-fw"></i></span>
-      </span>
-  </div>
-
-        </div>
-      </div>
-    </div>
-
+<body class="post-page">
+  <a class="skip" href="#content" lang="en">Skip to content</a>
+  <header class="masthead">
+    <a class="site-name" href="/">KikitaMap</a>
+    <nav aria-label="Main" lang="en"><a href="/">Home</a><a href="/categories/">Categories</a><a href="/archives/">Archive</a><a href="/about/">About</a><a href="/en/">EN</a></nav>
     
-  </aside>
+    <button id="open-search" type="button" aria-label="搜索文章 / Search" aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/></svg>
+    </button>
+    
+  </header>
 
-
-    </div>
-
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
-    <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/06/10/DeployAGSLMonLinux/">
-
+  <main id="content">
+    <div class="ink-line" aria-hidden="true"><i></i></div>
+    
+<article class="post" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/06/10/DeployAGSLMonLinux/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
       <meta itemprop="name" content="Xiaoyan MU">
     </span>
-
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita & Maps">
-      <meta itemprop="description" content="kikita's Blog | For Tech and Fun">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
     </span>
 
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="在Linux上安装ArcGIS许可管理器备忘录 | kikita & Maps">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          在Linux上安装ArcGIS许可管理器备忘录
-        </h1>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2015-06-10 13:00:00" itemprop="dateCreated datePublished" datetime="2015-06-10T13:00:00+08:00">2015-06-10</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">In</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Tech-Notes/" itemprop="url" rel="index"><span itemprop="name">Tech Notes</span></a>
-        </span>
-    </span>
+  <h1 class="post-title" itemprop="name headline">在Linux上安装ArcGIS许可管理器备忘录</h1>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2015-06-10 13:00:00" itemprop="dateCreated datePublished" datetime="2015-06-10T13:00:00+08:00">2015.06.10</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2015/06/10/DeployAGSLMonLinux/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2015/06/10/DeployAGSLMonLinux/">Disqus</span></a>
+  </div>
 
   
+  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E2%98%85-%E5%AE%89%E8%A3%85%E4%B9%8B%E5%89%8D%E4%B8%80%E5%AE%9A%E8%A6%81%E4%BA%86%E8%A7%A3%E7%B3%BB%E7%BB%9F%E8%A6%81%E6%B1%82%EF%BC%8C%E8%BF%99%E4%B8%80%E6%AD%A5%E5%BE%88%E9%87%8D%E8%A6%81%EF%BC%8C%E8%BF%99%E9%87%8C%E4%B8%8D%E5%95%B0%E5%97%A6%EF%BC%8C%E8%AF%A6%E6%83%85%E7%82%B9-%E8%BF%99%E9%87%8C-%E3%80%82"><span class="nav-text">**★ 安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点 这里**。</span></a></li></ol></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E5%87%86%E5%A4%87%E5%AE%89%E8%A3%85%E6%96%87%E4%BB%B6"><span class="nav-text">1. 准备安装文件</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E5%88%9B%E5%BB%BA%E8%B4%A6%E6%88%B7"><span class="nav-text">2. 创建账户</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%88%9B%E5%BB%BA-Trusted-Storage%E7%9B%AE%E5%BD%95%E5%B9%B6%E8%B5%8B%E6%9D%83"><span class="nav-text">3. 创建 Trusted Storage目录并赋权</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-%E5%AE%89%E8%A3%85-ArcGIS-License-Manager"><span class="nav-text">4. 安装 ArcGIS License Manager</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-1-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2%E5%AE%89%E8%A3%85"><span class="nav-text">Option 1 图形界面安装</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-2-%E9%9D%99%E9%BB%98%E5%AE%89%E8%A3%85"><span class="nav-text">Option 2 静默安装</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-%E6%8E%88%E6%9D%83%E8%AE%B8%E5%8F%AF"><span class="nav-text">5. 授权许可</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E8%B5%84%E6%BA%90%E6%95%B4%E7%90%86"><span class="nav-text">相关资源整理</span></a></nav></details>
   
-  <span class="post-meta-item">
-    
-      <span class="post-meta-item-icon">
-        <i class="far fa-comment"></i>
-      </span>
-      <span class="post-meta-item-text">Disqus: </span>
-    
-    <a title="disqus" href="/2015/06/10/DeployAGSLMonLinux/#disqus_thread" itemprop="discussionUrl">
-      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2015/06/10/DeployAGSLMonLinux/" itemprop="commentCount"></span>
-    </a>
-  </span>
-  
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody"><blockquote>
+  <div class="post-body" itemprop="articleBody"><blockquote>
 <p>这篇文章中使用的环境信息：</p>
 <p>Red Hat Enterprise Linux Server release 6.4<br>Red Hat Enterprise Linux Server release 5.8<br>ArcGIS License Manager 10.2.2<br>Xmanager 5</p>
 </blockquote>
 <br>
 
-<h4 id="★-安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点-这里-。"><a href="#★-安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点-这里-。" class="headerlink" title="**★ 安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点 这里**。"></a>**★ 安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点 <span class="exturl" data-url="aHR0cDovL3Jlc291cmNlcy5hcmNnaXMuY29tL2VuL2hlbHAvc3lzdGVtLXJlcXVpcmVtZW50cy8xMC4yLyMvQXJjR0lTXzEwXzJfZm9yX0Rlc2t0b3AvMDE1MTAwMDAwMDAyMDAwMDAwLw==">这里**<i class="fa fa-external-link-alt"></i></span>。</h4><br>
+<h4 id="★-安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点-这里-。"><a href="#★-安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点-这里-。" class="headerlink" title="**★ 安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点 这里**。"></a>**★ 安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点 <a target="_blank" rel="noopener" href="http://resources.arcgis.com/en/help/system-requirements/10.2/#/ArcGIS_10_2_for_Desktop/015100000002000000/">这里**</a>。</h4><br>
 
 
 <h1 id="1-准备安装文件"><a href="#1-准备安装文件" class="headerlink" title="1. 准备安装文件"></a>1. 准备安装文件</h1><p>我的Linux服务器是虚拟机，没有光驱，选择ftp上传安装文件。一般在各种linux的发行版中，默认带有的ftp软件是vsftp。</p>
 <p>检查vsftpd软件是否安装， <strong># rpm -qa|grep vsftp</strong><br>启动 vsftp 服务，**# service vsftpd start**</p>
-<p><img data-src="/images/blogImg/DeployAGSLMonLinux_vsftp.png"></p>
+<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_vsftp.png"></p>
 <p>使用ftp客户端上传 ArcGIS License Manager （LM）安装包。如果上传的 iso 镜像文件之后使用 mount 命令挂载，其实也可以仅将光盘中 LicenseManager 目录下的 linux 文件夹上传，此文件夹为 LM 的Linux安装包。</p>
-<p>包含如下几个文件（夹）：</p>
-<p><img data-src="/images/blogImg/DeployAGSLMonLinux_Setup.png"></p>
+<p>包含如下几个文件（夹）：</p><span id="more"></span>
+<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_Setup.png"></p>
 <br>
 
 <br>
 
 
 <h1 id="2-创建账户"><a href="#2-创建账户" class="headerlink" title="2. 创建账户"></a>2. 创建账户</h1><p>ArcGIS License Manager 不允许 root 账户安装，因此要创建一个其它账户，例如：arcgis</p>
-<p><img data-src="/images/blogImg/DeployAGSLMonLinux_CreateArcGIS.png"></p>
+<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_CreateArcGIS.png"></p>
 <blockquote>
 <p>PS : 如果使用 root 账户直接安装，则会遇到错误提示：</p>
-<p><img data-src="/images/blogImg/DeployAGSLMonLinux_RootError.png"></p>
+<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_RootError.png"></p>
 </blockquote>
 <br>
 
@@ -327,12 +124,12 @@
 
 <h1 id="3-创建-Trusted-Storage目录并赋权"><a href="#3-创建-Trusted-Storage目录并赋权" class="headerlink" title="3. 创建 Trusted Storage目录并赋权"></a>3. 创建 Trusted Storage目录并赋权</h1><p>在安装 ArcGIS License Manager 之前，需要手动创建用于存储许可 Trusted Storage File (TSF) 的目录，具体目录为：“&#x2F;usr&#x2F;local&#x2F;share&#x2F;macrovision&#x2F;storage” </p>
 <p>创建目录：</p>
-<p><img data-src="/images/blogImg/DeployAGSLMonLinux_mkdir.png"></p>
+<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_mkdir.png"></p>
 <p>为目录赋权：</p>
-<p><img data-src="/images/blogImg/DeployAGSLMonLinux_chmod.png"></p>
+<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_chmod.png"></p>
 <blockquote>
 <p>如果不创建这个目录而直接安装 LM 程序，就会遇到 Fatal Error 提示：</p>
-<p><img data-src="/images/blogImg/DeployAGSLMonLinux_GrantError.png"></p>
+<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_GrantError.png"></p>
 </blockquote>
 <br>
 
@@ -346,15 +143,15 @@
 <p>设置DISPLAY环境变量 :<br>例如： <strong>$ export DISPLAY&#x3D;<em>192.168.100.115</em>:0.0</strong></p>
 <p>运行 Setup 文件开始安装，建议使用精细模式（Verbose Mode），这样如果安装失败，我们可以通过运行过程中的消息判断问题的所在。例如，没有创建必要的目录，没有安装必要地包，没有足够的权限，等等问题。</p>
 <p><strong>$ .&#x2F;Setup -v</strong></p>
-<p><img data-src="/images/blogImg/DeployAGSLMonLinux_Setup.png"></p>
+<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_Setup.png"></p>
 <p>稍等片刻，即弹出界面：</p>
-<p><img data-src="/images/blogImg/DeployAGSLMonLinux_GraphicWindows.png"></p>
+<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_GraphicWindows.png"></p>
 <p>后面按照向导，下一步即可，此处省略100字……</p>
 <br>
 
 <h2 id="Option-2-静默安装"><a href="#Option-2-静默安装" class="headerlink" title="Option 2 静默安装"></a><strong>Option 2 静默安装</strong></h2><p>如果选择静默安装也可以，例如：</p>
 <p><strong>$ .&#x2F;Setup -m silent -v -l Yes</strong></p>
-<p><img data-src="/images/blogImg/DeployAGSLMonLinux_Silence.png"></p>
+<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_Silence.png"></p>
 <blockquote>
 <p><strong>如果需要了解安装ArcGIS 许可管理器的选项：</strong></p>
 </blockquote>
@@ -371,9 +168,9 @@
 
 
 <p>仍然建议GUI mode 授权，运行LM安装目录中的 SoftwareAuthorizationLS 程序：</p>
-<p><img data-src="/images/blogImg/DeployAGSLMonLinux_Authorization.png"></p>
+<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_Authorization.png"></p>
 <p>稍后弹出界面：</p>
-<p><img data-src="/images/blogImg/DeployAGSLMonLinux_Authorization2.png"></p>
+<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_Authorization2.png"></p>
 <p>后面按照向导，下一步即可，可以参考windows的授权手册，此处省略100字……</p>
 <br>
 
@@ -385,127 +182,81 @@
 <br>
 
 <h1 id="相关资源整理"><a href="#相关资源整理" class="headerlink" title="相关资源整理"></a>相关资源整理</h1><p>FAQ:  What are the best practices when installing and troubleshooting Esri software on Linux?</p>
-<p><span class="exturl" data-url="aHR0cDovL3N1cHBvcnQuZXNyaS5jb20vZW0va25vd2xlZGdlYmFzZS90ZWNoYXJ0aWNsZXMvZGV0YWlsLzQyOTIx">http://support.esri.com/em/knowledgebase/techarticles/detail/42921<i class="fa fa-external-link-alt"></i></span></p>
+<p><a target="_blank" rel="noopener" href="http://support.esri.com/em/knowledgebase/techarticles/detail/42921">http://support.esri.com/em/knowledgebase/techarticles/detail/42921</a></p>
 <p>HowTo:  Silently authorize ArcGIS License Manager 10.x on Linux</p>
-<p><span class="exturl" data-url="aHR0cDovL3N1cHBvcnQuZXNyaS5jb20vZXMva25vd2xlZGdlYmFzZS90ZWNoYXJ0aWNsZXMvZGV0YWlsLzM4NDEy">http://support.esri.com/es/knowledgebase/techarticles/detail/38412<i class="fa fa-external-link-alt"></i></span></p>
-
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-          <div class="post-tags">
-              <a href="/tags/Deployment/" rel="tag"><i class="fa fa-tag"></i> Deployment</a>
-              <a href="/tags/License/" rel="tag"><i class="fa fa-tag"></i> License</a>
-              <a href="/tags/Linux/" rel="tag"><i class="fa fa-tag"></i> Linux</a>
-          </div>
-
-        
-  <div class="social-like a2a_kit a2a_kit_size_32 a2a_default_style">
-    <a class="a2a_dd" target="_blank" rel="noopener" href="https://www.addtoany.com/share"></a>
-      <a class="a2a_button_x"></a>
-      <a class="a2a_button_linkedin"></a>
-      <a class="a2a_button_facebook"></a>
-      <a class="a2a_button_wechat"></a>
-      <a class="a2a_button_sina_weibo"></a>
-      <a class="a2a_button_pinterest"></a>
-      <a class="a2a_button_email"></a>
-      <a class="a2a_button_copy_link"></a>
-  </div>
-
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/2015/06/09/FeatureHeatMap/" rel="prev" title="羽化效果的HeatMap">
-                  <i class="fa fa-angle-left"></i> 羽化效果的HeatMap
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/2015/06/26/MapDesignPerformance/" rel="next" title="ArcGIS地图设计性能优化">
-                  ArcGIS地图设计性能优化 <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
-    </footer>
-  </article>
+<p><a target="_blank" rel="noopener" href="http://support.esri.com/es/knowledgebase/techarticles/detail/38412">http://support.esri.com/es/knowledgebase/techarticles/detail/38412</a></p>
 </div>
-
-
-
-
-
+  <footer class="post-footer" lang="en">
+    
+    <div class="post-tags"><a href="/tags/Deployment/" rel="tag">Deployment</a><a href="/tags/License/" rel="tag">License</a><a href="/tags/Linux/" rel="tag">Linux</a></div>
+    
+    
+    <div class="share a2a_kit a2a_kit_size_32 a2a_default_style"><a class="a2a_dd" target="_blank" rel="noopener" href="https://www.addtoany.com/share"></a><a class="a2a_button_x"></a><a class="a2a_button_linkedin"></a><a class="a2a_button_facebook"></a><a class="a2a_button_wechat"></a><a class="a2a_button_sina_weibo"></a><a class="a2a_button_pinterest"></a><a class="a2a_button_email"></a><a class="a2a_button_copy_link"></a></div>
+    
+    <nav class="post-nav" aria-label="Posts"><a href="/2015/06/09/FeatureHeatMap/" rel="prev" lang="zh-CN">羽化效果的HeatMap</a><a href="/2015/06/26/MapDesignPerformance/" rel="next" lang="zh-CN">ArcGIS地图设计性能优化</a></nav>
+  </footer>
+</article>
 
     
-  <div class="comments" id="disqus_thread">
-    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
-  </div>
-  
-</div>
+    
+    <section class="comments" id="comments" aria-label="Disqus" lang="en">
+      <button type="button" aria-expanded="false" aria-controls="disqus_thread" hidden class="comments-line"><span class="disqus-comment-count" data-disqus-identifier="2015/06/10/DeployAGSLMonLinux/">Disqus</span></button>
+      <p class="comments-status" role="status"></p>
+      <div id="disqus_thread" hidden></div>
+      <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+    </section>
+
+    
   </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 2012 – 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class=""></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">Xiaoyan MU</span>
-  </div>
-  <div class="powered-by">Powered by <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZy9tdXNlLw==">NexT.Muse</span>
-  </div>
-
+  <footer class="colophon" lang="en">
+    <div class="colophon-author">
+      <img src="/images/avatar.gif" alt="" width="56" height="56">
+      <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
+    <nav aria-label="Site">
+      <a href="/archives/">213 posts</a>
+      <a href="/categories/">3 categories</a>
+      <a href="/tags/">57 tags</a>
+      <a href="/app/">Apps</a>
+      
+    </nav>
+    <nav aria-label="Elsewhere">
+      <a target="_blank" rel="noopener" href="https://github.com/kikitamoon">GitHub</a>
+      <a href="mailto:kikita.map@outlook.com">E-Mail</a>
+      <a target="_blank" rel="noopener" href="https://twitter.com/kikitamoon">Twitter</a>
+      <a target="_blank" rel="noopener" href="https://www.facebook.com/kikitamoon">FB Page</a>
+      <a target="_blank" rel="noopener" href="https://youtube.com/kikitayan">YouTube</a>
+      
+    </nav>
+    <p class="credits">&copy; 2012 – 2026 Xiaoyan MU<br>Powered by <a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a></p>
   </footer>
 
-  
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
+  <div class="reading-tools" lang="en">
+    <button id="bookmark" type="button" aria-label="Bookmark this position" title="Bookmark this position">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16l-5.5 4.5z"/></svg>
+    </button>
+    <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4.5M5.5 11L12 4.5l6.5 6.5"/></svg>
+    </button>
   </div>
-  <div class="sidebar-dimmer"></div>
-  <div class="back-to-top" role="button" aria-label="Back to top">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
-  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
 
-  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL2tpa2l0YW1vb24=" title="Follow me on GitHub" aria-label="Follow me on GitHub"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+  <dialog id="search" lang="zh-CN" aria-label="搜索文章 / Search">
+    <div role="search">
+      <input type="search" autofocus aria-label="搜索标题和正文" placeholder="搜索标题和正文">
+      <button id="clear-search" type="button">清空</button>
+      <button id="close-search" type="button">关闭</button>
+    </div>
+    <div role="status"></div>
+    <ul></ul>
+  </dialog>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-
-
+  <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/06/10/DeployAGSLMonLinux/","identifier":"2015/06/10/DeployAGSLMonLinux/","title":"在Linux上安装ArcGIS许可管理器备忘录"}</script>
+  <script src="/notebook/js/comments.js?v=02fb6a3f" defer></script>
+  <script src="/notebook/js/notebook.js?v=1d23e9f5" defer></script>
+  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
+  <script src="/notebook/js/share.js?v=617fd781" defer></script>
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous"></script>
-<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/sidebar.js"></script><script src="/js/next-boot.js"></script><script src="/js/bookmark.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.4.1/search.js" integrity="sha256-1kfA5uHPf65M5cphT2dvymhkuyHPQp5A53EGZOnOLmc=" crossorigin="anonymous"></script>
-<script src="/js/third-party/search/local-search.js"></script>
-
-
-
-
-  <script src="/js/third-party/fancybox.js"></script>
-
-
-  <script src="/js/third-party/addtoany.js"></script>
-
-  
-
-
-
-
-<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"kikitamap","count":true,"i18n":{"disqus":"disqus"}}</script>
-<script src="/js/third-party/comments/disqus.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,44 @@
+/* Every design value lives here: colours, typefaces, sizes and the page grid. */
+:root {
+  color-scheme: light dark;
+
+  /* 素笺: plain, slightly cool paper and pine-soot ink */
+  --paper: #f3f5f2;
+  --paper-shade: #e8ece8;
+  --print-border: #fdfefd;
+
+  /* One ink in three strengths. --ink is set in _config.shouzha.yml.
+     ink: titles, text, whatever is current     mid: dates, categories, counts, notes     light: lines and edges, never text */
+  --ink-mid: color-mix(in srgb, var(--ink) 74%, var(--paper));
+  --ink-light: color-mix(in srgb, var(--ink) 28%, var(--paper));
+
+  --hand: "Alegreya Notebook", "WenKai Notebook", "Kaiti SC", STKaiti, KaiTi, "Noto Serif CJK SC", serif;
+  --book: "Alegreya Book", "WenKai Notebook", Georgia, "Kaiti SC", KaiTi, serif;
+  --code: ui-monospace, "SF Mono", Menlo, Consolas, "WenKai Notebook", monospace;
+
+  --text: 1.125rem;
+  --small: .9375rem;
+  --title: clamp(1.85rem, 1.45rem + 1.6vw, 2.6rem);
+  --heading: 1.5rem;
+  --subheading: 1.25rem;
+
+  --page: 1040px;
+  --gutter: clamp(20px, 4vw, 32px);
+  --margin-note: 296px;
+  --margin-gap: 64px;
+
+  /* Every list: dates start at the left edge, then the ink axis, then titles. Measured from the left edge. */
+  --axis: 105px;
+  --entry: 136px;
+}
+@media (max-width: 1000px) { :root { --margin-note: 208px; --margin-gap: 48px; } }
+@media (max-width: 720px) { :root { --text: 1.0625rem; --margin-note: 0px; --margin-gap: 0px; --axis: 1px; --entry: 20px; } }
+
+/* 磁青纸: indigo-dyed paper, written on in silver */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #18222c;
+    --paper-shade: #212e3a;
+    --print-border: #d5d9d4;
+  }
+}

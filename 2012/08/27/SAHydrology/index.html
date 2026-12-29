@@ -1,31 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>空间分析之水文分析 | kikita &amp; Maps</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
   <link rel="mask-icon" href="/images/logo.svg" color="#222">
-  <link rel="manifest" href="/image/manifest.json">
+  <link rel="manifest" href="/images/manifest.json">
   <meta name="google-site-verification" content="D7-VIdezAZxRhdHLyeHi4PbgNGtvMEITdfvlHsTzq40">
   <meta name="msvalidate.01" content="269e6924d5038746f000dbb6ca5057d4">
   <meta name="yandex-verification" content="c1d44182f015562a">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha256-5eIC48iZUHmSlSUz9XtjRyK2mzQkHScZY1WdMaoz74E=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"kikitamap.com","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.21.1","exturl":true,"sidebar":{"position":"right","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"copycode":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":5,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
-
-    <meta name="description" content="接收雨水的区域以及雨水到达出水口前所流经的网络被称为水系。流经水系的水流只是通常所说的水文循环的一个子集，水文循环还包括降雨、蒸发和地下水流。水文分析工具重点处理的是水在地表上的运动情况。“水文分析”工具用于为地表水流建立模型。  盆域分析（Basin）：创建描绘所有流域盆地的栅格。 填洼（Fill）：通过填充表面栅格中的汇来移除数据中的小缺陷。 流量（Flow Accumulation）：创建每">
+  
+  <meta name="description" content="接收雨水的区域以及雨水到达出水口前所流经的网络被称为水系。流经水系的水流只是通常所说的水文循环的一个子集，水文循环还包括降雨、蒸发和地下水流。水文分析工具重点处理的是水在地表上的运动情况。“水文分析”工具用于为地表水流建立模型。  盆域分析（Basin）：创建描绘所有流域盆地的栅格。 填洼（Fill）：通过填充表面栅格中的汇来移除数据中的小缺陷。 流量（Flow Accumulation）：创建每">
 <meta property="og:type" content="article">
 <meta property="og:title" content="空间分析之水文分析">
 <meta property="og:url" content="https://kikitamap.com/2012/08/27/SAHydrology/index.html">
@@ -57,251 +48,57 @@
 <meta property="article:tag" content="Spatial Analyst">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/SAHydrology_Toolset.png">
+  <link rel="canonical" href="https://kikitamap.com/2012/08/27/SAHydrology/">
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
+  <link rel="stylesheet" href="/notebook/css/tokens.css?v=6afcd6bb">
+  <link rel="stylesheet" href="/notebook/css/base.css?v=cb271293">
+  <link rel="stylesheet" href="/notebook/css/lists.css?v=ea272b69">
+  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
+  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
+  <style>:root{--ink:#20282b}@media (prefers-color-scheme:dark){:root{--ink:#d9ddd8}}</style>
 
-
-<link rel="canonical" href="https://kikitamap.com/2012/08/27/SAHydrology/">
-
-
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://kikitamap.com/2012/08/27/SAHydrology/","path":"2012/08/27/SAHydrology/","title":"空间分析之水文分析"}</script>
-
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>空间分析之水文分析 | kikita & Maps</title>
-  
-
-
-
-
-
-
-
-
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
-
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
-
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="Toggle navigation bar" role="button">
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">kikita & Maps</p>
-      <i class="logo-line"></i>
-    </a>
-      <p class="site-subtitle" itemprop="description">GIS,spatial and artificial intellegence learning and share</p>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger" aria-label="Search" role="button">
-        <i class="fa fa-search fa-fw fa-lg"></i>
-    </div>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li><li class="menu-item menu-item-schedule"><a href="/schedule/" rel="section"><i class="fa fa-calendar fa-fw"></i>Schedule</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-en"><a href="/en/" rel="section"><i class="fa fa-globe fa-fw"></i>EN</a></li><li class="menu-item menu-item-apps"><a href="/app/" rel="section"><i class="fa fa-th-large fa-fw"></i>Apps</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  <div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="Searching..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</header>
-        
-  
-  <aside class="sidebar">
-
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          Table of Contents
-        </li>
-        <li class="sidebar-nav-overview">
-          Overview
-        </li>
-      </ul>
-
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%B5%81%E5%90%91%EF%BC%88Flow-Direction%EF%BC%89"><span class="nav-text">一、流向（Flow Direction）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%B1%87%EF%BC%88Sink%EF%BC%89"><span class="nav-text">二、汇（Sink）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%A1%AB%E6%B4%BC%EF%BC%88Fill%EF%BC%89"><span class="nav-text">三、填洼（Fill）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%B5%81%E9%87%8F%EF%BC%88Flow-Accumulation%EF%BC%89"><span class="nav-text">四、流量（Flow Accumulation）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%B2%B3%E7%BD%91%E5%88%86%E7%BA%A7%EF%BC%88Stream-Order%EF%BC%89"><span class="nav-text">五、河网分级（Stream Order）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E6%A0%85%E6%A0%BC%E6%B2%B3%E7%BD%91%E7%9F%A2%E9%87%8F%E5%8C%96%EF%BC%88Stream-to-Feature%EF%BC%89"><span class="nav-text">六、栅格河网矢量化（Stream to Feature）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E6%B2%B3%E6%B5%81%E8%BF%9E%E6%8E%A5%EF%BC%88Stream-link%EF%BC%89"><span class="nav-text">七、河流连接（Stream link）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E6%B0%B4%E6%B5%81%E9%95%BF%E5%BA%A6%EF%BC%88Flow-Length%EF%BC%89"><span class="nav-text">八、水流长度（Flow Length）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E6%8D%95%E6%8D%89%E5%80%BE%E6%B3%BB%E7%82%B9%EF%BC%88Snap-pour-point%EF%BC%89"><span class="nav-text">九、捕捉倾泻点（Snap pour point）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8D%81%E3%80%81%E5%88%86%E6%B0%B4%E5%B2%AD%EF%BC%88Watershed%EF%BC%89"><span class="nav-text">十、分水岭（Watershed）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8D%81%E4%B8%80%E3%80%81%E7%9B%86%E5%9F%9F"><span class="nav-text">十一、盆域</span></a></li></ol></div>
-        </div>
-        <!--/noindex-->
-
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="Xiaoyan MU"
-      src="/images/avatar.gif">
-  <p class="site-author-name" itemprop="name">Xiaoyan MU</p>
-  <div class="site-description" itemprop="description">kikita's Blog | For Tech and Fun</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">213</span>
-          <span class="site-state-item-name">posts</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">3</span>
-        <span class="site-state-item-name">categories</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-          <a href="/tags/">
-        <span class="site-state-item-count">57</span>
-        <span class="site-state-item-name">tags</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL2tpa2l0YW1vb24=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;kikitamoon"><i class="fab fa-github fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="bWFpbHRvOmtpa2l0YS5tYXBAb3V0bG9vay5jb20=" title="E-Mail → mailto:kikita.map@outlook.com"><i class="fa fa-envelope fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly90d2l0dGVyLmNvbS9raWtpdGFtb29u" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;kikitamoon"><i class="fab fa-twitter fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL2tpa2l0YW1vb24=" title="FB Page → https:&#x2F;&#x2F;www.facebook.com&#x2F;kikitamoon"><i class="fab fa-facebook fa-fw"></i></span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly95b3V0dWJlLmNvbS9raWtpdGF5YW4=" title="YouTube → https:&#x2F;&#x2F;youtube.com&#x2F;kikitayan"><i class="fab fa-youtube fa-fw"></i></span>
-      </span>
-  </div>
-
-        </div>
-      </div>
-    </div>
-
+<body class="post-page">
+  <a class="skip" href="#content" lang="en">Skip to content</a>
+  <header class="masthead">
+    <a class="site-name" href="/">KikitaMap</a>
+    <nav aria-label="Main" lang="en"><a href="/">Home</a><a href="/categories/">Categories</a><a href="/archives/">Archive</a><a href="/about/">About</a><a href="/en/">EN</a></nav>
     
-  </aside>
+    <button id="open-search" type="button" aria-label="搜索文章 / Search" aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/></svg>
+    </button>
+    
+  </header>
 
-
-    </div>
-
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
-    <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/08/27/SAHydrology/">
-
+  <main id="content">
+    <div class="ink-line" aria-hidden="true"><i></i></div>
+    
+<article class="post" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/08/27/SAHydrology/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
       <meta itemprop="name" content="Xiaoyan MU">
     </span>
-
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita & Maps">
-      <meta itemprop="description" content="kikita's Blog | For Tech and Fun">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
     </span>
 
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="空间分析之水文分析 | kikita & Maps">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          空间分析之水文分析
-        </h1>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2012-08-27 09:11:00" itemprop="dateCreated datePublished" datetime="2012-08-27T09:11:00+08:00">2012-08-27</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">In</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Tech-Notes/" itemprop="url" rel="index"><span itemprop="name">Tech Notes</span></a>
-        </span>
-    </span>
+  <h1 class="post-title" itemprop="name headline">空间分析之水文分析</h1>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2012-08-27 09:11:00" itemprop="dateCreated datePublished" datetime="2012-08-27T09:11:00+08:00">2012.08.27</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2012/08/27/SAHydrology/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/08/27/SAHydrology/">Disqus</span></a>
+  </div>
 
   
+  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%B5%81%E5%90%91%EF%BC%88Flow-Direction%EF%BC%89"><span class="nav-text">一、流向（Flow Direction）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%B1%87%EF%BC%88Sink%EF%BC%89"><span class="nav-text">二、汇（Sink）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%A1%AB%E6%B4%BC%EF%BC%88Fill%EF%BC%89"><span class="nav-text">三、填洼（Fill）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%B5%81%E9%87%8F%EF%BC%88Flow-Accumulation%EF%BC%89"><span class="nav-text">四、流量（Flow Accumulation）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%B2%B3%E7%BD%91%E5%88%86%E7%BA%A7%EF%BC%88Stream-Order%EF%BC%89"><span class="nav-text">五、河网分级（Stream Order）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E6%A0%85%E6%A0%BC%E6%B2%B3%E7%BD%91%E7%9F%A2%E9%87%8F%E5%8C%96%EF%BC%88Stream-to-Feature%EF%BC%89"><span class="nav-text">六、栅格河网矢量化（Stream to Feature）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E6%B2%B3%E6%B5%81%E8%BF%9E%E6%8E%A5%EF%BC%88Stream-link%EF%BC%89"><span class="nav-text">七、河流连接（Stream link）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E6%B0%B4%E6%B5%81%E9%95%BF%E5%BA%A6%EF%BC%88Flow-Length%EF%BC%89"><span class="nav-text">八、水流长度（Flow Length）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E6%8D%95%E6%8D%89%E5%80%BE%E6%B3%BB%E7%82%B9%EF%BC%88Snap-pour-point%EF%BC%89"><span class="nav-text">九、捕捉倾泻点（Snap pour point）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8D%81%E3%80%81%E5%88%86%E6%B0%B4%E5%B2%AD%EF%BC%88Watershed%EF%BC%89"><span class="nav-text">十、分水岭（Watershed）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8D%81%E4%B8%80%E3%80%81%E7%9B%86%E5%9F%9F"><span class="nav-text">十一、盆域</span></a></li></ol></nav></details>
   
-  <span class="post-meta-item">
-    
-      <span class="post-meta-item-icon">
-        <i class="far fa-comment"></i>
-      </span>
-      <span class="post-meta-item-text">Disqus: </span>
-    
-    <a title="disqus" href="/2012/08/27/SAHydrology/#disqus_thread" itemprop="discussionUrl">
-      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2012/08/27/SAHydrology/" itemprop="commentCount"></span>
-    </a>
-  </span>
-  
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody"><p>接收雨水的区域以及雨水到达出水口前所流经的网络被称为水系。流经水系的水流只是通常所说的水文循环的一个子集，水文循环还包括降雨、蒸发和地下水流。水文分析工具重点处理的是水在地表上的运动情况。“水文分析”工具用于为地表水流建立模型。</p>
-<p><img data-src="/images/blogImg/SAHydrology_Toolset.png"></p>
+  <div class="post-body" itemprop="articleBody"><p>接收雨水的区域以及雨水到达出水口前所流经的网络被称为水系。流经水系的水流只是通常所说的水文循环的一个子集，水文循环还包括降雨、蒸发和地下水流。水文分析工具重点处理的是水在地表上的运动情况。“水文分析”工具用于为地表水流建立模型。</p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_Toolset.png"></p>
 <p><strong>盆域分析（Basin）</strong>：创建描绘所有流域盆地的栅格。</p>
 <p><strong>填洼（Fill）</strong>：通过填充表面栅格中的汇来移除数据中的小缺陷。</p>
 <p><strong>流量（Flow Accumulation）</strong>：创建每个像元累积流量的栅格。可选择性应用权重系数。</p>
@@ -309,30 +106,30 @@
 <p><strong>水流长度（Flow length）</strong>：计算沿每个像元的流路径的上游（或下游）距离或加权距离。</p>
 <p><strong>汇（Sink）</strong>：创建识别所有汇或内流水系区域的栅格。</p>
 <p><strong>捕捉倾泻点（Snap pour point）</strong>：将倾泻点捕捉到指定范围内累积流量最大的像元。</p>
-<p><strong>河流连接（Stream link）</strong>：向各交汇点之间的栅格线状网络的各部分分配唯一值。</p>
+<p><strong>河流连接（Stream link）</strong>：向各交汇点之间的栅格线状网络的各部分分配唯一值。</p><span id="more"></span>
 <p><strong>河网分级（Stream Order）</strong>：为表示线状网络分支的栅格线段指定数值顺序。</p>
 <p><strong>栅格河网矢量化（Stream to Feature）</strong>：将表示线状网络的栅格转换为表示线状网络的要素。</p>
 <p><strong>分水岭（Watershed）</strong>：确定栅格中一组像元之上的汇流区域。</p>
 <br>
 
 <p>了解水系的术语，如下图：</p>
-<p><img data-src="/images/blogImg/SAHydrology_Term.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_Term.png"></p>
 <p>以下流程图显示的是从数字高程模型 (DEM) 中提取水文信息（如分水岭边界和河流网络）的过程：</p>
-<p><img data-src="/images/blogImg/SAHydrology_Workflow.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_Workflow.png"></p>
 <p>现在就以手中的这个DEM为例来依次使用工具集中的工具，来学习这部分功能：</p>
-<p><img data-src="/images/blogImg/SAHydrology_DEM.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_DEM.png"></p>
 <br>
 
 <h1 id="一、流向（Flow-Direction）"><a href="#一、流向（Flow-Direction）" class="headerlink" title="一、流向（Flow Direction）"></a>一、流向（Flow Direction）</h1><p>流向工具的输出是值范围介于 1 到 255 之间的整型栅格。从中心出发的各个方向值为：</p>
-<p><img data-src="/images/blogImg/SAHydrology_FlowDirection.gif"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_FlowDirection.gif"></p>
 <p>例如，如果最陡下降方向位于当前处理像元的左侧，则将该处理像元的流向编码将为 16。</p>
 <p>如果像元的 z 值在多个方向上均发生相同变化，并且该像元是凹陷点的一部分，则该像元的流向将被视为未定义。此时，该像元在输出流向栅格中的值将为这些方向的总和。例如，如果 z 值向右（流向 &#x3D; 1）和向下（流向 &#x3D; 4）的变化相同，则该像元的流向为 1 + 4 &#x3D; 5。可以使用汇工具将具有未定义流向的像元标记为凹陷点。</p>
-<p><img data-src="/images/blogImg/SAHydrology_FLowDirection2.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_FLowDirection2.png"></p>
 <br>
 
 <h1 id="二、汇（Sink）"><a href="#二、汇（Sink）" class="headerlink" title="二、汇（Sink）"></a>二、汇（Sink）</h1><p>汇是指流向栅格中流向无法被赋予八个有效值之一的一个或一组空间连接像元。汇被视为具有未定义的流向，并被赋予等于其可能方向总和的值。</p>
 <p>汇工具的输出是一个整型栅格，其中每个汇都被赋予一个唯一值。汇的编号介于 1 到汇的数量之间。</p>
-<p><img data-src="/images/blogImg/SAHydrology_Sink.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_Sink.png"></p>
 <br>
 
 <h1 id="三、填洼（Fill）"><a href="#三、填洼（Fill）" class="headerlink" title="三、填洼（Fill）"></a>三、填洼（Fill）</h1><p>通过填充表面栅格中的汇来移除数据中的小缺陷。</p>
@@ -345,9 +142,9 @@
 <h1 id="四、流量（Flow-Accumulation）"><a href="#四、流量（Flow-Accumulation）" class="headerlink" title="四、流量（Flow Accumulation）"></a>四、流量（Flow Accumulation）</h1><p>创建每个像元累积流量的栅格。流量累积将基于流入输出栅格中每个像元的像元数。</p>
 <p>高流量的输出像元是集中流动区域，可用于标识河道。流量为零的输出像元是局部地形高点，可用于识别山脊。</p>
 <p>流量工具不遵循压缩环境设置。输出栅格将始终处于未压缩状态。</p>
-<p><img data-src="/images/blogImg/SAHydrology_FLowAccu.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_FLowAccu.png"></p>
 <p>通过上面的填洼，求流向，得到如下流量图，看到了河道：</p>
-<p><img data-src="/images/blogImg/SAHydrology_FlowAccu2.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_FlowAccu2.png"></p>
 <br>
 
 <h1 id="五、河网分级（Stream-Order）"><a href="#五、河网分级（Stream-Order）" class="headerlink" title="五、河网分级（Stream Order）"></a>五、河网分级（Stream Order）</h1><p>河网分级是一种将级别数分配给河流网络中的连接线的方法。此级别是一种根据支流数对河流类型进行识别和分类的方法。仅需知道河流的级别，即可推断出河流的某些特征。</p>
@@ -355,28 +152,28 @@
 <p><strong>Strahler 河流分级方法：</strong></p>
 <p>在 Strahler 法中，所有没有支流的连接线都被分为 1 级，它们称为第一级别。当级别相同的河流交汇时，河网分级将升高。</p>
 <p>因此，两条一级连接线相交会创建一条二级连接线，两条二级连接线相交会创建一条三级连接线，依此类推。但是，级别不同的两条连接线相交不会使级别升高。例如，一条一级连接线和一条二级连接线相交不会创建一条三级连接线，但会保留最高级连接线的级别。</p>
-<p><img data-src="/images/blogImg/SAHydrology_Strahler.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_Strahler.png"></p>
 <p><strong>Shreve 河流分级方法：</strong></p>
 <p>Shreve 法考虑网络中的所有连接线。与 Strahler 法相同，所有外连接线都被分为 1 级。但对于 Shreve 法中的内连接线，级别是增加的。例如，两条一级连接线相交会创建一条二级连接线，一条一级连接线和一条二级连接线相交会创建一条三级连接线，而一条二级连接线和一条三级连接线相交则会创建一条五级连接线。</p>
 <p>因为级别可增加，所以 Shreve 法中的数字有时指的是量级，而不是级别。在 Shreve 法中，连接线的量级是指上游连接线的数量。</p>
-<p><img data-src="/images/blogImg/SAHydrology_Shreve.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_Shreve.png"></p>
 <br>
 
 <h1 id="六、栅格河网矢量化（Stream-to-Feature）"><a href="#六、栅格河网矢量化（Stream-to-Feature）" class="headerlink" title="六、栅格河网矢量化（Stream to Feature）"></a>六、栅格河网矢量化（Stream to Feature）</h1><p>栅格河网矢量化工具使用的算法主要用于矢量化河流网络或任何表示方向已知的栅格线性网络的栅格。</p>
 <p>该工具使用方向栅格来帮助矢量化相交像元和相邻像元。可将两个值相同的相邻栅格河网矢量化为两条平行线。</p>
 <p>这与栅格转折线 (Raster to Polyline) 工具相反，后者通常更倾向于将线折叠在一起。下图是两者的对比：</p>
-<p><img data-src="/images/blogImg/SAHydrology_Stream2Feature.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_Stream2Feature.png"></p>
 <br>
 
 <h1 id="七、河流连接（Stream-link）"><a href="#七、河流连接（Stream-link）" class="headerlink" title="七、河流连接（Stream link）"></a>七、河流连接（Stream link）</h1><p>向各交汇点之间的栅格线状网络的各部分分配唯一值。</p>
 <p>“连接”是指连接两个相邻交汇点、连接一个交汇点和出水口或连接一个交汇点和分水岭的河道的河段。</p>
-<p><img data-src="/images/blogImg/SAHydrology_Streamlink1.gif"></p>
-<p><img data-src="/images/blogImg/SAHydrology_Streamlink2.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_Streamlink1.gif"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_Streamlink2.png"></p>
 <br>
 
 <h1 id="八、水流长度（Flow-Length）"><a href="#八、水流长度（Flow-Length）" class="headerlink" title="八、水流长度（Flow Length）"></a>八、水流长度（Flow Length）</h1><p>水流长度工具的主要用途是计算给定盆地内最长水流的长度。该度量值常用于计算盆地的聚集时间。这可使用 UPSTREAM 选项来完成。</p>
 <p>该工具也可通过将权重栅格用作下坡运动的阻抗，来创建假设降雨和径流事件的距离-面积图。</p>
-<p><img data-src="/images/blogImg/SAHydrology_Flowlength1.png">   <img data-src="/images/blogImg/SAHydrology_Flowlength2.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_Flowlength1.png">   <img loading="lazy" src="/images/blogImg/SAHydrology_Flowlength2.png"></p>
 <br>
 
 <h1 id="九、捕捉倾泻点（Snap-pour-point）"><a href="#九、捕捉倾泻点（Snap-pour-point）" class="headerlink" title="九、捕捉倾泻点（Snap pour point）"></a>九、捕捉倾泻点（Snap pour point）</h1><p>捕捉倾泻点工具用于确保在使用分水岭工具描绘流域盆地时选择累积流量大的点。</p>
@@ -384,133 +181,88 @@
 <br>
 
 <h1 id="十、分水岭（Watershed）"><a href="#十、分水岭（Watershed）" class="headerlink" title="十、分水岭（Watershed）"></a>十、分水岭（Watershed）</h1><p>确定栅格中一组像元之上的汇流区域。</p>
-<p><img data-src="/images/blogImg/SAHydrology_Watershed.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_Watershed.png"></p>
 <br>
 
 <h1 id="十一、盆域"><a href="#十一、盆域" class="headerlink" title="十一、盆域"></a>十一、盆域</h1><p>创建描绘所有流域盆地的栅格。</p>
 <p>通过识别盆地间的山脊线，在分析窗口中描绘流域盆地。通过分析输入流向栅格数据找出属于同一流域盆地的所有已连接像元组。通过定位窗口边缘的倾泻点（水将从栅格倾泻出的地方）及凹陷点，然后再识别每个倾泻点上的汇流区域，来创建流域盆地。这样就得到流域盆地的栅格。</p>
 <p>以下是盆域分析示例：</p>
-<p><img data-src="/images/blogImg/SAHydrology_bash.png"></p>
+<p><img loading="lazy" src="/images/blogImg/SAHydrology_bash.png"></p>
 <br>
 
 <p>That’s all.</p>
-
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-          <div class="post-tags">
-              <a href="/tags/Geoprocessing/" rel="tag"><i class="fa fa-tag"></i> Geoprocessing</a>
-              <a href="/tags/Spatial-Analyst/" rel="tag"><i class="fa fa-tag"></i> Spatial Analyst</a>
-          </div>
-
-        
-  <div class="social-like a2a_kit a2a_kit_size_32 a2a_default_style">
-    <a class="a2a_dd" target="_blank" rel="noopener" href="https://www.addtoany.com/share"></a>
-      <a class="a2a_button_x"></a>
-      <a class="a2a_button_linkedin"></a>
-      <a class="a2a_button_facebook"></a>
-      <a class="a2a_button_wechat"></a>
-      <a class="a2a_button_sina_weibo"></a>
-      <a class="a2a_button_pinterest"></a>
-      <a class="a2a_button_email"></a>
-      <a class="a2a_button_copy_link"></a>
-  </div>
-
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/2012/08/27/SAMultiDimensions/" rel="prev" title="空间分析之多元分析">
-                  <i class="fa fa-angle-left"></i> 空间分析之多元分析
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/2012/11/17/ArcSceneArcGlobe/" rel="next" title="了解 ArcScene 与 ArcGlobe">
-                  了解 ArcScene 与 ArcGlobe <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
-    </footer>
-  </article>
 </div>
-
-
-
-
-
+  <footer class="post-footer" lang="en">
+    
+    <div class="post-tags"><a href="/tags/Geoprocessing/" rel="tag">Geoprocessing</a><a href="/tags/Spatial-Analyst/" rel="tag">Spatial Analyst</a></div>
+    
+    
+    <div class="share a2a_kit a2a_kit_size_32 a2a_default_style"><a class="a2a_dd" target="_blank" rel="noopener" href="https://www.addtoany.com/share"></a><a class="a2a_button_x"></a><a class="a2a_button_linkedin"></a><a class="a2a_button_facebook"></a><a class="a2a_button_wechat"></a><a class="a2a_button_sina_weibo"></a><a class="a2a_button_pinterest"></a><a class="a2a_button_email"></a><a class="a2a_button_copy_link"></a></div>
+    
+    <nav class="post-nav" aria-label="Posts"><a href="/2012/08/27/SAMultiDimensions/" rel="prev" lang="zh-CN">空间分析之多元分析</a><a href="/2012/11/17/ArcSceneArcGlobe/" rel="next" lang="zh-CN">了解 ArcScene 与 ArcGlobe</a></nav>
+  </footer>
+</article>
 
     
-  <div class="comments" id="disqus_thread">
-    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
-  </div>
-  
-</div>
+    
+    <section class="comments" id="comments" aria-label="Disqus" lang="en">
+      <button type="button" aria-expanded="false" aria-controls="disqus_thread" hidden class="comments-line"><span class="disqus-comment-count" data-disqus-identifier="2012/08/27/SAHydrology/">Disqus</span></button>
+      <p class="comments-status" role="status"></p>
+      <div id="disqus_thread" hidden></div>
+      <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+    </section>
+
+    
   </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 2012 – 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class=""></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">Xiaoyan MU</span>
-  </div>
-  <div class="powered-by">Powered by <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZy9tdXNlLw==">NexT.Muse</span>
-  </div>
-
+  <footer class="colophon" lang="en">
+    <div class="colophon-author">
+      <img src="/images/avatar.gif" alt="" width="56" height="56">
+      <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
+    <nav aria-label="Site">
+      <a href="/archives/">213 posts</a>
+      <a href="/categories/">3 categories</a>
+      <a href="/tags/">57 tags</a>
+      <a href="/app/">Apps</a>
+      
+    </nav>
+    <nav aria-label="Elsewhere">
+      <a target="_blank" rel="noopener" href="https://github.com/kikitamoon">GitHub</a>
+      <a href="mailto:kikita.map@outlook.com">E-Mail</a>
+      <a target="_blank" rel="noopener" href="https://twitter.com/kikitamoon">Twitter</a>
+      <a target="_blank" rel="noopener" href="https://www.facebook.com/kikitamoon">FB Page</a>
+      <a target="_blank" rel="noopener" href="https://youtube.com/kikitayan">YouTube</a>
+      
+    </nav>
+    <p class="credits">&copy; 2012 – 2026 Xiaoyan MU<br>Powered by <a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a></p>
   </footer>
 
-  
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
+  <div class="reading-tools" lang="en">
+    <button id="bookmark" type="button" aria-label="Bookmark this position" title="Bookmark this position">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16l-5.5 4.5z"/></svg>
+    </button>
+    <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4.5M5.5 11L12 4.5l6.5 6.5"/></svg>
+    </button>
   </div>
-  <div class="sidebar-dimmer"></div>
-  <div class="back-to-top" role="button" aria-label="Back to top">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
-  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
 
-  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL2tpa2l0YW1vb24=" title="Follow me on GitHub" aria-label="Follow me on GitHub"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+  <dialog id="search" lang="zh-CN" aria-label="搜索文章 / Search">
+    <div role="search">
+      <input type="search" autofocus aria-label="搜索标题和正文" placeholder="搜索标题和正文">
+      <button id="clear-search" type="button">清空</button>
+      <button id="close-search" type="button">关闭</button>
+    </div>
+    <div role="status"></div>
+    <ul></ul>
+  </dialog>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-
-
+  <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/08/27/SAHydrology/","identifier":"2012/08/27/SAHydrology/","title":"空间分析之水文分析"}</script>
+  <script src="/notebook/js/comments.js?v=02fb6a3f" defer></script>
+  <script src="/notebook/js/notebook.js?v=1d23e9f5" defer></script>
+  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
+  <script src="/notebook/js/share.js?v=617fd781" defer></script>
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous"></script>
-<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/sidebar.js"></script><script src="/js/next-boot.js"></script><script src="/js/bookmark.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.4.1/search.js" integrity="sha256-1kfA5uHPf65M5cphT2dvymhkuyHPQp5A53EGZOnOLmc=" crossorigin="anonymous"></script>
-<script src="/js/third-party/search/local-search.js"></script>
-
-
-
-
-  <script src="/js/third-party/fancybox.js"></script>
-
-
-  <script src="/js/third-party/addtoany.js"></script>
-
-  
-
-
-
-
-<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"kikitamap","count":true,"i18n":{"disqus":"disqus"}}</script>
-<script src="/js/third-party/comments/disqus.js"></script>
 
 </body>
 </html>
