@@ -89,6 +89,50 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2018/11/11/qiniuIssue/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2018/11/11/qiniuIssue/" itemprop="url">解决七牛云存储bucket无法访问问题</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2018-11-11 08:56:07" itemprop="dateCreated datePublished" datetime="2018-11-11T08:56:07+08:00">2018.11.11</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2018/11/11/qiniuIssue/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2018/11/11/qiniuIssue/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>因为工作的事情，最近忙于切换节奏适应新环境，有一个月没来 kikitaMap “巡检”了。果然昨天发现了小故障，七牛云存储的存储空间的临时域名失效了，之上的我的图床也就挂了。涉及到的对象：<a href="https://kikitamap.com/categories/%E7%A2%8E%E7%A2%8E%E5%BF%B5/">碎碎念</a> 、<a href="http://kikitamap.com/categories/%E7%9B%B8%E6%9C%BA%E9%87%8C/">Visual Musing</a> 中的全部图片和 <a href="https://kikitamap.com/categories/%E6%9C%A8%E5%B7%A5%E5%BC%80%E7%89%A9/">Tech Notes</a> 的小部分博客中图片。Just too bad …</p>
+<h2 id="解决方法建议"><a href="#解决方法建议" class="headerlink" title="解决方法建议"></a>解决方法建议</h2><p>这种情况下只能发工单联系技术支持了，七牛的技术支持回复比较及时，给出了解决方案，如下：</p>
+<blockquote>
+<p>有两种方式来获取文件：</p>
+<ol>
+<li>您需要先新建一个同区域存储空间，会分配一个新的测试域名到新空间。<br>通过qshell batchcopy 到有域名的同区域空间然后再进行qdownload下载操作<br>1）<code>qshell listbucket 原bucket名 list.txt</code><br>​       （list出全部文件，<a target="_blank" rel="noopener" href="https://github.com/qiniu/qshell/blob/master/docs/listbucket.md">listbucket的文档</a>）</li>
+</ol>
+<p>2）<code>cat list.txt | awk &#39;&#123;print $1&#125;&#39; &gt;list_final.txt</code><br>​       （用awk获取list结果的第一列）<br>3）<code>qshell batchcopy 原bucket名 新bucket名 list_final.txt</code><br>​       （复制到新bucket的文件和原bucket文件名一致，<a target="_blank" rel="noopener" href="https://github.com/qiniu/qshell/blob/master/docs/batchcopy.md">batchcopy的文档</a>）<br>4）<code>qshell qdownload newfilelist.txt</code><br>​      （newfilelist.txt为下载的<a target="_blank" rel="noopener" href="https://github.com/qiniu/qshell/blob/master/docs/qdownload.md">配置文档</a>）</p>
+</blockquote>
+<blockquote>
+<p>qshell安装包及文档请参考<br> <a target="_blank" rel="noopener" href="https://developer.qiniu.com/kodo/tools/1302/qshell">https://developer.qiniu.com/kodo/tools/1302/qshell</a></p>
+<p>如果您不熟悉命令行工具的安装使用，也可以结合文档最后提供的视频教程<br> <a target="_blank" rel="noopener" href="https://developer.qiniu.com/kodo/tools/1302/qshell#9">https://developer.qiniu.com/kodo/tools/1302/qshell#9</a></p>
+</blockquote>
+<blockquote>
+<ol start="2">
+<li>使用工具qrsctl<br><a target="_blank" rel="noopener" href="https://developer.qiniu.com/kodo/tools/1300/qrsctl">https://developer.qiniu.com/kodo/tools/1300/qrsctl</a><br><code>qrsctl get &lt;bucket&gt; &lt;file&gt; &lt;file&gt;</code></li>
+</ol>
+</blockquote>
+<h2 id="实践过程"><a href="#实践过程" class="headerlink" title="实践过程"></a>实践过程</h2><p>选择了第一种方式，问题解决，因为看起来像是批量的。</p>
+<p>按照提示下载的zip包类似 qshell-v2.2.0.zip 这样的名字，里面包含了Windows，Linux，Mac各操作系统使用的程序。</p>
+<p>我以Mac为例，使用Mac自带的 Commandline 访问解压之后的文件夹 qshell-v2.2.0。</p></div>
+  <a class="read-more" href="/2018/11/11/qiniuIssue/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2018/09/27/partialUpdateVTPKv3/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -260,48 +304,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2018/07/23/CompactCache/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2018/07/23/CompactCache/" itemprop="url">紧凑型缓存技术小结</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2018-07-23 12:49:48" itemprop="dateCreated datePublished" datetime="2018-07-23T12:49:48+08:00">2018.07.23</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2018/07/23/CompactCache/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2018/07/23/CompactCache/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><h2 id="Tiling-Scheme"><a href="#Tiling-Scheme" class="headerlink" title="Tiling Scheme"></a>Tiling Scheme</h2><p>每个缓存服务的切片目录中都会包含一个 <strong>Conf.xml</strong>，也是就是tile scheme 文件了。</p>
-<p>这个文件包含了很多有关切片设置的信息：</p>
-<ul>
-<li>Spatial reference information</li>
-<li>Tile origin</li>
-<li>Tile width&#x2F;height</li>
-<li>DPI</li>
-<li>LODs (Levels of detail - scales)</li>
-<li>Tile Image format</li>
-<li>Compression quality</li>
-<li>Antialiasing settings</li>
-<li>Storage method</li>
-</ul>
-<h2 id="Version-Issue"><a href="#Version-Issue" class="headerlink" title="Version Issue"></a>Version Issue</h2><p>紧凑型缓存的存储格式为**.bundle** 。但有时我们会看到缓存目录中包含**.bundlx** 这样的文件，这说明这些缓存是ArcGIS 10.2.2 或以下版本创建的。从 ArcGIS 10.3 开始，紧凑型缓存做了些改进， .bundlx（tile index information） 文件被包含到了 .bundle 文件中 ，从而进一步降低了文件的数量。</p>
-<p>你可以在缓存服务的tiling scheme “<strong>Conf.xml</strong>“ 中查看确认：</p>
-<p><em>10.3 or later (Compact cache V1)</em></p>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">CacheStorageInfo</span> <span class="attr">xsi:type</span>=<span class="string">&#x27;typens:CacheStorageInfo&#x27;</span>&gt;</span></span><br><span class="line">	<span class="tag">&lt;<span class="name">StorageFormat</span>&gt;</span>esriMapCacheStorageModeCompact<span class="tag">&lt;/<span class="name">StorageFormat</span>&gt;</span></span><br><span class="line">	<span class="tag">&lt;<span class="name">PacketSize</span>&gt;</span>128<span class="tag">&lt;/<span class="name">PacketSize</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">CacheStorageInfo</span>&gt;</span></span><br></pre></td></tr></table></figure>
-
-<p><em>10.2.2 or former (Compact cache V2)</em></p></div>
-  <a class="read-more" href="/2018/07/23/CompactCache/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/6/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/">6</a><span class="page-number current">7</span><a class="page-number" href="/page/8/">8</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/8/"></a></nav>
 
@@ -316,7 +318,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">214 posts</a>
+      <a href="/archives/">215 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

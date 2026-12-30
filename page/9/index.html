@@ -88,6 +88,41 @@
 <div class="ink-line axis" aria-hidden="true"><i></i></div>
 
 
+<article class="post excerpt" data-practice="visual" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2018/04/04/Parthenon/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2018/04/04/Parthenon/" itemprop="url">Parthenon Temple</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2018-04-04 12:00:00" itemprop="dateCreated datePublished" datetime="2018-04-04T12:00:00+08:00">2018.04.04</time>
+    <a href="/categories/Visual-Musing/" itemprop="articleSection">Visual Musing</a>
+    <a class="comment-link" href="/2018/04/04/Parthenon/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2018/04/04/Parthenon/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><blockquote>
+<p>摄于 2014-5-9, Acropolis, Athens, Greece</p>
+</blockquote>
+<p>CityEngine的教程中刚好有个Parthenon Temple 的 Demo</p>
+<p><img loading="lazy" src="/images/blogImg/Parthenon_ParthenonModel.png"></p>
+<p>不禁会想起在雅典卫城里它的断壁残垣，晒晒我们的合影</p>
+<p>不知道几年过去，修复工作又向前推进了多少</p>
+<p>那些带有编号的石头是不是已经归位了呢</p>
+<p><img loading="lazy" src="/images/blogImg/Parthenon_Athens.jpg"></p>
+<p>整个卫城中我最喜欢的是上图中最后一张的“厄瑞克忒翁神庙”，据说用于供奉雅典娜、波塞冬和英雄厄瑞克忒翁。</p>
+<p>神庙一侧的女神柱像精致优美，即使经过了这么多的时光，都可以感受到雕刻师的精湛技艺。</p>
+<p><img loading="lazy" src="/images/blogImg/Parthenon_IMG_3545.jpg" alt="厄瑞克忒翁神庙"></p></div>
+  <a class="read-more" href="/2018/04/04/Parthenon/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2018/03/30/textureinCE2/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -268,47 +303,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2018/03/15/osm2ce/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2018/03/15/osm2ce/" itemprop="url">OSM在ArcGIS产品线中的使用小结</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2018-03-15 14:56:00" itemprop="dateCreated datePublished" datetime="2018-03-15T14:56:00+08:00">2018.03.15</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2018/03/15/osm2ce/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2018/03/15/osm2ce/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p><img loading="lazy" src="/images/blogImg/osm2ce_1.png"></p>
-<p>说到免费开放的数据，自然会想到 Open Street Map，这里分享下在 ArcGIS 产品线中osm数据的使用实践。</p>
-<blockquote>
-<p>环境：ArcGIS Desktop 10.6， Esri CityEngine 2017.1</p>
-</blockquote>
-<h3 id="在ArcMap中使用osm数据"><a href="#在ArcMap中使用osm数据" class="headerlink" title="在ArcMap中使用osm数据"></a><strong>在ArcMap中使用osm数据</strong></h3><p>一般情况下，我们可以在 <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/">Open Street Map</a> 官网可以通过指定范围直接下载osm格式数据，然后在 ArcMap中直接读取。如下，以Esri中国所在的金泰大厦为中心的数据：</p>
-<p><img loading="lazy" src="/images/blogImg/osm2ce_2.png" alt="ArcMap直读OSM"></p>
-<p>osm数据是基于xml的数据格式，ArcMap不能直接编辑。如果希望导入地理数据库中编辑，可以利用插件，这是Esri额外提供的一个桌面端的免费开源的osm插件，<a target="_blank" rel="noopener" href="https://www.arcgis.com/home/item.html?id=0c4b24608fc94542ba5d1130c0606802">ArcGIS Editor for OSM 10.6.x Desktop</a>。 通过这个插件可以下载、更新OSM数据有关这个插件的源码、文档，可以在<a target="_blank" rel="noopener" href="https://github.com/Esri/arcgis-osm-editor">Github</a>上获得。</p>
-<blockquote>
-<p>OSM is an XML-based format used to describe vector data in a map. It defines three basic data types—nodes, ways, and closed ways—which are used to describe all the other elements: </p>
-<ul>
-<li>Nodes—Points between which segments are drawn. </li>
-<li>Ways—Ordered list of nodes, displayed as connected by line segments in the editor. </li>
-<li>Closed Ways—Ways that go in a complete loop. They are used to describe areas such as parks, lakes, or islands.</li>
-</ul>
-</blockquote>
-<p>以前10.3年代的时候，整理过一次简单的说明，点<a href="http://kikitamap.com/2015/04/01/ArcGISEditorforOSM103xDesktop/">这里</a>直达。通过测试，相同的网络环境下，官网下载osm数据，之后再使用 Load OSM File 导入GDB，效率明显优于直接使用 Download OSM Data导入GDB。</p>
-<h3 id="在CityEngine中使用osm数据"><a href="#在CityEngine中使用osm数据" class="headerlink" title="在CityEngine中使用osm数据"></a><strong>在CityEngine中使用osm数据</strong></h3></div>
-  <a class="read-more" href="/2018/03/15/osm2ce/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/8/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/8/">8</a><span class="page-number current">9</span><a class="page-number" href="/page/10/">10</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/10/"></a></nav>
 
@@ -323,7 +317,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">214 posts</a>
+      <a href="/archives/">215 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

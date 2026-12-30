@@ -89,6 +89,40 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/09/11/CityEngineWebViewerIIS/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2013/09/11/CityEngineWebViewerIIS/" itemprop="url">CityEngine Web Viewer IIS 部署</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2013-09-11 12:43:49" itemprop="dateCreated datePublished" datetime="2013-09-11T12:43:49+08:00">2013.09.11</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2013/09/11/CityEngineWebViewerIIS/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/09/11/CityEngineWebViewerIIS/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>中文原文链接：</p>
+<p><a target="_blank" rel="noopener" href="http://blog.csdn.net/arcgis_all/article/details/8363728">http://blog.csdn.net/arcgis_all/article/details/8363728</a></p>
+<p>esri原文链接：</p>
+<p><a target="_blank" rel="noopener" href="http://www.arcgis.com/home/item.html?id=38fede3935a440e49cf316dcae6aae47">http://www.arcgis.com/home/item.html?id=38fede3935a440e49cf316dcae6aae47</a></p>
+<br>
+
+<p>重点提出来，方便配置：</p>
+<p>（1）先找到 webviewer 文件夹，在CE工作空间下ce.lib 文件夹下；</p>
+<p>（2）将 webviewer 文件夹丢到 wwwroot 文件夹下；</p>
+<p>（3）计算机管理中，webviewer目录中，双击打开右边的窗口中选中MIME类型，添加类型，如下图：</p>
+<br></div>
+  <a class="read-more" href="/2013/09/11/CityEngineWebViewerIIS/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/08/06/ArcGISLMSilentAuthorization/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -229,39 +263,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/06/26/ArcGISDataDrivenPage/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2013/06/26/ArcGISDataDrivenPage/" itemprop="url">ArcGIS Data Driven Page</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2013-06-26 10:08:20" itemprop="dateCreated datePublished" datetime="2013-06-26T10:08:20+08:00">2013.06.26</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2013/06/26/ArcGISDataDrivenPage/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/06/26/ArcGISDataDrivenPage/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>通过 “Data Driven Page” 可以基于单个地图文档，快速创建一系列布局页面。按照图层中的各个索引要素，将地图分割为多个部分，分别生成相应的地图。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISDataDrivenPage_workflow.png"></p>
-<p>可见，索引要素是决定地图出图的重要部分，常见的索引方式，例如：网格索引，带状索引等等。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISDataDrivenPage_Index.png"></p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISDataDrivenPage_indexLine.png"></p>
-<p>Data Driven Page 工具条上的设置，主要也是来配置索引图层，那索引图层如何制作？</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISDataDrivenPage_Toolbar.jpg"></p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISDataDrivenPage_Setup.jpg">&nbsp;</p>
-<p>ArcGIS 提供了一系列制作和准备 Data Driven Page 的 GP工具。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISDataDrivenPage_Toolset.jpg"></p></div>
-  <a class="read-more" href="/2013/06/26/ArcGISDataDrivenPage/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/31/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/31/">31</a><span class="page-number current">32</span><a class="page-number" href="/page/33/">33</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/33/"></a></nav>
 
@@ -276,7 +277,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">214 posts</a>
+      <a href="/archives/">215 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

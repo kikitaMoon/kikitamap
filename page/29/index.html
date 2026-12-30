@@ -89,6 +89,42 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2014/05/29/SetupPythonWin/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2014/05/29/SetupPythonWin/" itemprop="url">安装 PythonWin</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2014-05-29 16:20:12" itemprop="dateCreated datePublished" datetime="2014-05-29T16:20:12+08:00">2014.05.29</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2014/05/29/SetupPythonWin/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2014/05/29/SetupPythonWin/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p><strong>确定已安装Python的版本</strong></p>
+<p>在 ArcGIS Desktop 中打开命令行，输入如下命令：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">import sys</span><br><span class="line">print(sys.version)</span><br></pre></td></tr></table></figure>
+
+
+<p><img loading="lazy" src="/images/blogImg/SetupPythonWin_Script.jpg"></p>
+<br>
+
+<p><strong>PythonWin下载</strong></p>
+<p><img loading="lazy" src="/images/blogImg/SetupPythonWin_PythonWin.png"></p>
+<p>Python IDE 有很多，采用最常用的 PythonWin。</p>
+<p>PythonWin 下载地址：<a target="_blank" rel="noopener" href="http://sourceforge.net/projects/pywin32/files/pywin32/">http://sourceforge.net/projects/pywin32/files/pywin32/</a></p>
+<p>在链接中选择最新的 PythonWin 可用版本。</p></div>
+  <a class="read-more" href="/2014/05/29/SetupPythonWin/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2014/03/19/MapProjectionType/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -266,48 +302,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2014/02/11/3DVisibility/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2014/02/11/3DVisibility/" itemprop="url">3D分析之可见性分析工具</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2014-02-11 11:41:38" itemprop="dateCreated datePublished" datetime="2014-02-11T11:41:38+08:00">2014.02.11</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2014/02/11/3DVisibility/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2014/02/11/3DVisibility/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p><img loading="lazy" src="/images/blogImg/3DVisibility_Toolset.png"></p>
-<p>ArcGIS 通过分析功能面的视域来确定不同区域中的可见性。</p>
-<p>视域的计算：如果仅有一个观测点，则为可从观测点看到的单元赋值 1，为无法从观测点看到的所有单元赋值 0。</p>
-<br>
-
-<h2 id="Construct-Sight-Lines（构造视线）"><a href="#Construct-Sight-Lines（构造视线）" class="headerlink" title="Construct Sight Lines（构造视线）"></a><strong>Construct Sight Lines（构造视线）</strong></h2><p>创建表示视线（从一个或多个视点到目标要素类的要素）的线要素。</p>
-<p><img loading="lazy" src="/images/blogImg/3DVisibility_SightLine.png"></p>
-<p>注意，关于高度字段的认定：</p>
-<p>观察点和目标要素的高度源默认为以下列表中遇到的第一个字段名称：</p>
-<ul>
-<li>Shape.Z（只对启用 Z 值的要素可用）</li>
-<li>Spot</li>
-<li>Z</li>
-<li>Z_Value</li>
-<li>Height</li>
-<li>Elev</li>
-<li>Elevation</li>
-<li>Contour</li>
-</ul></div>
-  <a class="read-more" href="/2014/02/11/3DVisibility/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/28/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/28/">28</a><span class="page-number current">29</span><a class="page-number" href="/page/30/">30</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/30/"></a></nav>
 
@@ -322,7 +316,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">214 posts</a>
+      <a href="/archives/">215 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

@@ -89,6 +89,41 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/12/20/E7210005FingerPrint/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2012/12/20/E7210005FingerPrint/" itemprop="url">E7210005 操作系统策略不允许该操作 解决</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2012-12-20 10:04:15" itemprop="dateCreated datePublished" datetime="2012-12-20T10:04:15+08:00">2012.12.20</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2012/12/20/E7210005FingerPrint/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/12/20/E7210005FingerPrint/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>本文用于解决windows7系统不能使用内部administrator用户注册指纹的问题，已测试通过，绝对原创！</p>
+ <br>
+ 
+<p>电脑型号：Thinkpad X220<br>系统：windows7 64位</p>
+ <br>
+ 
+<p>1、计算机上点右键，选择 管理–本地用户和组–用户，在Administrator用户上点右键，选择重命名，重命名为Administrator1</p>
+<p>2、新建一个Administrator账号，密码与Administrator1一样，注销后用Administrator登录，录入指纹，导出指纹配置</p>
+<p>3、注销后用Administrator1用户登录，删除Administrator用户，重命名Administrator1为Administrator</p>
+<p>4、注销后用Administrator用户登录，导入指纹文件</p>
+<p><strong>方法二：</strong></p>
+<p>上述方法虽然有一个问题，就是用指纹开机后，在进入系统进还要再刷一次指纹，经过测试，找到了一个可以彻底解决这个问题的方法：</p></div>
+  <a class="read-more" href="/2012/12/20/E7210005FingerPrint/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/12/13/ArcGIS-Terrain-Dataset/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -244,49 +279,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/11/18/3D3DFeatures/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2012/11/18/3D3DFeatures/" itemprop="url">3D分析之3D要素工具箱</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2012-11-18 21:50:43" itemprop="dateCreated datePublished" datetime="2012-11-18T21:50:43+08:00">2012.11.18</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2012/11/18/3D3DFeatures/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/11/18/3D3DFeatures/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>整理有关 ArcGIS 10.1 3D分析工具箱中，3D Feature 工具箱中，各个工具的功能及注意事项。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Toolset.png"></p>
-<h1 id="1-Add-Z-information-（添加-Z-信息）"><a href="#1-Add-Z-information-（添加-Z-信息）" class="headerlink" title="1. Add Z information （添加 Z 信息）"></a><strong>1. Add Z information （添加 Z 信息）</strong></h1><p><img loading="lazy" src="/images/blogImg/3D3DFeatures_AddZInfo.png"></p>
-<p><strong>各种几何类型的Z信息：</strong></p>
-<ul>
-<li><p><strong>Points</strong> - Z 值</p>
-</li>
-<li><p><strong>Multipoints</strong> - Z 最小值、Z 最大值、Z 平均值、点计数</p>
-</li>
-<li><p><strong>Polylines</strong> - Z 最小值、Z 最大值、Z 平均值、3D 长度、最小坡度、最大坡度、平均坡度、折点计数</p>
-</li>
-<li><p>**Polygons **- Z 最小值、Z 最大值、Z 平均值、3D 长度、最小坡度、最大坡度、平均坡度、折点计数</p>
-</li>
-<li><p><strong>Multipatches</strong>- Z 最小值、Z 最大值、表面面积、体积、最小坡度、最大坡度、平均坡度</p>
-</li>
-</ul>
-<p><strong>关于坡度值：</strong></p>
-<p>坡度以百分比值或度数的形式返回.</p>
-<p>最小坡度根据值最接近 0 或水平度的线段获得。</p>
-<p>最大坡度根据具有最大计算值的线段获得。</p></div>
-  <a class="read-more" href="/2012/11/18/3D3DFeatures/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/36/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/36/">36</a><span class="page-number current">37</span><a class="page-number" href="/page/38/">38</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/38/"></a></nav>
 
@@ -301,7 +293,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">214 posts</a>
+      <a href="/archives/">215 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>
