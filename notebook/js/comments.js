@@ -71,7 +71,7 @@ if (settings.thread && thread) {
     }, { rootMargin: '800px' });
     addEventListener('load', () => watch.observe(section));
   }
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reload);
+  addEventListener('themechange', reload);
 
   // Links to the comments, or to one comment, open them and go there.
   const leadsHere = hash => /^#(disqus_thread|comments|comment-\d+)$/.test(hash);

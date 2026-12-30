@@ -41,7 +41,9 @@ button svg { display: block; }
 .masthead nav { display: flex; gap: 28px; margin-right: 20px; }
 .masthead nav a { padding: 6px 0; line-height: 1.5; }
 .masthead [aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; }
-#open-search { margin-right: -8px; padding: 12px 8px; color: var(--ink); }
+.masthead button { padding: 12px; color: var(--ink); }
+.masthead button:last-child { margin-right: -12px; }
+#theme-toggle[data-next="dark"] .feather-sun, #theme-toggle[data-next="light"] .feather-moon { display: none; }
 
 /* The writing keeps the left; notes keep the right; the carpenter's line runs between. */
 main { position: relative; flex: 1; padding-right: calc(var(--margin-note) + var(--margin-gap)); }
@@ -80,6 +82,9 @@ main { position: relative; flex: 1; padding-right: calc(var(--margin-note) + var
 .colophon-author span { color: var(--ink-mid); }
 .colophon nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .colophon a { padding: 5px 0; }
+.colophon .contacts { gap: 4px; margin-left: -10px; }
+.contacts a { display: grid; place-items: center; min-width: 40px; min-height: 40px; padding-inline: 10px; }
+.contacts svg, #theme-toggle svg { display: block; width: 20px; height: 20px; stroke-width: 1.6; }
 .credits a { text-decoration: underline; text-decoration-color: var(--ink-light); }
 
 #search { width: min(680px, calc(100vw - 32px)); max-height: 78dvh; margin: 9dvh auto auto; padding: 0 28px 28px; border: 1px solid var(--ink-light); background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
@@ -109,7 +114,7 @@ button.comments-line[aria-expanded="true"]::after { content: " ↑"; content: " 
 
 @media (max-width: 720px) {
   .masthead { flex-wrap: wrap; padding: 20px 0 36px; }
-  .masthead nav { order: 3; width: 100%; margin: 6px 0 0; justify-content: space-between; gap: 8px; }
+  .masthead nav { order: 3; width: 100%; margin: 6px 0 0; justify-content: space-between; gap: 8px; font-size: clamp(.9375rem, 4.7vw, var(--text)); }
   .masthead nav a { padding: 9px 0; }
   .featured > .axis { display: none; }
   .ink-line:not(.axis) { position: fixed; inset: 0 0 auto; z-index: 3; width: auto; height: 3px; }
@@ -128,6 +133,6 @@ button.comments-line[aria-expanded="true"]::after { content: " ↑"; content: " 
   .ink-line i::after { animation: snap .9s cubic-bezier(.2, .7, .2, 1); }
   @keyframes snap { from { clip-path: inset(0 0 100% 0); } }
 }
-@media print { .masthead nav, #open-search, .reading-tools, .comments, .share, .ink-line { display: none; } main { padding: 0; } }
+@media print { .masthead nav, .masthead button, .reading-tools, .comments, .share, .ink-line { display: none; } main { padding: 0; } }
 /* Safari hangs punctuation into the margin; a phone margin is too narrow for it. */
 @media (max-width: 720px) { body { hanging-punctuation: none; } }

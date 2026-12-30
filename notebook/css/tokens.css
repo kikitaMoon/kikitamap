@@ -2,10 +2,9 @@
 :root {
   color-scheme: light dark;
 
-  /* 素笺: plain, slightly cool paper and pine-soot ink */
-  --paper: #f3f5f2;
-  --paper-shade: #e8ece8;
-  --print-border: #fdfefd;
+  /* 素笺 and 磁青纸. Paper and ink share the browser bar and site settings in head.ejs. */
+  --paper-shade: light-dark(#e8ece8, #212e3a);
+  --print-border: light-dark(#fdfefd, #d5d9d4);
 
   /* One ink in three strengths. --ink is set in _config.shouzha.yml.
      ink: titles, text, whatever is current     mid: dates, categories, counts, notes     light: lines and edges, never text */
@@ -33,12 +32,3 @@
 }
 @media (max-width: 1000px) { :root { --margin-note: 208px; --margin-gap: 48px; } }
 @media (max-width: 720px) { :root { --text: 1.0625rem; --margin-note: 0px; --margin-gap: 0px; --axis: 1px; --entry: 20px; } }
-
-/* 磁青纸: indigo-dyed paper, written on in silver */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #18222c;
-    --paper-shade: #212e3a;
-    --print-border: #d5d9d4;
-  }
-}
