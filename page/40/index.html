@@ -89,6 +89,43 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/08/10/SADistance/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2012/08/10/SADistance/" itemprop="url">空间分析之距离分析</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2012-08-10 13:08:00" itemprop="dateCreated datePublished" datetime="2012-08-10T13:08:00+08:00">2012.08.10</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2012/08/10/SADistance/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/08/10/SADistance/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>继续总结下距离分析。如下是ArcGIS 10.x中，距离分析相关的工具：</p>
+<p><img loading="lazy" src="/images/blogImg/SADistance_Toolset.png"></p>
+<p>ArcGIS中，主要可以通过如下的几种方式进行距离分析：</p>
+<ul>
+<li>1） 欧氏距离分析</li>
+<li>2） 成本加权距离分析</li>
+<li>3） 用于垂直移动限制和水平移动限制的成本加权距离分析</li>
+<li>4） 获取最短路径</li>
+</ul>
+<p>使用ArcGIS空间分析扩展实现距离分析，最主要的是欧氏距离分析和成本加权距离分析两类工具。</p>
+<h1 id="一、欧氏距离工具"><a href="#一、欧氏距离工具" class="headerlink" title="一、欧氏距离工具"></a><strong>一、欧氏距离工具</strong></h1><p>欧氏距离工具测量每个像元距离最近源的<strong>直线</strong>距离（像元中心至像元中心的距离）。</p>
+<p><strong>欧氏距离（Euclidean Diatance）</strong>——  求得每个像元至最近源的距离。</p>
+<p><strong>欧氏方向（Euclidean Direction）</strong>——  求得每个像元至最近源的方向。</p>
+<p><strong>欧氏分配（Euclidean Allocation）</strong>——  求得每个像元的最近的源。</p></div>
+  <a class="read-more" href="/2012/08/10/SADistance/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/08/06/SADensity/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -273,40 +310,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/04/10/ArcPad10Synchronization2/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2012/04/10/ArcPad10Synchronization2/" itemprop="url">ArcPad 10 使用与同步 ArcGIS Server 的数据全攻略（二）</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2012-04-10 09:16:00" itemprop="dateCreated datePublished" datetime="2012-04-10T09:16:00+08:00">2012.04.10</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2012/04/10/ArcPad10Synchronization2/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/04/10/ArcPad10Synchronization2/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>继续上个话题，数据准备好了，我们就开始发布服务吧~</p>
-<h1 id="三、发布-ArcGIS-Server-服务"><a href="#三、发布-ArcGIS-Server-服务" class="headerlink" title="三、发布 ArcGIS Server 服务"></a><strong>三、发布 ArcGIS Server 服务</strong></h1><p>在进行到这一步的时候，我遇到过很多问题，有配置的问题，有数据的问题，有自己不够仔细的问题。这里总结下注意事项，帮助大家少走弯路。</p>
-<blockquote>
-<p><strong>TIPS：</strong><br><strong>首先，ArcGIS Server服务器要安装ArcPad扩展，这个扩展在ArcPad安装光盘中有。</strong><br><strong>ArcGIS Desktop 与 ArcPad 版本一定要对应：ArcPad 10.0对应ArcGIS Desktop、ArcGIS Server 10.0（.NET）; ArcPad 8.0对应ArcGIS Desktop、ArcGIS Server 9.3.1（.NET）。</strong><br><strong>必须使用 ArcGIS Server for .NET Framework ，不支持 Java，许可级别必须是 Advanced版。</strong><br><strong>将前面制作的MXD以及通过上一步方法得到的同名apo放置到C盘根目录文件夹下，例如C:&#x2F;MXD。</strong><br><strong>数据尽量使用ArcGIS Tutorial Data，以防止是数据本身问题导致服务发不成，以后调通了，再用自己的数据。</strong><br><strong>发布服务，在你的GIS服务器连接上，右键 Add new Services。而不要直接在你的mxd上右键发布服务。</strong></p>
-</blockquote>
-<p>好，记住了这些，就开始发布服务吧，步骤和以前发布服务的方法几乎没有差异，GO ON……</p>
-<p>添加服务：</p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization2_AddService.png"></p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization2_ServiceWizard1.png"></p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization2_ServiceWizard2.png"></p>
-<p>注意这一步要勾选 <strong>ArcPad</strong>，使得发布的 Map Service 可以被ArcPad所支持：</p></div>
-  <a class="read-more" href="/2012/04/10/ArcPad10Synchronization2/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/39/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/39/">39</a><span class="page-number current">40</span><a class="page-number" href="/page/41/">41</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/41/"></a></nav>
 
@@ -321,7 +324,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">214 posts</a>
+      <a href="/archives/">215 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

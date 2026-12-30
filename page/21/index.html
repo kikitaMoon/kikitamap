@@ -89,6 +89,40 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/06/09/FeatureHeatMap/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2015/06/09/FeatureHeatMap/" itemprop="url">羽化效果的HeatMap</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2015-06-09 11:07:58" itemprop="dateCreated datePublished" datetime="2015-06-09T11:07:58+08:00">2015.06.09</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2015/06/09/FeatureHeatMap/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2015/06/09/FeatureHeatMap/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>用采样点制作热力图是个非常常见的需求。热力图可以给地图的阅读者直观的信息，下面就看看如何在 ArcGIS Pro 中做一个漂亮的HeatMap。</p>
+<p><em>PS: 这是通过点密度插值生成的栅格的静态表达方式，区别于 ArcGIS Pro 自带的动态HeatMap的渲染器哦。</em></p>
+<br>
+
+<h1 id="1"><a href="#1" class="headerlink" title="1."></a>1.</h1><p>准备好采样点数据，当然是量大更优。我这里用了全球地震点数据，大约有 21W+ 的数据量。像这一类的数据可以从一些提供公开数据的网站获取，例如 <a target="_blank" rel="noopener" href="http://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php">USGS</a> 。</p>
+<p><img loading="lazy" src="/images/blogImg/FeatureHeatMap_Points.png"></p>
+<br>
+
+<br>
+
+<h1 id="2"><a href="#2" class="headerlink" title="2."></a>2.</h1><p>使用 ArcGIS 中的密度分析工具可以从点数据直接生成密度栅格，工具位于 ArcToolbox —— Spatial Analyst —— Density 工具集下。这里我采用了 Kernel Density 。</p></div>
+  <a class="read-more" href="/2015/06/09/FeatureHeatMap/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/06/05/RunnerRoutes/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -236,41 +270,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/05/08/LinuxArcGISServerDeployment/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2015/05/08/LinuxArcGISServerDeployment/" itemprop="url">Linux 下安装 ArcGIS Server 前的准备工作备忘录</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2015-05-08 16:55:01" itemprop="dateCreated datePublished" datetime="2015-05-08T16:55:01+08:00">2015.05.08</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2015/05/08/LinuxArcGISServerDeployment/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2015/05/08/LinuxArcGISServerDeployment/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><blockquote>
-<p><strong>安装环境： ArcGIS for Server Linux 10.2.2 ， Redhat 6</strong></p>
-</blockquote>
-<p>因为是在网络虚拟机中安装部署，首先需要一个远程Linux的客户端，这里使用 putty，可以在官方的 <a target="_blank" rel="noopener" href="http://www.putty.org/">www.putty.org</a> 下载，但是貌似网站被墙了，我也放了一份在<a target="_blank" rel="noopener" href="http://download.csdn.net/detail/kikitamoon/8675531">我的资源</a>中。</p>
-<p><strong>1） 运行 putty.exe ,登陆linux服务器</strong>：</p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_Putty.png"></p>
-<p><strong>2） 输入用户名密码，登入服务器：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_Login.png"></p>
-<p><strong>3） 查询主机的 IP 地址：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_IP.png"></p>
-<p><strong>4） 查询 hostname：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_hostname.png"></p></div>
-  <a class="read-more" href="/2015/05/08/LinuxArcGISServerDeployment/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/20/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/20/">20</a><span class="page-number current">21</span><a class="page-number" href="/page/22/">22</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/22/"></a></nav>
 
@@ -285,7 +284,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">214 posts</a>
+      <a href="/archives/">215 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

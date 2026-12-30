@@ -6,7 +6,7 @@
   <link href="https://kikitamap.com/atom.xml" rel="self"/>
   
   <link href="https://kikitamap.com/"/>
-  <updated>2026-12-30T06:10:01.498Z</updated>
+  <updated>2026-12-30T09:20:38.299Z</updated>
   <id>https://kikitamap.com/</id>
   
   <author>
@@ -35,6 +35,109 @@
     
   </entry>
   
+  <entry>
+    <title>From concept to Vibe Design</title>
+    <link href="https://kikitamap.com/2026/05/19/vibe-design/"/>
+    <id>https://kikitamap.com/2026/05/19/vibe-design/</id>
+    <published>2026-05-18T16:00:00.000Z</published>
+    <updated>2026-12-30T09:20:38.299Z</updated>
+    
+    <content type="html"><![CDATA[<style>  #talk-viewer { display: flex; flex-direction: column; margin-bottom: 1.5em; background: var(--paper); }  #talk-viewer .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 1em; font-size: var(--small); color: var(--ink-mid); }  #talk-viewer button { padding: 10px 0; color: inherit; }  #talk-viewer .mount { display: grid; place-items: center; padding: 8px; }  #talk-viewer .artwork {    position: relative; width: 100%; aspect-ratio: 1440 / 1100;    outline: 1px solid #baaa90;    box-shadow: 0 0 0 3px #29221d, 0 -1px 0 6px #514539, 0 0 0 8px #302922, 0 6px 12px 6px #21180f26;  }  #talk-viewer iframe { position: absolute; inset: 0; width: 1440px; height: 1100px; max-width: none; border: 0; transform-origin: top left; }  #talk-viewer:is(:fullscreen, .expanded) { padding: 0 1em 1em; margin: 0; }  #talk-viewer:is(:fullscreen, .expanded) .mount { flex: 1; container-type: size; }  #talk-viewer:is(:fullscreen, .expanded) .artwork { width: min(100%, 130.909cqh); }  #talk-viewer .artwork { overflow: hidden; }  #talk-viewer iframe { overscroll-behavior: contain; }  #talk-viewer:is(:fullscreen, .expanded) { overflow: hidden; }  #talk-viewer.expanded { position: fixed; inset: 0; z-index: 1000; }  html:has(#talk-viewer.expanded) { overflow: hidden; }  @media (max-width: 720px) {    #talk-viewer .controls { justify-content: space-between; font-weight: 600; }    #talk-viewer .controls > * { padding: 12px 0; text-decoration: underline; }  }</style><div id="talk-viewer" lang="en">  <div class="controls">    <a href="https://tech-share-2026.kikitamap.com/" target="_blank" rel="noopener noreferrer">Open in new tab</a>    <button type="button" hidden>Full screen</button>  </div>  <div class="mount">    <div class="artwork">      <iframe allowfullscreen title="Tech Share · Vibe Design" src="https://tech-share-2026.kikitamap.com/" referrerpolicy="no-referrer"></iframe>    </div>  </div></div><script>  (() => {    const viewer = document.getElementById('talk-viewer');    const frame = viewer.querySelector('iframe');    // Scale the full slide without triggering its narrow-screen reflow.    if (window.ResizeObserver) {      new ResizeObserver(([entry]) => {        frame.style.transform = `scale(${entry.contentRect.width / 1440})`;      }).observe(frame.parentElement);    } else {      frame.style.width = frame.style.height = '100%';    }    const button = viewer.querySelector('button');    button.hidden = false;    function update() {      const expanded = document.fullscreenElement === viewer || viewer.classList.contains('expanded');      button.textContent = expanded ? 'Exit full screen' : 'Full screen';      if (expanded) frame.focus({ preventScroll: true });    }    document.addEventListener('fullscreenchange', update);    button.addEventListener('click', async () => {      if (document.fullscreenElement === viewer) return document.exitFullscreen();      if (!viewer.classList.contains('expanded') && document.fullscreenEnabled && viewer.requestFullscreen) {        try {          await viewer.requestFullscreen();          return;        } catch (error) {          console.warn('Native full screen unavailable; using the browser window.', error);        }      }      viewer.classList.toggle('expanded');      update();    });  })();</script><p>整理分享下主题 “From concept to Vibe Design”目标很简单，希望通过这次分享，尽可能地聊清楚怎么样将新的理念和思维应用到我们的 UXAX 设计工作中。</p><p>本次分享分为三个部分：</p><ul><li><strong>第一部分，AI System Stack</strong>：我会梳理 AI 的概念和技术栈，和大家一起回顾一下不同层次的概念，以及个人知识库管理的心得；</li><li><strong>第二部分，Design Shift</strong>：我会描述一个 AI 产品设计范式上的转移；</li><li><strong>第三部分</strong>：我会用一个具体的案例来展示 Vibe Design 在实践中到底是什么样子的。</li></ul><hr><h2 id="第一部分：AI-技术栈"><a href="#第一部分：AI-技术栈" class="headerlink" title="第一部分：AI 技术栈"></a>第一部分：AI 技术栈</h2><p>我们进入第一部分——AI 技术栈。</p><p>AI 圈子里堆满了概念，并且这些概念以非常快的速度在迭代和更新。以斯坦福大学官网上收录的 AI 概念为例，现在已经有这么多了，这个列表肯定还在增长。我尝试把大家近两年的 Tech Share 题目，用 AI 做了一个简单的匹配整理，有很多主题都可以落到这些词条卡片上，可以帮我们做一些初步的归纳整理。</p><p>除了掌握这些概念本身，我们还要搞清楚这些概念在一个系统里是怎么分工和怎么流动的。就以让 AI 做这个 Tech Share 的关联 popup 本身为例：我输入提示词，并且附带一个文件；GitHub Copilot 查阅了我项目中的 memory，第一步先去进行规划和编排，然后再组装上下文，然后模型开始推理决策做最小的改动，然后调用工具读写文件并进行验证诊断，最后将它推送到我面前进行验证，最终交付这些文件，把网站做出来。经过这样一个实际流程，这些概念就被串联起来。</p><h3 id="现代-AI-系统的六层技术栈"><a href="#现代-AI-系统的六层技术栈" class="headerlink" title="现代 AI 系统的六层技术栈"></a>现代 AI 系统的六层技术栈</h3><p>从技术栈的角度，现代 AI 系统有六层。从下往上：</p><ol><li><strong>第一层：推理服务器执行环境</strong>。我们大部分时候不需要直接碰它，但它决定了速度和成本。</li><li><strong>第二层：模型</strong>。我们对这一层现在需要有一个很重要的认知——模型是一个组件，不是一个产品。我们可以把它想成是一个复杂函数，token 进 token 出。它本身不知道你是谁、你上次说了什么，以及你的业务规则。</li><li><strong>第三层：上下文（Context）</strong>。模型在做推理的那一刻能看到的全部信息，包括 knowledge、memory system、prompt、工具列表、用户的最新消息。Context Window 就是这一层的结界，决定了你能塞进去多少东西。</li><li><strong>第四层：工具层</strong>。这一层给了模型&quot;手&quot;，它能去查数据库、调 API、操作文件，不再只是生成文字，主要借助了 Function Calling、MCP、Skills、Computer Use。</li><li><strong>第五层：编排层</strong>。是整个系统的大脑，从指令中提取内容或者约束规则、用户反馈、验证、人类审批等这些技术。这也是现在 Harness Engineering 所在的主要部位。</li><li><strong>第六层：应用层</strong>。用户所看到的产品表面，可能是聊天框、画布或浏览器插件等等。</li></ol><p>以前的 AI 产品基本活在第二层加第六层——一个模型配上一个 Chat UI。今天的产品会涉及全部的六层，真正让产品之间有差异的工作是在第 3、4、5 层。</p><h3 id="个人知识库管理"><a href="#个人知识库管理" class="headerlink" title="个人知识库管理"></a>个人知识库管理</h3><p>AI 的知识不断地在发展更新，我们需要一个&quot;第二大脑&quot;。这个 workflow 是我自己用来管理 AI 研究学习笔记的知识库系统，基于 Obsidian，用 Claude Cowork 来维护。三个核心操作：</p><ul><li><strong>Ingest</strong>：吸收新的资源；</li><li><strong>Query</strong>：对资源进行提问；</li><li><strong>Lint</strong>：进行知识库健康检查。</li></ul><p>如果大家感兴趣可以访问下边的链接。</p><p>最近 Karpathy 在红杉资本的演讲中，有一句话也值得我们思考：<strong>我们可以把思考过程外包，但不能把理解外包出去。</strong></p><hr><h2 id="第二部分：Design-Shift"><a href="#第二部分：Design-Shift" class="headerlink" title="第二部分：Design Shift"></a>第二部分：Design Shift</h2><p>如果技术栈告诉你系统长什么样，那么 Shift 告诉我们怎么到了这里。过去的三年，AI 产品经历了四种形态，趋势是清晰的，而这些趋势也影响了我们使用 AI 做产品的感受。</p><h3 id="四个时代"><a href="#四个时代" class="headerlink" title="四个时代"></a>四个时代</h3><ol><li><strong>第一个时代</strong>：产品已经有了，我们在各个角落去增加 AI 功能——聊天助手、聊天机器人。AI 功能附着于在 AI 出现之前就已经存在的产品。</li><li><strong>第二个时代</strong>：AI 开始嵌入到工作流里，加速已有的流程，但没有改变流程的形状。用户仍然在主导每一个关键步骤，也就是&quot;用户主导 + AI 加速&quot;。</li><li><strong>第三个时代</strong>：进入了智能体（Agent）阶段。用户说明意图，系统自己决定怎么去分布完成。这时候 Harness Engineering 的概念逐渐变得重要——智能体已经可以自己去读文件、改代码、跑测试、反复迭代，用户只是在审批的角色上。</li><li><strong>当前的时代</strong>：产品本身就是一个 Agent 的 Loop，UI 在某些情况下甚至都是动态生成的。比如这个网站就是用 Lovable 和 GitHub Copilot 搭建制作的，它也是一个真实可跑的产品，代码不再是一些静态的 Mock。</li></ol><h3 id="AI-Native-产品的三大变化"><a href="#AI-Native-产品的三大变化" class="headerlink" title="AI Native 产品的三大变化"></a>AI Native 产品的三大变化</h3><p>对于 AI Native 的产品，主要是这三方面的变化：</p><ol><li><strong>从代码变成了上下文</strong>：我们设计的不再是界面，而是行为。我们需要有非常清晰的意图，或者样例，需要给产品设置编辑和成功的标准。</li><li><strong>从固定流程变成自动适配的流程</strong>：能够确保用户在过程中进行审查、监督和批准。</li><li><strong>从确定性变为不确定性</strong>：这也是对开发者心智最大的冲击——要为不确定性设计，展示证据从事的体验。</li></ol><h3 id="Vibe-Coding-与-Vibe-Design"><a href="#Vibe-Coding-与-Vibe-Design" class="headerlink" title="Vibe Coding 与 Vibe Design"></a>Vibe Coding 与 Vibe Design</h3><p><strong>Vibe Coding</strong> 是 Karpathy 在今年年初提出的新词——完全沉浸在氛围里，忘掉了代码的所在；你只描述你想要什么，AI 来运行，看效果并继续迭代。</p><p>而 <strong>Vibe Design</strong> 则是一个更宽的概念，它跟系统地去梳理意图和上下文，让 AI 来填充架构、代码和 UI 来构建一套原生的系统。简单地说就是：<strong>Vibe Coding 让你拿到能跑的代码，而 Vibe Design 让你拿到真正能运行的系统。</strong></p><hr><h2 id="第三部分：Vibe-Design-实践"><a href="#第三部分：Vibe-Design-实践" class="headerlink" title="第三部分：Vibe Design 实践"></a>第三部分：Vibe Design 实践</h2><p>好，那我们进入第三个部分——Vibe Design。在开始之前我们需要决定三个问题：</p><ol><li><strong>这个产品为什么值得存在？它解决什么问题？它的用户是什么样的？它是什么风格的？</strong><br>例如我要设计的是一个以地图为第一中心的工作空间，它必须是 AI 原生，支持智能编排，以项目为范围边界，并且支持 Desktop 原生应用程序。</li><li><strong>我要选择什么样的工具进行设计？</strong><br>比如：能否进行快速的 UI&#x2F;UX 设计？是否能快速地成为产品？是否能够保证设计代码都能够对齐？是不是一个真正的智能工作流，而不是一些静态的 Mock？我尝试了这四个产品，各有特点。</li><li><strong>Vibe Design 怎么样和 AI Engineering 结合？</strong><br>例如怎么样用设计去定义工作流界面。</li></ol><h3 id="案例：Idea-项目"><a href="#案例：Idea-项目" class="headerlink" title="案例：Idea 项目"></a>案例：Idea 项目</h3><p>到这里我们可以与代号是 <strong>Idea</strong> 的内部项目见面了。Idea 是一个原生的 GIS 界面，它有项目工作空间，用户和 AI 还有共享地图画布三者共同完成跟空间相关的工作。它有五个层级：</p><ul><li><strong>项目</strong>：长生命周期的工作空间；</li><li><strong>对话</strong>：项目内的聊天；</li><li><strong>任务</strong>：对话创建的持久任务单元；</li><li><strong>地图画布</strong>：用户和 AI 共享的地图；</li><li><strong>状态</strong>：App 的状态。</li></ul><h3 id="使用场景"><a href="#使用场景" class="headerlink" title="使用场景"></a>使用场景</h3><p>我们假设一个用例场景是<strong>洪灾</strong>：区域北部路网受损，地图上有四个点，项目中的数据包含一些相关数据——一个特定区域关闭和几条道路的信息。</p><p>用户打开了 Idea 以及其中的项目，开始对话，输入了一句话。这句话看起来简单，但是 Idea 的 Harness 这一刻锁定了三件事：</p><ol><li>项目的意图：规划最优路线；</li><li>目的地的选择；</li><li>输出的结果。</li></ol><p>接下来：</p><ul><li><strong>第一步</strong>：触发了一个规划任务；</li><li><strong>第二步</strong>：上下文的组装；</li><li><strong>第三步</strong>：自动规划与验证。第一次规划得到了最短的路径，但是约束图层检测到它穿过了危险区域，在生成结果之前就被阻断，因此重新规划道路。最后把结果呈现在地图上，并且推荐了路线和优先级，提供了报告，然后人类确认可以执行。</li></ul><hr><h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>最后总结一下这次 Tech Share 的三个章节：</p><ol><li><strong>了解术语，把术语连接起来</strong>；</li><li><strong>理解产品形态的迁移</strong>；</li><li><strong>产品设计师要负责：对意图的理解，对约束的执行，对验证的能力，以及对用户对系统的控制感。</strong></li></ol><p>谢谢大家。</p>]]></content>
+    
+    
+    <summary type="html">
+&lt;style&gt;
+  #talk-viewer { display: flex; flex-direction: column; margin-bottom: 1.5em; background: var(--paper); }
+  #talk-viewer .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 1em; font-size: var(--small); color: var(--ink-mid); }
+  #talk-viewer button { padding: 10px 0; color: inherit; }
+  #talk-viewer .mount { display: grid; place-items: center; padding: 8px; }
+  #talk-viewer .artwork {
+    position: relative; width: 100%; aspect-ratio: 1440 / 1100;
+    outline: 1px solid #baaa90;
+    box-shadow: 0 0 0 3px #29221d, 0 -1px 0 6px #514539, 0 0 0 8px #302922, 0 6px 12px 6px #21180f26;
+  }
+  #talk-viewer iframe { position: absolute; inset: 0; width: 1440px; height: 1100px; max-width: none; border: 0; transform-origin: top left; }
+  #talk-viewer:is(:fullscreen, .expanded) { padding: 0 1em 1em; margin: 0; }
+  #talk-viewer:is(:fullscreen, .expanded) .mount { flex: 1; container-type: size; }
+  #talk-viewer:is(:fullscreen, .expanded) .artwork { width: min(100%, 130.909cqh); }
+  #talk-viewer .artwork { overflow: hidden; }
+  #talk-viewer iframe { overscroll-behavior: contain; }
+  #talk-viewer:is(:fullscreen, .expanded) { overflow: hidden; }
+  #talk-viewer.expanded { position: fixed; inset: 0; z-index: 1000; }
+  html:has(#talk-viewer.expanded) { overflow: hidden; }
+  @media (max-width: 720px) {
+    #talk-viewer .controls { justify-content: space-between; font-weight: 600; }
+    #talk-viewer .controls &gt; * { padding: 12px 0; text-decoration: underline; }
+  }
+&lt;/style&gt;
+&lt;div id=&quot;talk-viewer&quot; lang=&quot;en&quot;&gt;
+  &lt;div class=&quot;controls&quot;&gt;
+    &lt;a href=&quot;https://tech-share-2026.kikitamap.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Open in new tab&lt;/a&gt;
+    &lt;button type=&quot;button&quot; hidden&gt;Full screen&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;mount&quot;&gt;
+    &lt;div class=&quot;artwork&quot;&gt;
+      &lt;iframe allowfullscreen title=&quot;Tech Share · Vibe Design&quot; src=&quot;https://tech-share-2026.kikitamap.com/&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/iframe&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  (() =&gt; {
+    const viewer = document.getElementById(&#39;talk-viewer&#39;);
+    const frame = viewer.querySelector(&#39;iframe&#39;);
+    // Scale the full slide without triggering its narrow-screen reflow.
+    if (window.ResizeObserver) {
+      new ResizeObserver(([entry]) =&gt; {
+        frame.style.transform = `scale(${entry.contentRect.width / 1440})`;
+      }).observe(frame.parentElement);
+    } else {
+      frame.style.width = frame.style.height = &#39;100%&#39;;
+    }
+    const button = viewer.querySelector(&#39;button&#39;);
+    button.hidden = false;
+    function update() {
+      const expanded = document.fullscreenElement === viewer || viewer.classList.contains(&#39;expanded&#39;);
+      button.textContent = expanded ? &#39;Exit full screen&#39; : &#39;Full screen&#39;;
+      if (expanded) frame.focus({ preventScroll: true });
+    }
+    document.addEventListener(&#39;fullscreenchange&#39;, update);
+    button.addEventListener(&#39;click&#39;, async () =&gt; {
+      if (document.fullscreenElement === viewer) return document.exitFullscreen();
+      if (!viewer.classList.contains(&#39;expanded&#39;) &amp;&amp; document.fullscreenEnabled &amp;&amp; viewer.requestFullscreen) {
+        try {
+          await viewer.requestFullscreen();
+          return;
+        } catch (error) {
+          console.warn(&#39;Native full screen unavailable; using the browser window.&#39;, error);
+        }
+      }
+      viewer.classList.toggle(&#39;expanded&#39;);
+      update();
+    });
+  })();
+&lt;/script&gt;
+
+
+&lt;p&gt;整理分享下主题 “From concept to Vibe Design”目标很简单，希望通过这次分享，尽可能地聊清楚怎么样将新的理念和思维应用到我们的 UXAX 设计工作中。&lt;/p&gt;
+&lt;p&gt;本次分享分为三个部分：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;第一部分，AI System Stack&lt;/strong&gt;：我会梳理 AI 的概念和技术栈，和大家一起回顾一下不同层次的概念，以及个人知识库管理的心得；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;第二部分，Design Shift&lt;/strong&gt;：我会描述一个 AI 产品设计范式上的转移；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;第三部分&lt;/strong&gt;：我会用一个具体的案例来展示 Vibe Design 在实践中到底是什么样子的。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&quot;第一部分：AI-技术栈&quot;&gt;&lt;a href=&quot;#第一部分：AI-技术栈&quot; class=&quot;headerlink&quot; title=&quot;第一部分：AI 技术栈&quot;&gt;&lt;/a&gt;第一部分：AI 技术栈&lt;/h2&gt;&lt;p&gt;我们进入第一部分——AI 技术栈。&lt;/p&gt;
+&lt;p&gt;AI 圈子里堆满了概念，并且这些概念以非常快的速度在迭代和更新。以斯坦福大学官网上收录的 AI 概念为例，现在已经有这么多了，这个列表肯定还在增长。我尝试把大家近两年的 Tech Share 题目，用 AI 做了一个简单的匹配整理，有很多主题都可以落到这些词条卡片上，可以帮我们做一些初步的归纳整理。&lt;/p&gt;
+&lt;p&gt;除了掌握这些概念本身，我们还要搞清楚这些概念在一个系统里是怎么分工和怎么流动的。就以让 AI 做这个 Tech Share 的关联 popup 本身为例：我输入提示词，并且附带一个文件；GitHub Copilot 查阅了我项目中的 memory，第一步先去进行规划和编排，然后再组装上下文，然后模型开始推理决策做最小的改动，然后调用工具读写文件并进行验证诊断，最后将它推送到我面前进行验证，最终交付这些文件，把网站做出来。经过这样一个实际流程，这些概念就被串联起来。&lt;/p&gt;
+&lt;h3 id=&quot;现代-AI-系统的六层技术栈&quot;&gt;&lt;a href=&quot;#现代-AI-系统的六层技术栈&quot; class=&quot;headerlink&quot; title=&quot;现代 AI 系统的六层技术栈&quot;&gt;&lt;/a&gt;现代 AI 系统的六层技术栈&lt;/h3&gt;</summary>
+    
+    
+    
+    <category term="Tech Notes" scheme="https://kikitamap.com/categories/Tech-Notes/"/>
+    
+    
+  </entry>
+
   <entry>
     <title>AI News 自动化报告工作流 - 从搜索到发布的完整方案</title>
     <link href="https://kikitamap.com/2026/03/24/ai-news-automation/"/>
@@ -694,44 +797,5 @@
     
   </entry>
   
-  <entry>
-    <title>HERE mSDK - Map Rendering</title>
-    <link href="https://kikitamap.com/2020/03/11/HmSDK_MapRendering/"/>
-    <id>https://kikitamap.com/2020/03/11/HmSDK_MapRendering/</id>
-    <published>2020-03-10T17:17:23.000Z</published>
-    <updated>2026-12-30T06:14:44.637Z</updated>
-    
-    <content type="html"><![CDATA[<p>通过上一个<a href="http://kikitamap.com/2020/03/09/HmSDK_QuickStart/">入门篇</a>，相信你已经对 HERE mSDK 有了一定的印象。<br>作为一个地图SDK，最基础最重要的功能首先是地图渲染， 那么今天我们仍然以 HERE mSDK （Premium Edition）为例一起了解下。在 HERE Location Services 中有一个 <a href="https://developer.here.com/documentation#maps_section">Interactive Maps Service</a>，用于访问服务器端预渲染的瓦片服务&#x2F;tile map， 这就是今天要用到的原料。</p><p>Let’s get our hands dirty ！<br>今天这篇我们先从最基础的 Map Rendering 和 Map Schemes 开始。 <code>AndroidXMapFragment</code> 类提供了交互式地图体验支持， 例如缩放、平移等等。<code>AndroidXMapFragment</code>初始化之后，可以通过<code>Map map = mapFragment.getMap();</code> 获取 <code>Map</code> 。<br><code>Map</code> 类中提供了很多 map attributes 帮助开发者确定地图的展示方式，例如：map center，zoom level,  tilt, orientation, map projection, map animation …… </p><blockquote><p>详见开发文档：<a href="https://developer.here.com/documentation/android-premium/dev_guide/topics/maps.html"><strong>Map</strong></a></p></blockquote><p>HERE Interactive Maps 提供了很多样式的地图外观（Map Scheme）可供选择，以满足不同审美和专题的需求。简而言之，地图数据是一套，皮肤可有很多种。 </p><blockquote><p>在开发者文档中，有一页图文可供参考：<a href="https://developer.here.com/documentation/android-premium/dev_guide/topics/map-schemes.html"><strong>Map Scheme</strong></a></p></blockquote><p>HERE 在 Github上有官方的示例代码库，这篇的相关示例可以在这个连接中找到：<a href="https://github.com/heremaps/here-android-sdk-examples/tree/master/map-attribute"><strong>Map Attribute</strong></a></p><p>我在这个工程中稍作修改，增加了 Satallite Mode 和 Night Mode，  因为后者是最近备受欢迎的一种渲染方式，这么好看的地图不做在样例里觉得有点可惜。 Night Mode 一方面可以作为夜晚时段的地图展示，另一方面可以作为设备暗色主题搭配的地图显示。<br>另外，这个示例工程中，还包含了公交&#x2F;Transit 主题地图的展示（None&#x2F;公交站&#x2F;公交线路），以及路况&#x2F;Realtime Traffic Service 的展示 （Traffic Flow &#x2F; Incident）。</p><p>Happy testing ^^</p><p><img src="/images/blogImg/HmSDK_MapRendering.jpg"></p><p>如下是在 Nexus 10 模拟器中的录屏:</p><div id="video"><video width="550" height="854" controls autoplay muted><source src="/images/blogImg/HmSDK_MapRenderingDemo.mp4" type="video/mp4"></video></div><style type="text/css">#video{width:550px; height:854px;background:#ffcccc;}</style>]]></content>
-    
-    
-    <summary type="html">&lt;p&gt;通过上一个&lt;a href=&quot;http://kikitamap.com/2020/03/09/HmSDK_QuickStart/&quot;&gt;入门篇&lt;/a&gt;，相信你已经对 HERE mSDK 有了一定的印象。&lt;br&gt;作为一个地图SDK，最基础最重要的功能首先是地图渲染， 那么今天我们仍然以 HERE mSDK （Premium Edition）为例一起了解下。在 HERE Location Services 中有一个 &lt;a href=&quot;https://developer.here.com/documentation#maps_section&quot;&gt;Interactive Maps Service&lt;/a&gt;，用于访问服务器端预渲染的瓦片服务&amp;#x2F;tile map， 这就是今天要用到的原料。&lt;/p&gt;
-&lt;p&gt;Let’s get our hands dirty ！&lt;br&gt;今天这篇我们先从最基础的 Map Rendering 和 Map Schemes 开始。 &lt;code&gt;AndroidXMapFragment&lt;/code&gt; 类提供了交互式地图体验支持， 例如缩放、平移等等。&lt;code&gt;AndroidXMapFragment&lt;/code&gt;初始化之后，可以通过&lt;code&gt;Map map = mapFragment.getMap();&lt;/code&gt; 获取 &lt;code&gt;Map&lt;/code&gt; 。&lt;br&gt;&lt;code&gt;Map&lt;/code&gt; 类中提供了很多 map attributes 帮助开发者确定地图的展示方式，例如：map center，zoom level,  tilt, orientation, map projection, map animation …… &lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;详见开发文档：&lt;a href=&quot;https://developer.here.com/documentation/android-premium/dev_guide/topics/maps.html&quot;&gt;&lt;strong&gt;Map&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;HERE Interactive Maps 提供了很多样式的地图外观（Map Scheme）可供选择，以满足不同审美和专题的需求。简而言之，地图数据是一套，皮肤可有很多种。 &lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;在开发者文档中，有一页图文可供参考：&lt;a href=&quot;https://developer.here.com/documentation/android-premium/dev_guide/topics/map-schemes.html&quot;&gt;&lt;strong&gt;Map Scheme&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;HERE 在 Github上有官方的示例代码库，这篇的相关示例可以在这个连接中找到：&lt;a href=&quot;https://github.com/heremaps/here-android-sdk-examples/tree/master/map-attribute&quot;&gt;&lt;strong&gt;Map Attribute&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;我在这个工程中稍作修改，增加了 Satallite Mode 和 Night Mode，  因为后者是最近备受欢迎的一种渲染方式，这么好看的地图不做在样例里觉得有点可惜。 Night Mode 一方面可以作为夜晚时段的地图展示，另一方面可以作为设备暗色主题搭配的地图显示。&lt;br&gt;另外，这个示例工程中，还包含了公交&amp;#x2F;Transit 主题地图的展示（None&amp;#x2F;公交站&amp;#x2F;公交线路），以及路况&amp;#x2F;Realtime Traffic Service 的展示 （Traffic Flow &amp;#x2F; Incident）。&lt;/p&gt;
-&lt;p&gt;Happy testing ^^&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;/images/blogImg/HmSDK_MapRendering.jpg&quot;&gt;&lt;/p&gt;
-&lt;p&gt;如下是在 Nexus 10 模拟器中的录屏:&lt;/p&gt;</summary>
-    
-    
-    
-    <category term="Tech Notes" scheme="https://kikitamap.com/categories/Tech-Notes/"/>
-    
-    
-    <category term="HERE Map" scheme="https://kikitamap.com/tags/HERE-Map/"/>
-    
-    <category term="HLS" scheme="https://kikitamap.com/tags/HLS/"/>
-    
-    <category term="Mobile SDK" scheme="https://kikitamap.com/tags/Mobile-SDK/"/>
-    
-    <category term="Android" scheme="https://kikitamap.com/tags/Android/"/>
-    
-  </entry>
   
 </feed>

@@ -89,6 +89,41 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/05/08/LinuxArcGISServerDeployment/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2015/05/08/LinuxArcGISServerDeployment/" itemprop="url">Linux 下安装 ArcGIS Server 前的准备工作备忘录</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2015-05-08 16:55:01" itemprop="dateCreated datePublished" datetime="2015-05-08T16:55:01+08:00">2015.05.08</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2015/05/08/LinuxArcGISServerDeployment/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2015/05/08/LinuxArcGISServerDeployment/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><blockquote>
+<p><strong>安装环境： ArcGIS for Server Linux 10.2.2 ， Redhat 6</strong></p>
+</blockquote>
+<p>因为是在网络虚拟机中安装部署，首先需要一个远程Linux的客户端，这里使用 putty，可以在官方的 <a target="_blank" rel="noopener" href="http://www.putty.org/">www.putty.org</a> 下载，但是貌似网站被墙了，我也放了一份在<a target="_blank" rel="noopener" href="http://download.csdn.net/detail/kikitamoon/8675531">我的资源</a>中。</p>
+<p><strong>1） 运行 putty.exe ,登陆linux服务器</strong>：</p>
+<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_Putty.png"></p>
+<p><strong>2） 输入用户名密码，登入服务器：</strong></p>
+<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_Login.png"></p>
+<p><strong>3） 查询主机的 IP 地址：</strong></p>
+<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_IP.png"></p>
+<p><strong>4） 查询 hostname：</strong></p>
+<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_hostname.png"></p></div>
+  <a class="read-more" href="/2015/05/08/LinuxArcGISServerDeployment/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/04/21/MappingASCIIRaster/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -253,38 +288,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/03/17/MappingCluster/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2015/03/17/MappingCluster/" itemprop="url">空间统计（三）聚类分布制图</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2015-03-17 15:59:35" itemprop="dateCreated datePublished" datetime="2015-03-17T15:59:35+08:00">2015.03.17</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2015/03/17/MappingCluster/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2015/03/17/MappingCluster/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p><img loading="lazy" src="/images/blogImg/MappingCluster_Toolset.png"></p>
-<p>这组工具中包含众所周知的热点分析工具，通过这个工具我们能捕获到大量数据中的热点和冷点，对我们分析问题有很大的帮助。例如，在犯罪分析中，我们可以研究哪些位置犯罪频繁并且聚集，对增设警力有重要的辅助作用。工具集中的其他工具也有类似的作用，都是通过执行聚类分析来识别具有统计显著性的热点、冷点和空间异常值的位置。</p>
-<p>依照惯例，我们还是 one by one 来看。</p>
-<h1 id="Similarity-Search"><a href="#Similarity-Search" class="headerlink" title="Similarity Search"></a><strong>Similarity Search</strong></h1><p>相似搜索工具，顾名思义，工具根据要素属性确定哪些候选要素与输入要素最相似或者最不相似。</p>
-<p>举个栗子：</p>
-<p>我希望找到与圣地亚哥5岁以下儿童、未成年人、65岁以上老年人人数分布相似的城市：</p>
-<p><img loading="lazy" src="/images/blogImg/MappingCluster_SanDiego.png"></p>
-<p>工具中我做如下配置：</p>
-<p><img loading="lazy" src="/images/blogImg/MappingCluster_Env.png"></p></div>
-  <a class="read-more" href="/2015/03/17/MappingCluster/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/21/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/21/">21</a><span class="page-number current">22</span><a class="page-number" href="/page/23/">23</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/23/"></a></nav>
 
@@ -299,7 +302,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">214 posts</a>
+      <a href="/archives/">215 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

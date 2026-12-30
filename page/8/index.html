@@ -89,6 +89,48 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2018/07/23/CompactCache/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2018/07/23/CompactCache/" itemprop="url">紧凑型缓存技术小结</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2018-07-23 12:49:48" itemprop="dateCreated datePublished" datetime="2018-07-23T12:49:48+08:00">2018.07.23</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2018/07/23/CompactCache/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2018/07/23/CompactCache/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><h2 id="Tiling-Scheme"><a href="#Tiling-Scheme" class="headerlink" title="Tiling Scheme"></a>Tiling Scheme</h2><p>每个缓存服务的切片目录中都会包含一个 <strong>Conf.xml</strong>，也是就是tile scheme 文件了。</p>
+<p>这个文件包含了很多有关切片设置的信息：</p>
+<ul>
+<li>Spatial reference information</li>
+<li>Tile origin</li>
+<li>Tile width&#x2F;height</li>
+<li>DPI</li>
+<li>LODs (Levels of detail - scales)</li>
+<li>Tile Image format</li>
+<li>Compression quality</li>
+<li>Antialiasing settings</li>
+<li>Storage method</li>
+</ul>
+<h2 id="Version-Issue"><a href="#Version-Issue" class="headerlink" title="Version Issue"></a>Version Issue</h2><p>紧凑型缓存的存储格式为**.bundle** 。但有时我们会看到缓存目录中包含**.bundlx** 这样的文件，这说明这些缓存是ArcGIS 10.2.2 或以下版本创建的。从 ArcGIS 10.3 开始，紧凑型缓存做了些改进， .bundlx（tile index information） 文件被包含到了 .bundle 文件中 ，从而进一步降低了文件的数量。</p>
+<p>你可以在缓存服务的tiling scheme “<strong>Conf.xml</strong>“ 中查看确认：</p>
+<p><em>10.3 or later (Compact cache V1)</em></p>
+<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">CacheStorageInfo</span> <span class="attr">xsi:type</span>=<span class="string">&#x27;typens:CacheStorageInfo&#x27;</span>&gt;</span></span><br><span class="line">	<span class="tag">&lt;<span class="name">StorageFormat</span>&gt;</span>esriMapCacheStorageModeCompact<span class="tag">&lt;/<span class="name">StorageFormat</span>&gt;</span></span><br><span class="line">	<span class="tag">&lt;<span class="name">PacketSize</span>&gt;</span>128<span class="tag">&lt;/<span class="name">PacketSize</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">CacheStorageInfo</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p><em>10.2.2 or former (Compact cache V2)</em></p></div>
+  <a class="read-more" href="/2018/07/23/CompactCache/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2018/07/20/lovelyGit/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -242,41 +284,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="visual" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2018/04/04/Parthenon/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2018/04/04/Parthenon/" itemprop="url">Parthenon Temple</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2018-04-04 12:00:00" itemprop="dateCreated datePublished" datetime="2018-04-04T12:00:00+08:00">2018.04.04</time>
-    <a href="/categories/Visual-Musing/" itemprop="articleSection">Visual Musing</a>
-    <a class="comment-link" href="/2018/04/04/Parthenon/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2018/04/04/Parthenon/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><blockquote>
-<p>摄于 2014-5-9, Acropolis, Athens, Greece</p>
-</blockquote>
-<p>CityEngine的教程中刚好有个Parthenon Temple 的 Demo</p>
-<p><img loading="lazy" src="/images/blogImg/Parthenon_ParthenonModel.png"></p>
-<p>不禁会想起在雅典卫城里它的断壁残垣，晒晒我们的合影</p>
-<p>不知道几年过去，修复工作又向前推进了多少</p>
-<p>那些带有编号的石头是不是已经归位了呢</p>
-<p><img loading="lazy" src="/images/blogImg/Parthenon_Athens.jpg"></p>
-<p>整个卫城中我最喜欢的是上图中最后一张的“厄瑞克忒翁神庙”，据说用于供奉雅典娜、波塞冬和英雄厄瑞克忒翁。</p>
-<p>神庙一侧的女神柱像精致优美，即使经过了这么多的时光，都可以感受到雕刻师的精湛技艺。</p>
-<p><img loading="lazy" src="/images/blogImg/Parthenon_IMG_3545.jpg" alt="厄瑞克忒翁神庙"></p></div>
-  <a class="read-more" href="/2018/04/04/Parthenon/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/7/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/7/">7</a><span class="page-number current">8</span><a class="page-number" href="/page/9/">9</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/9/"></a></nav>
 
@@ -291,7 +298,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">214 posts</a>
+      <a href="/archives/">215 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>
