@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
   <link rel="stylesheet" href="/notebook/css/tokens.css?v=6afcd6bb">
   <link rel="stylesheet" href="/notebook/css/base.css?v=cb271293">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=ea272b69">
+  <link rel="stylesheet" href="/notebook/css/lists.css?v=9781db21">
   <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
   <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
   <style>:root{--ink:#20282b}@media (prefers-color-scheme:dark){:root{--ink:#d9ddd8}}</style>
@@ -56,6 +56,43 @@
 
 <div class="timeline">
 <div class="ink-line axis" aria-hidden="true"><i></i></div>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/03/04/shapefileDataField/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2013/03/04/shapefileDataField/" itemprop="url">有关shapefile存储时间字段的问题</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2013-03-04 09:20:05" itemprop="dateCreated datePublished" datetime="2013-03-04T09:20:05+08:00">2013.03.04</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2013/03/04/shapefileDataField/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/03/04/shapefileDataField/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>很多ArcGIS的用户会很疑惑，为什么excel或者其他数据库中的时间数据数据，例如15:40:30等这样的数据，转成shapefile数据后，这个日期字段中的值会变成12:00:00 ？</p>
+<p>我们知道shapefile是基于dbase来存储的，通过dbf文件来存储属性字段，dbf支持的日期时间字段，实际上不是真正意义上的DateTime型，而是只能存储8位的日期型字段，也就是：YYYYMMDD。</p>
+<p>所以，强烈建议用户，如果需要使用日期时间型字段时，请选用GDB数据类型。如果出于特定原因一定需要使用shapefile的。可以考虑新加字段，单独来存储时间，两种常用的方案：</p>
+<ul>
+<li>（1）将时间换算成秒，由某个数值型字段来存储。</li>
+<li>（2）分别使用三个字段来存储，时分秒数值。</li>
+</ul>
+ <br>
+
+<p>顺便提一嘴。GDB存储时间日期的格式为：yyyy-mm-dd hh:mm:ss AM or PM。至于ArcMap中日期的显示的样式，是由windows系统来控制的。例如：M&#x2F;d&#x2F;yy, MM&#x2F;dd&#x2F;yy, yy&#x2F;MM&#x2F;dd等样式。</p>
+<p>关于shape文件的详细描述，请查看如下两个连接中的任何一个：</p>
+<p><a target="_blank" rel="noopener" href="http://www.digitalpreservation.gov/formats/fdd/fdd000280.shtml">http://www.digitalpreservation.gov/formats/fdd/fdd000280.shtml</a></p>
+<p><a target="_blank" rel="noopener" href="http://www.gdal.org/ogr/drv_shapefile.html">http://www.gdal.org/ogr/drv_shapefile.html</a></p>
+<p>从中都会获得有用的数据描述。</p></div>
+  <a class="read-more" href="/2013/03/04/shapefileDataField/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
@@ -197,39 +234,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/12/13/ArcGIS-Terrain-Dataset/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2012/12/13/ArcGIS-Terrain-Dataset/" itemprop="url">ArcGIS Terrain Dataset</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2012-12-13 16:23:24" itemprop="dateCreated datePublished" datetime="2012-12-13T16:23:24+08:00">2012.12.13</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2012/12/13/ArcGIS-Terrain-Dataset/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/12/13/ArcGIS-Terrain-Dataset/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><h1 id="1-了解-Terrain-Dataset"><a href="#1-了解-Terrain-Dataset" class="headerlink" title="1 了解 Terrain Dataset"></a><strong>1 了解 Terrain Dataset</strong></h1><p>Terrain Dataset 是多分辨率的基于 TIN 的表面数据结构，支持 ArcSDE、个人以及文件地理数据库，存储在ArcGIS&nbsp; Geodatabase 的 Feature Dataset 中，Feature Dataset 中需要包含构建 TIN 的要素类。</p>
-<p>Terrain Dataset&nbsp;引用原始要素类，对数据重新组织重建索引，动态生成 TIN 表面，并没有实际创建栅格或 TIN 数据。</p>
-<p>在数据组织过程中，会创建金字塔，用于决定数据细节层次。&nbsp;terrain 数据集是多分辨率 TIN。它具有一系列 TIN，其中每一个 TIN 都在特定的地图比例尺范围内使用。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGIS-Terrain-Dataset_Demo.gif"></p>
-<p>Terrain Dataset 可由不同类型的数据组成。支持的几何类型包括点、多点、线和多边形。每一种几何类型的数据都可以具有不同的表面要素类型（SFType），这与前面一篇博客中构建TIN时选择表面类型作用是相同的。</p>
-<p>帮助中的下表很好的将常见数据类型的应用做了总结：</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGIS-Terrain-Dataset_type.png"></p>
-<br>
-
-<h1 id="2-Terrain-Dataset-的属性"><a href="#2-Terrain-Dataset-的属性" class="headerlink" title="2 Terrain Dataset 的属性"></a><strong>2 Terrain Dataset 的属性</strong></h1></div>
-  <a class="read-more" href="/2012/12/13/ArcGIS-Terrain-Dataset/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/35/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/35/">35</a><span class="page-number current">36</span><a class="page-number" href="/page/37/">37</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/37/"></a></nav>
 
@@ -244,7 +248,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">213 posts</a>
+      <a href="/archives/">214 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
   <link rel="stylesheet" href="/notebook/css/tokens.css?v=6afcd6bb">
   <link rel="stylesheet" href="/notebook/css/base.css?v=cb271293">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=ea272b69">
+  <link rel="stylesheet" href="/notebook/css/lists.css?v=9781db21">
   <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
   <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
   <style>:root{--ink:#20282b}@media (prefers-color-scheme:dark){:root{--ink:#d9ddd8}}</style>
@@ -56,6 +56,39 @@
 
 <div class="timeline">
 <div class="ink-line axis" aria-hidden="true"><i></i></div>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/11/17/3DSupportedSurface/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2012/11/17/3DSupportedSurface/" itemprop="url">3D分析之ArcGIS 支持的表面类型</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2012-11-17 12:14:13" itemprop="dateCreated datePublished" datetime="2012-11-17T12:14:13+08:00">2012.11.17</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2012/11/17/3DSupportedSurface/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/11/17/3DSupportedSurface/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>为了表示连续的表面，ArcGIS 提供了多种表示、存储函数表面的数据格式，主要是以下四类，其中包括10.1带来的新类型：LAS Dataset。</p>
+<p>我们可以借助于ArcGIS的3D分析扩展，对这些函数表面数据进行三维的显示、分析等。但是需要注意的是，这些数据并不是真正意义上的真三维，这是我们常说的2.5D。因为这些数据在某个XY坐标对对应的位置上，只能存储一个Z值，而真正的三维实体是在某个位置上有一系列的Z值。这种三维实体，ArcGIS中是以Multipatch存储和表示的。</p>
+<p><strong>1.Raster</strong></p>
+<p><img loading="lazy" src="/images/blogImg/3DSupportedSurface_Raster.png"></p>
+<p>这是最常见的一种栅格表面数据格式，通常是浮点型的连续栅格。</p>
+<p><strong>2.TIN</strong></p>
+<p><img loading="lazy" src="/images/blogImg/3DSupportedSurface_TIN.gif"></p>
+<p><strong>3.LAS Dataset</strong></p>
+<p><img loading="lazy" src="/images/blogImg/3DSupportedSurface_LAS.png"></p>
+<p><strong>4.Terrain Dataset</strong></p></div>
+  <a class="read-more" href="/2012/11/17/3DSupportedSurface/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
@@ -124,39 +157,6 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/08/27/SAMultiDimensions/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2012/08/27/SAMultiDimensions/" itemprop="url">空间分析之多元分析</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2012-08-27 09:10:00" itemprop="dateCreated datePublished" datetime="2012-08-27T09:10:00+08:00">2012.08.27</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2012/08/27/SAMultiDimensions/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/08/27/SAMultiDimensions/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>通过多元统计分析可以探查许多不同类型的属性之间的关系。</p>
-<p>有两种可用的多元分析：分类（监督分类与非监督分类&#x2F;Supervised&amp;Unsupervised)）和主成分分析&#x2F;Principal Component Analysis  (PCA)。</p>
-<p>ArcGIS 提供了如下工具：</p>
-<p><img loading="lazy" src="/images/blogImg/SAMultiDimensions_Toolset.png"></p>
-<br>
-
-<h1 id="一、波段集统计工具（Band-Collection-Statistics）"><a href="#一、波段集统计工具（Band-Collection-Statistics）" class="headerlink" title="一、波段集统计工具（Band Collection Statistics）"></a><strong>一、波段集统计工具（Band Collection Statistics）</strong></h1><p>栅格波段必须具有一个公共交集。如果不存在公共交集，则会出现错误，且不会创建任何输出。</p>
-<p>如果栅格波段的范围不同，统计数据将以所有输入栅格波段的共同的空间范围来计算。默认情况下，像元大小为输入栅格的最大像元的大小；否则，将取决于栅格分析环境设置。</p>
-<p>此工具计算每个图层的基本统计测量值（最小值、最大值、平均值和标准差），如果勾选协方差和相关矩阵，还可以得到这两个值。</p>
-<p><img loading="lazy" src="/images/blogImg/SAMultiDimensions_BandColSts.png"></p></div>
-  <a class="read-more" href="/2012/08/27/SAMultiDimensions/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/08/27/SAInterpolation/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -190,7 +190,7 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/08/24/SAZonal/">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/08/27/SAMultiDimensions/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
       <meta itemprop="name" content="Xiaoyan MU">
@@ -200,23 +200,25 @@
       <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
     </span>
 
-  <h2 class="post-title" itemprop="name headline"><a href="/2012/08/24/SAZonal/" itemprop="url">空间分析之区域分析</a></h2>
+  <h2 class="post-title" itemprop="name headline"><a href="/2012/08/27/SAMultiDimensions/" itemprop="url">空间分析之多元分析</a></h2>
   
 <div class="post-meta" lang="en">
-    <time title="Created: 2012-08-24 17:12:00" itemprop="dateCreated datePublished" datetime="2012-08-24T17:12:00+08:00">2012.08.24</time>
+    <time title="Created: 2012-08-27 09:10:00" itemprop="dateCreated datePublished" datetime="2012-08-27T09:10:00+08:00">2012.08.27</time>
     <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2012/08/24/SAZonal/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/08/24/SAZonal/">Disqus</span></a>
+    <a class="comment-link" href="/2012/08/27/SAMultiDimensions/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/08/27/SAMultiDimensions/">Disqus</span></a>
   </div>
 
-  <div class="post-body" itemprop="articleBody"><p>空间分析扩展中，有关区域分析，提供了如下工具：</p>
-<p><img loading="lazy" src="/images/blogImg/SAZonal_Toolset.png"></p>
-<p>可以将其分为这样几类：</p>
-<h1 id="一、确定区域中类的面积的工具"><a href="#一、确定区域中类的面积的工具" class="headerlink" title="一、确定区域中类的面积的工具"></a><strong>一、确定区域中类的面积的工具</strong></h1><h2 id="面积制表（Tabulate-Area）"><a href="#面积制表（Tabulate-Area）" class="headerlink" title="面积制表（Tabulate Area）"></a><strong>面积制表（Tabulate Area）</strong></h2><p>面积制表工具以表的形式进行输出。在此表中：</p>
-<p>1）区域数据集的每个唯一值均有一条记录。</p>
-<p>2）类数据集的每个唯一值均有一个字段。</p>
-<p>3）每个记录将存储每个区域内每个类的面积。</p>
-<p><img loading="lazy" src="/images/blogImg/SAZonal_TabulateArea.gif"></p></div>
-  <a class="read-more" href="/2012/08/24/SAZonal/#more" rel="contents" lang="en">Read more &raquo;</a>
+  <div class="post-body" itemprop="articleBody"><p>通过多元统计分析可以探查许多不同类型的属性之间的关系。</p>
+<p>有两种可用的多元分析：分类（监督分类与非监督分类&#x2F;Supervised&amp;Unsupervised)）和主成分分析&#x2F;Principal Component Analysis  (PCA)。</p>
+<p>ArcGIS 提供了如下工具：</p>
+<p><img loading="lazy" src="/images/blogImg/SAMultiDimensions_Toolset.png"></p>
+<br>
+
+<h1 id="一、波段集统计工具（Band-Collection-Statistics）"><a href="#一、波段集统计工具（Band-Collection-Statistics）" class="headerlink" title="一、波段集统计工具（Band Collection Statistics）"></a><strong>一、波段集统计工具（Band Collection Statistics）</strong></h1><p>栅格波段必须具有一个公共交集。如果不存在公共交集，则会出现错误，且不会创建任何输出。</p>
+<p>如果栅格波段的范围不同，统计数据将以所有输入栅格波段的共同的空间范围来计算。默认情况下，像元大小为输入栅格的最大像元的大小；否则，将取决于栅格分析环境设置。</p>
+<p>此工具计算每个图层的基本统计测量值（最小值、最大值、平均值和标准差），如果勾选协方差和相关矩阵，还可以得到这两个值。</p>
+<p><img loading="lazy" src="/images/blogImg/SAMultiDimensions_BandColSts.png"></p></div>
+  <a class="read-more" href="/2012/08/27/SAMultiDimensions/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
 
 
@@ -234,7 +236,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">213 posts</a>
+      <a href="/archives/">214 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

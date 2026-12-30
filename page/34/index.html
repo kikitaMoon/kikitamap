@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
   <link rel="stylesheet" href="/notebook/css/tokens.css?v=6afcd6bb">
   <link rel="stylesheet" href="/notebook/css/base.css?v=cb271293">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=ea272b69">
+  <link rel="stylesheet" href="/notebook/css/lists.css?v=9781db21">
   <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
   <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
   <style>:root{--ink:#20282b}@media (prefers-color-scheme:dark){:root{--ink:#d9ddd8}}</style>
@@ -56,6 +56,41 @@
 
 <div class="timeline">
 <div class="ink-line axis" aria-hidden="true"><i></i></div>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/05/13/CityEgnineAnnotation/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2013/05/13/CityEgnineAnnotation/" itemprop="url">CityEngine 中的 Annotation</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2013-05-13 16:29:40" itemprop="dateCreated datePublished" datetime="2013-05-13T16:29:40+08:00">2013.05.13</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2013/05/13/CityEgnineAnnotation/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/05/13/CityEgnineAnnotation/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>CityEngine中的 Annotation 可以给规则和属性添加额外的信息，Annotation不会影响到规则本身的语法以及模型的产生，它主要影响的是用户界面的显示，例如：在Inspector 上，如何显示属性和规则。</p>
+<p><strong>@StartRule:</strong></p>
+<p>在起始规则选择器中标记起始规则，通常会变成粗体。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">@StartRule</span><br><span class="line">Start--&gt;NIL</span><br></pre></td></tr></table></figure>
+
+<p><strong>@Hidden:</strong></p>
+<p>标记一个属性或者规则隐藏，在 Inspector 中或者起始规则选择器中不显示。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">@Hidden</span><br><span class="line">attr hide_me = 0</span><br></pre></td></tr></table></figure>
+
+<p><strong>@Group(“level_1-group”, …, “level_n-group”):</strong></p>
+<p>设置属性的在 Inspector 中的分组显示。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">@Group(&quot;First&quot;, &quot;Second&quot;)</span><br><span class="line">attr grouped = 0</span><br></pre></td></tr></table></figure></div>
+  <a class="read-more" href="/2013/05/13/CityEgnineAnnotation/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
@@ -204,45 +239,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/03/22/DeployCityEngineLocalHelp/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2013/03/22/DeployCityEngineLocalHelp/" itemprop="url">单独打开CityEngine本地帮助</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2013-03-22 11:21:19" itemprop="dateCreated datePublished" datetime="2013-03-22T11:21:19+08:00">2013.03.22</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2013/03/22/DeployCityEngineLocalHelp/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/03/22/DeployCityEngineLocalHelp/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>CityEngine软件的自带帮助中有大量的信息可供查找学习，但是自带的 Help Content，正常是在启动CE后，再去打开才可以，这与 eclips 的帮助是一个道理。</p>
-<p>有时仅仅为了看看帮助，而启动着庞大的CE，有点喧宾夺主喽。在老王的帮助指导下，找到了单独运行CE帮助的方法，磨刀不误砍柴工~ 在这里总结下。<br>​	</p>
-<br>
-
-<h1 id="一、设置系统环境变量"><a href="#一、设置系统环境变量" class="headerlink" title="一、设置系统环境变量"></a>一、设置系统环境变量</h1><ol>
-<li>在“<strong>系统变量</strong>“”中，设置3项属性，<strong>JAVA_HOME</strong>, <strong>PATH</strong>, <strong>CLASSPATH</strong> （大小写无所谓)）, 若已存在则编辑，不存在则新建；</li>
-</ol>
-<p>	</p>
-<ul>
-<li><strong>JAVA_HOME</strong>：例如：**<code>C:\Program Files\Esri\CityEngine</code>**（CE的安装目录即可，下面有 bin 和 jre 文件夹）</li>
-<li><strong>PATH</strong>：**<code>%JAVA_HOME%/bin;%JAVA_HOME%/jre/bin</code>**</li>
-<li><strong>CLASSPATH</strong>：  **<code>.;%JAVA_HOME%/lib/dt.jar;%JAVA_HOME%/lib/tools.jar</code>**（要加.表示当前路径）</li>
-</ul>
-<p>PS：<code>%JAVA_HOME%</code> 就是引用前面指定的<code> JAVA_HOME</code>；<br>​	<br>关于配置环境变量的详情，可参阅：<a target="_blank" rel="noopener" href="http://blog.csdn.net/huanghm88/article/details/3965218">http://blog.csdn.net/huanghm88/article/details/3965218</a><br>​	<br><img loading="lazy" src="/images/blogImg/DeployCityEngineLocalHelp_EnvPara.jpg"></p>
-<p>2.键入命令 java，出现画面，说明环境变量配置成功；</p>
-<p><img loading="lazy" src="/images/blogImg/DeployCityEngineLocalHelp_Java.jpg"></p></div>
-  <a class="read-more" href="/2013/03/22/DeployCityEngineLocalHelp/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/33/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/33/">33</a><span class="page-number current">34</span><a class="page-number" href="/page/35/">35</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/35/"></a></nav>
 
@@ -257,7 +253,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">213 posts</a>
+      <a href="/archives/">214 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

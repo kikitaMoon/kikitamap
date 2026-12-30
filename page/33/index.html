@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
   <link rel="stylesheet" href="/notebook/css/tokens.css?v=6afcd6bb">
   <link rel="stylesheet" href="/notebook/css/base.css?v=cb271293">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=ea272b69">
+  <link rel="stylesheet" href="/notebook/css/lists.css?v=9781db21">
   <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
   <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
   <style>:root{--ink:#20282b}@media (prefers-color-scheme:dark){:root{--ink:#d9ddd8}}</style>
@@ -56,6 +56,46 @@
 
 <div class="timeline">
 <div class="ink-line axis" aria-hidden="true"><i></i></div>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/06/06/sketchupVSArcGIS10/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2013/06/06/sketchupVSArcGIS10/" itemprop="url">sketchup 与 ArcGIS 10 的交互</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2013-06-06 12:29:15" itemprop="dateCreated datePublished" datetime="2013-06-06T12:29:15+08:00">2013.06.06</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2013/06/06/sketchupVSArcGIS10/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/06/06/sketchupVSArcGIS10/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>许多用户在 ArcGIS 9.2 时代习惯于使用 Sketchup 插件，但是，9.2版本已经结束了他的使命，进入了退休列表，已往的交互方法不再推荐。</p>
+<p>在 ArcGIS 10 之后不再使用这个插件，而且给了其他的思路。</p>
+<p>如下是官方说明中的原文：</p>
+<hr>
+<p><strong>What is the recommended workflow between SketchUp and ArcGIS?</strong></p>
+<p>The ArcGIS SketchUp plug-in is no longer supported at ArcGIS 10. The recommended workflow is now as follows:</p>
+<ol>
+<li>Digitize in your polygon.</li>
+<li>Extrude it by an attribute in 3D.</li>
+<li>Convert it to a multipatch using Layer 3D to Feature Class.</li>
+<li>Export it to COLLADA using MPatch to COLLADA.</li>
+<li>Import&#x2F;Edit in SketchUp (e.g., textures, pitched roof, etc.).</li>
+<li>Then use the edit environment to replace the mpatch feature with the new SKP model.</li>
+</ol>
+<p>链接：<a target="_blank" rel="noopener" href="http://www.esri.com/software/arcgis/extensions/3danalyst/technical-information/common-questions">http://www.esri.com/software/arcgis/extensions/3danalyst/technical-information/common-questions</a></p>
+<hr>
+<br></div>
+  <a class="read-more" href="/2013/06/06/sketchupVSArcGIS10/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
@@ -197,41 +237,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/05/13/CityEgnineAnnotation/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2013/05/13/CityEgnineAnnotation/" itemprop="url">CityEngine 中的 Annotation</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2013-05-13 16:29:40" itemprop="dateCreated datePublished" datetime="2013-05-13T16:29:40+08:00">2013.05.13</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2013/05/13/CityEgnineAnnotation/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/05/13/CityEgnineAnnotation/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>CityEngine中的 Annotation 可以给规则和属性添加额外的信息，Annotation不会影响到规则本身的语法以及模型的产生，它主要影响的是用户界面的显示，例如：在Inspector 上，如何显示属性和规则。</p>
-<p><strong>@StartRule:</strong></p>
-<p>在起始规则选择器中标记起始规则，通常会变成粗体。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">@StartRule</span><br><span class="line">Start--&gt;NIL</span><br></pre></td></tr></table></figure>
-
-<p><strong>@Hidden:</strong></p>
-<p>标记一个属性或者规则隐藏，在 Inspector 中或者起始规则选择器中不显示。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">@Hidden</span><br><span class="line">attr hide_me = 0</span><br></pre></td></tr></table></figure>
-
-<p><strong>@Group(“level_1-group”, …, “level_n-group”):</strong></p>
-<p>设置属性的在 Inspector 中的分组显示。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">@Group(&quot;First&quot;, &quot;Second&quot;)</span><br><span class="line">attr grouped = 0</span><br></pre></td></tr></table></figure></div>
-  <a class="read-more" href="/2013/05/13/CityEgnineAnnotation/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/32/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/32/">32</a><span class="page-number current">33</span><a class="page-number" href="/page/34/">34</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/34/"></a></nav>
 
@@ -246,7 +251,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">213 posts</a>
+      <a href="/archives/">214 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

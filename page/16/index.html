@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
   <link rel="stylesheet" href="/notebook/css/tokens.css?v=6afcd6bb">
   <link rel="stylesheet" href="/notebook/css/base.css?v=cb271293">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=ea272b69">
+  <link rel="stylesheet" href="/notebook/css/lists.css?v=9781db21">
   <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
   <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
   <style>:root{--ink:#20282b}@media (prefers-color-scheme:dark){:root{--ink:#d9ddd8}}</style>
@@ -56,6 +56,38 @@
 
 <div class="timeline">
 <div class="ink-line axis" aria-hidden="true"><i></i></div>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2016/04/01/IfModelsTuches/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2016/04/01/IfModelsTuches/" itemprop="url">CGA：自动判断模型间关系的3D建模方法</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2016-04-01 10:29:27" itemprop="dateCreated datePublished" datetime="2016-04-01T10:29:27+08:00">2016.04.01</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2016/04/01/IfModelsTuches/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2016/04/01/IfModelsTuches/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><h1 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h1><p>最近遇到一个有趣的问题，<strong>如何在CityEgnine中判断有接触或相交关系的模型，从而自动进行建模？</strong></p>
+<p>这个问题有点抽象，我们来看个实例，了解下问题的背景:</p>
+<p>以往绝大多数情况下，我们拿到的2D建筑物底面（FootPrint）都是一个建筑对应一个面，也就是这样的：</p>
+<p><img loading="lazy" src="/images/blogImg/IfModelsTuches_Simple.png"></p>
+<p>实际生活中的的建筑物可能是更复杂的，例如商场、大型会议中心、复杂居民楼等参差不齐的多栋联合建筑，我们可以采集多个底面来表示建筑物，例如这样：</p>
+<p><img loading="lazy" src="/images/blogImg/IfModelsTuches_Multi.png"></p>
+<p>使用多个底面表示一栋复杂建筑物的做法可以很大程度上简化建模的工作，因此无可厚非。 但是问题来了，因为是彼此独立的Footprint，建模时若不加判断，就会出现如下图所示的情况，好像“空中地下室”。这样的房子既不美观也不实际。</p>
+<p><img loading="lazy" src="/images/blogImg/IfModelsTuches_Overlap.png"></p>
+<br></div>
+  <a class="read-more" href="/2016/04/01/IfModelsTuches/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
 
 
 <article class="post excerpt" data-practice="visual" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
@@ -196,34 +228,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="inner" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2016/03/01/HelloHexo/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2016/03/01/HelloHexo/" itemprop="url">Hello Hexo！</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2016-03-01 12:45:39" itemprop="dateCreated datePublished" datetime="2016-03-01T12:45:39+08:00">2016.03.01</time>
-    <a href="/categories/Inner-Thoughts/" itemprop="articleSection">Inner Thoughts</a>
-    <a class="comment-link" href="/2016/03/01/HelloHexo/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2016/03/01/HelloHexo/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>我的个人博客 kikita &amp; Maps 上线了，记录点见闻感触，累积点技术知识，只为让自己的生活鲜活积极。</p>
-<p><img loading="lazy" src="/images/blogImg/HelloWorld.jpg" alt="开始的样子"></p>
-<p>今天中午换了个新主题 hueman，慢慢摸索学习 Hexo，还是很有趣的。</p>
-<p>还是那句话，<em>I walk slowly, but I never walk backward.</em> </p>
-</div>
-  
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/15/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/15/">15</a><span class="page-number current">16</span><a class="page-number" href="/page/17/">17</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/17/"></a></nav>
 
@@ -238,7 +242,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">213 posts</a>
+      <a href="/archives/">214 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>
