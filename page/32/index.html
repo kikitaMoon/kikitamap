@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
   <link rel="stylesheet" href="/notebook/css/tokens.css?v=6afcd6bb">
   <link rel="stylesheet" href="/notebook/css/base.css?v=cb271293">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=ea272b69">
+  <link rel="stylesheet" href="/notebook/css/lists.css?v=9781db21">
   <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
   <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
   <style>:root{--ink:#20282b}@media (prefers-color-scheme:dark){:root{--ink:#d9ddd8}}</style>
@@ -56,6 +56,43 @@
 
 <div class="timeline">
 <div class="ink-line axis" aria-hidden="true"><i></i></div>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/08/06/ArcGISLMSilentAuthorization/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2013/08/06/ArcGISLMSilentAuthorization/" itemprop="url">ArcGIS License Manager 静默授权命令摘录</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2013-08-06 17:31:21" itemprop="dateCreated datePublished" datetime="2013-08-06T17:31:21+08:00">2013.08.06</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2013/08/06/ArcGISLMSilentAuthorization/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/08/06/ArcGISLMSilentAuthorization/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>在命令行中，将目录更改为许可管理器安装位置。Windows 上的默认位置是 <code>C:\Program Files (x86)\ArcGIS\License10.1\bin</code>。</p>
+<p>在命令的末尾添加 <code>-verbose</code>，可以在命令窗口中显示进度和错误消息。</p>
+<br>
+
+
+<p><strong>以静默方式授权：</strong></p>
+<p><code>softwareauthorizationls.exe -s -lif -ver10.1 &quot;c:\temp\&lt;*.prvs&gt;&quot; </code></p>
+<p>当离线授权时，此命令还可以与 ***.resps** 文件结合使用。当授权单机版 Desktop 或 Engine 许可时，可使用 *.prvc 和 *.respc。</p>
+<p>为离线授权创建一个 <strong>.txt</strong> 授权文件：</p>
+<p><code>softwareauthorizationls.exe -s -lif -ver 10.1 &quot;C:\Temp\&lt;.prvs&gt;&quot; -out &quot;C:\Temp\authorize.txt&quot; </code></p>
+<br>
+
+
+<p><strong>以静默方式取消授权：</strong></p></div>
+  <a class="read-more" href="/2013/08/06/ArcGISLMSilentAuthorization/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
@@ -195,46 +232,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/06/06/sketchupVSArcGIS10/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2013/06/06/sketchupVSArcGIS10/" itemprop="url">sketchup 与 ArcGIS 10 的交互</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2013-06-06 12:29:15" itemprop="dateCreated datePublished" datetime="2013-06-06T12:29:15+08:00">2013.06.06</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2013/06/06/sketchupVSArcGIS10/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/06/06/sketchupVSArcGIS10/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>许多用户在 ArcGIS 9.2 时代习惯于使用 Sketchup 插件，但是，9.2版本已经结束了他的使命，进入了退休列表，已往的交互方法不再推荐。</p>
-<p>在 ArcGIS 10 之后不再使用这个插件，而且给了其他的思路。</p>
-<p>如下是官方说明中的原文：</p>
-<hr>
-<p><strong>What is the recommended workflow between SketchUp and ArcGIS?</strong></p>
-<p>The ArcGIS SketchUp plug-in is no longer supported at ArcGIS 10. The recommended workflow is now as follows:</p>
-<ol>
-<li>Digitize in your polygon.</li>
-<li>Extrude it by an attribute in 3D.</li>
-<li>Convert it to a multipatch using Layer 3D to Feature Class.</li>
-<li>Export it to COLLADA using MPatch to COLLADA.</li>
-<li>Import&#x2F;Edit in SketchUp (e.g., textures, pitched roof, etc.).</li>
-<li>Then use the edit environment to replace the mpatch feature with the new SKP model.</li>
-</ol>
-<p>链接：<a target="_blank" rel="noopener" href="http://www.esri.com/software/arcgis/extensions/3danalyst/technical-information/common-questions">http://www.esri.com/software/arcgis/extensions/3danalyst/technical-information/common-questions</a></p>
-<hr>
-<br></div>
-  <a class="read-more" href="/2013/06/06/sketchupVSArcGIS10/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/31/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/31/">31</a><span class="page-number current">32</span><a class="page-number" href="/page/33/">33</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/33/"></a></nav>
 
@@ -249,7 +246,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">213 posts</a>
+      <a href="/archives/">214 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

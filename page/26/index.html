@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
   <link rel="stylesheet" href="/notebook/css/tokens.css?v=6afcd6bb">
   <link rel="stylesheet" href="/notebook/css/base.css?v=cb271293">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=ea272b69">
+  <link rel="stylesheet" href="/notebook/css/lists.css?v=9781db21">
   <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
   <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
   <style>:root{--ink:#20282b}@media (prefers-color-scheme:dark){:root{--ink:#d9ddd8}}</style>
@@ -56,6 +56,46 @@
 
 <div class="timeline">
 <div class="ink-line axis" aria-hidden="true"><i></i></div>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2014/10/29/MDProperties/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2014/10/29/MDProperties/" itemprop="url">镶嵌数据集工具小结（四）镶嵌数据集的属性</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2014-10-29 12:00:24" itemprop="dateCreated datePublished" datetime="2014-10-29T12:00:24+08:00">2014.10.29</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2014/10/29/MDProperties/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2014/10/29/MDProperties/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p><strong>设置镶嵌数据集属性工具</strong></p>
+<p><img loading="lazy" src="/images/blogImg/MDProperties3_Toolset.png"></p>
+<p>我们可在镶嵌数据集属性窗口看到 General，Default，Key MetaData 三个选项卡。</p>
+<ul>
+<li><p>General 中包含了类似单个栅格数据集的属性信息，例如像元大小、像元类型、位深、范围等等信息，详情可以戳 <a target="_blank" rel="noopener" href="http://resources.arcgis.com/zh-cn/help/main/10.2/index.html#//009t00000018000000"><strong>这里</strong></a>，不再赘述；</p>
+</li>
+<li><p>Default 选项卡中包含了一些镶嵌数据集所特有的属性，这些属性将会影响客户端查看镶嵌数据集的显示方式和交互方式；</p>
+</li>
+<li><p>如果为镶嵌数据集定义了产品定义，则 Key Metadata 将来自产品定义，Key Metadata 包含了用于渲染和一些处理过程的波段和波长信息。</p>
+</li>
+</ul>
+<p><img loading="lazy" src="/images/blogImg/MDProperties_Defaults.png"></p>
+<p>★ 需要注意的是，如果我们在图层列表中去修改镶嵌数据集的默认属性，这种修改不会存储到镶嵌数据集内部，因此当移除图层，这些设置就失效了。图层上的修改，一般用于临时查看修改效果，或者多个用户访问镶嵌数据集，并且希望自己的修改不影响到其他人。</p>
+<p>而我们在Catalog中，镶嵌数据集的属性中设置的属性是存储在镶嵌数据集中。 需要了解Default 选显卡中各个属性项的作用和对镶嵌数据集的影响，非常详细的说明就戳** <a target="_blank" rel="noopener" href="http://resources.arcgis.com/zh-cn/help/main/10.2/#/na/009t00000038000000/">这里</a>**，注意其中部分参数仅适用于镶嵌数据集作为 Image Service 发布和访问的情形。</p>
+<p>在工具箱中提供了一个可以设置这些属性的工具  Set Mosaic Dataset Properties 关于这个工具，我就结合镶嵌数据集属性来说明各个参数的作用和适用情况。由于这是一个很多很多参数的工具，这一篇先说说影像属性部分的参数吧。</p>
+<p><img loading="lazy" src="/images/blogImg/MDProperties_ImageProperties.png"></p>
+<p><strong>影像属性</strong></p></div>
+  <a class="read-more" href="/2014/10/29/MDProperties/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
@@ -196,40 +236,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2014/09/18/ArcGISImageClassification/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2014/09/18/ArcGISImageClassification/" itemprop="url">ArcGIS中的影像分类</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2014-09-18 10:52:05" itemprop="dateCreated datePublished" datetime="2014-09-18T10:52:05+08:00">2014.09.18</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2014/09/18/ArcGISImageClassification/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2014/09/18/ArcGISImageClassification/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>影像分类的目的就为了将图像中的像元划分成不同的类别，过程就是根据像元在不同波段的波普亮度、空间结构特征或者其他信息，按照某种规则或算法实现分类。遥感图像分类处理就是是为了提取遥感图像中的目标信息，遥感图像分类主要用于地物类别的区分。</p>
-<p>影像分类分为监督分类和非监督分类，很多遥感书籍中都有这两种分类方法的比较。这里我结合ArcGIS软件简单整理一下：</p>
-<br>
-
-
-<h1 id="监督分类"><a href="#监督分类" class="headerlink" title="监督分类"></a><strong>监督分类</strong></h1><p>监督分类是使用被确认类别的样本像元去识别其他未知类别像元的过程。其中这些已被确认类别的像元就是训练样本。也就是说，在监督分类中，必须事先提取出代表总体特征的训练数据以及事先知道影像中有几种类别。这样就可以学习这些样本类别的先验知识，然后对整体数据进行分类。</p>
-<p>在 ArcGIS 中，首先使用 Image Classification 工具条中的训练样本管理器，创建训练样本。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISImageClassification_Training.png"></p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISImageClassification_Samples.png"></p>
-<p>在创建样本之后，我们可以评估训练样本，使用直方图、散点图、统计数据。</p>
-<p><strong>（1）直方图</strong></p></div>
-  <a class="read-more" href="/2014/09/18/ArcGISImageClassification/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/25/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/25/">25</a><span class="page-number current">26</span><a class="page-number" href="/page/27/">27</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/27/"></a></nav>
 
@@ -244,7 +250,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">213 posts</a>
+      <a href="/archives/">214 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
   <link rel="stylesheet" href="/notebook/css/tokens.css?v=6afcd6bb">
   <link rel="stylesheet" href="/notebook/css/base.css?v=cb271293">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=ea272b69">
+  <link rel="stylesheet" href="/notebook/css/lists.css?v=9781db21">
   <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
   <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
   <style>:root{--ink:#20282b}@media (prefers-color-scheme:dark){:root{--ink:#d9ddd8}}</style>
@@ -56,6 +56,36 @@
 
 <div class="timeline">
 <div class="ink-line axis" aria-hidden="true"><i></i></div>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2014/12/26/Complete/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2014/12/26/Complete/" itemprop="url">无法正常卸载 ArcGIS 产品时，这样完全清除</a></h2>
+  
+<div class="post-meta" lang="en">
+    <time title="Created: 2014-12-26 12:15:20" itemprop="dateCreated datePublished" datetime="2014-12-26T12:15:20+08:00">2014.12.26</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2014/12/26/Complete/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2014/12/26/Complete/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>一般情况下，我们可以直接在“添加删除程序”中，对 ArcGIS 程序进行卸载，这是推荐的方法。</p>
+<p>但是，如果遇到异常，例如：被杀毒程序不完整的删除或手动删除了必要的文件等，导致 ArcGIS 无论如何也卸载不掉，或者即使使用光盘去修复程序也失败，或者使用高版本的ArcGIS程序去覆盖也报错等。</p>
+<p><strong>那就需要手动清理一下了，这是最后一招，正常卸载程序失败时再考虑这招……</strong></p>
+<p>我把有可能有的位置列在下面，对照一下，检查是否删除干净了。有些文件夹是隐藏文件夹，设置显示出来然后删除。</p>
+<h1 id="文件夹"><a href="#文件夹" class="headerlink" title="文件夹:"></a>文件夹:</h1><p>C:\Program Files (x86)\ArcGIS<br>C:\Program Files (x86)\Esri<br>C:\Program Files (x86)\Common Files\ArcGIS<br>C:\Program Files (x86)\Common Files\Esri<br>C:\Program Files\ArcGIS<br>C:\Program Files\Esri<br>C:\Program Files\Common Files\ArcGIS<br>C:\Program Files\Common Files\Esri<br>C:\Program Data\Esri<br>C:\Program Data\ArcGIS<br>C:\Program Data\FLEXnet<br>C:\Users&lt;USERNAME&gt;\AppData\Local\ESRI<br>C:\Users&lt;USERNAME&gt;\AppData\Local\ArcGIS<br>C:\Users&lt;USERNAME&gt;\AppData\Roaming\ESRI<br>C:\Users&lt;USERNAME&gt;\AppData\Roaming\ArcGIS<br>C:\ProgramData\Microsoft\Windows\Start Menu\Programs\ArcGIS<br>C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Esri</p>
+<h1 id="注册表："><a href="#注册表：" class="headerlink" title="注册表："></a>注册表：</h1><p>HKEY_LOCAL_MACHINE\SOFTWARE\ESRI<br>HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ESRI<br>HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Flex LM License Manager<br>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall&lt;Delete Any Folder that contains ArcGIS or Esri&gt;<br>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\services\ArcGIS Server<br>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\services&lt;Delete Any Folder that contains ArcGIS or Esri within&gt;<br>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\services\FLEXnet Licensing Service<br>HKEY_CLASSES_ROOT\Installer\Products&lt;Delete Any Folder that contains ArcGIS or Esri within&gt;<br>HKEY_CLASSES_ROOT\Installer\Assemblies&lt;Delete Any Folder that contains ArcGIS or Esri within&gt;<br>HKEY_CLASSES_ROOT&lt;Delete and Folder that contains ArcGIS or Esri within&gt;<br>HKEY_CLASSES_ROOT\Installer\Assemblies\Global&lt;Delete all Keys beginning with ESRI or ArcGIS&gt;</p>
+<h1 id="安全设置："><a href="#安全设置：" class="headerlink" title="安全设置："></a>安全设置：</h1><p>安全设置&#x2F;Security Settings -&gt; 本地策略&#x2F;Local Policies -&gt; 安全选项&#x2F;Security Options</p></div>
+  <a class="read-more" href="/2014/12/26/Complete/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
@@ -192,37 +222,6 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2014/11/20/MDColorBalance2/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2014/11/20/MDColorBalance2/" itemprop="url">镶嵌数据集工具小结（八）色彩平衡与接缝线 Ⅱ</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2014-11-20 12:38:05" itemprop="dateCreated datePublished" datetime="2014-11-20T12:38:05+08:00">2014.11.20</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2014/11/20/MDColorBalance2/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2014/11/20/MDColorBalance2/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><h1 id="镶嵌数据集的色彩平衡"><a href="#镶嵌数据集的色彩平衡" class="headerlink" title="镶嵌数据集的色彩平衡"></a>镶嵌数据集的色彩平衡</h1><p><img loading="lazy" src="/images/blogImg/MDColorBalance2_Toolset.png"></p>
-<h2 id="创建接缝线"><a href="#创建接缝线" class="headerlink" title="创建接缝线"></a>创建接缝线</h2><p>在对镶嵌数据集进行镶嵌的时候，有时还会用到接缝线（Seamline）。在前面总结过镶嵌数据集的镶嵌方法，其中最后一种是 Seamline 镶嵌方法。<strong>在创建接缝线之前，建议先进行色彩平衡</strong>，因此就拿到这里一起说。</p>
-<p>当我们把镶嵌方法选为了 Seamline 镶嵌方法时，Seamline 就会替代 Footprint 来作为每幅栅格数据的边线。这样会让接缝更自然，镶嵌数据集看起来会更像是无缝的一整张栅格数据。如果为镶嵌数据集创建了接缝线，还有个好处就是，我们可以根据需要去编辑接缝线，例如有的接缝线刚好穿过一个建筑物，我们就可以尽可能让边线绕过建筑物，让影像看起来拼接的自然美观一些。</p>
-<p>工具<strong>Build Seamlines</strong>用来为镶嵌数据集创建接缝线的。Seamline 与 Footprints 类似：每个面表示一个图像。面的形状表示查看镶嵌数据集时将用于生成镶嵌图像的那部分图像。构建了 Seamline 之后，ArcMap 中显示镶嵌数据集时，会又多了一个图层 Seamline。根据镶嵌方法，等级值将存储在属性表的 SOrder 字段中。</p>
-<p>下面就一起看看这个工具的使用方法：</p>
-<p><strong>Computation Method</strong></p>
-<p>构建接缝线，有五种计算方法可选：**GEOMETRY ,&nbsp;RADIOMETRY , COPY_FOOTPRINT ,&nbsp;COPY_TO_SIBLING ,&nbsp;EDGE_DETECTION&nbsp;**。</p>
-<p>为了更直观的认识上面构建接缝线的方法，我还是用个简单的数据来说明问题：</p></div>
-  <a class="read-more" href="/2014/11/20/MDColorBalance2/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
 <nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/23/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/23/">23</a><span class="page-number current">24</span><a class="page-number" href="/page/25/">25</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/25/"></a></nav>
 
@@ -237,7 +236,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">213 posts</a>
+      <a href="/archives/">214 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

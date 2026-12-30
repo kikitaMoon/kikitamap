@@ -12,7 +12,12 @@
 
 .lead { position: relative; display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 32px; }
 .lead h1 { grid-column: 1 / -1; margin-bottom: 28px; }
-.lead-lines { writing-mode: vertical-rl; justify-self: end; font-size: 2.25rem; line-height: 2.1; letter-spacing: .12em; }
+.lead:not(:has(.lead-lines)) { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+.lead:not(:has(.lead-lines)) h1 { margin-bottom: 0; }
+.lead[data-practice="inner"] .lead-summary { font-size: var(--subheading); text-indent: 2em; }
+.lead:has(.lead-lines) { container-type: inline-size; }
+/* Four vertical lines must fit beside the print, including between breakpoints. */
+.lead-lines { writing-mode: vertical-rl; justify-self: end; white-space: nowrap; font-size: min(2.25rem, (100cqi - 372px) / 8.5); line-height: 2.1; letter-spacing: .12em; }
 .lead-note { position: absolute; top: 0; left: calc(100% + var(--margin-gap)); width: var(--margin-note); display: grid; gap: 4px; justify-items: start; padding-top: .7em; }
 .lead-note .read { margin-top: 12px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink-light); }
 
@@ -20,6 +25,7 @@
 .print, .post[data-practice="visual"] .post-body a:has(> img), .post[data-practice="inner"] .post-body a:has(> img) {
   display: block; width: fit-content; max-width: 100%; padding: 10px; background: var(--print-border); box-shadow: 0 0 0 1px var(--ink-light);
 }
+.lead .print { align-self: center; }
 .print img { display: block; width: 100%; }
 
 /* Home: the featured essay, then a darker sheet as wide as the window down to the end of the page. */
@@ -43,7 +49,7 @@
 
 @media (max-width: 1000px) {
   .lead { grid-template-columns: minmax(0, 270px) minmax(0, 1fr); }
-  .lead-lines { font-size: 1.5rem; line-height: 1.95; }
+  .lead-lines { font-size: min(1.5rem, (100cqi - 302px) / 8); line-height: 1.95; }
 }
 @media (max-width: 720px) {
   /* The axis stands at the left edge, and each date sits just above its title. */
@@ -56,9 +62,9 @@
   .by-tags { margin-left: 0; }
   .lead { grid-template-columns: minmax(0, 54%) minmax(0, 1fr); column-gap: 14px; }
   .lead h1 { margin-bottom: 18px; }
-  .lead-lines { font-size: 1.25rem; line-height: 1.8; letter-spacing: .04em; }
+  .lead-lines { font-size: min(1.25rem, (46cqi - 14px) / 7.3); line-height: 1.8; letter-spacing: .04em; }
   .print { padding: 7px; }
-  .lead-note { position: static; grid-column: 1 / -1; width: auto; }
+  .lead-note { position: static; grid-column: 1 / -1; width: auto; margin-top: 12px; }
   .recent { margin-top: 48px; padding-top: 36px; }
   .recent-head { margin-bottom: 16px; }
   .home .colophon { padding-top: 81px; }
