@@ -5,6 +5,47 @@ const key = 'bookmark' + location.pathname; // Same key as the current site, so 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const wide = matchMedia('(min-width: 721px)');
 
+const toggle = document.querySelector('#theme-toggle');
+const deviceTheme = matchMedia('(prefers-color-scheme: dark)');
+function updateTheme() {
+  const mode = document.documentElement.style.colorScheme || (deviceTheme.matches ? 'dark' : 'light');
+  const next = mode === 'dark' ? 'light' : 'dark';
+  if (toggle.dataset.next === next) return;
+  toggle.dataset.next = next;
+  toggle.title = toggle.dataset[next];
+  toggle.setAttribute('aria-label', toggle.title);
+  dispatchEvent(new Event('themechange'));
+}
+updateTheme();
+deviceTheme.addEventListener('change', updateTheme);
+if (notebookStorage) {
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    try {
+      notebookStorage.setItem(themeKey, toggle.dataset.next);
+      applyTheme(toggle.dataset.next);
+    } catch (error) {
+      if (!(error instanceof DOMException)) throw error;
+      console.warn('Cannot save theme; following the device.', error);
+      applyTheme(null);
+      toggle.hidden = true;
+    }
+    updateTheme();
+  });
+  addEventListener('storage', event => {
+    if (event.key === themeKey || event.key === null) {
+      applyTheme(event.newValue);
+      updateTheme();
+    }
+  });
+  addEventListener('pageshow', event => {
+    if (event.persisted) {
+      applyTheme(notebookStorage.getItem(themeKey));
+      updateTheme();
+    }
+  });
+}
+
 // Break long Chinese titles between words, never inside one.
 if (window.Intl?.Segmenter) {
   const segmenter = new Intl.Segmenter('zh', { granularity: 'word' });
@@ -67,19 +108,20 @@ document.querySelector('#back-to-top').addEventListener('click', () => {
 
 // Leave a small mark on the line where the reader stopped.
 function mark() {
-  const saved = Number(localStorage.getItem(key));
+  const saved = Number(notebookStorage?.getItem(key));
   if (!saved) return;
   const line = lines.findLast(each => share(each, saved) > 0) || lines[0];
   const tick = document.querySelector('.ink-line b') || document.createElement('b');
   line.append(tick);
   tick.style.top = `${share(line, saved) * 100}%`;
 }
-const save = () => localStorage.setItem(key, scrollY);
+const save = () => notebookStorage?.setItem(key, scrollY);
+document.querySelector('#bookmark').hidden = !notebookStorage;
 document.querySelector('#bookmark').addEventListener('click', () => { save(); mark(); });
 addEventListener('pagehide', save);
-if (!location.hash && Number(localStorage.getItem(key))) {
+if (!location.hash && Number(notebookStorage?.getItem(key))) {
   history.scrollRestoration = 'manual';
-  const place = Number(localStorage.getItem(key));
+  const place = Number(notebookStorage.getItem(key));
   const restore = () => scrollTo({ top: place, behavior: 'instant' });
   let moved = false;
   for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(type, () => { moved = true; }, { once: true, passive: true });
