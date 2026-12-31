@@ -72,14 +72,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/SASurface_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2012/08/20/SASurface/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -124,10 +118,17 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81-%E5%90%84%E7%A7%8D%E7%AD%89%E5%80%BC%E7%BA%BF%E5%B7%A5%E5%85%B7"><span class="nav-text">一、 各种等值线工具</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E8%A1%A8%E9%9D%A2%E7%89%B9%E5%BE%81%E7%9B%B8%E5%85%B3%E5%B7%A5%E5%85%B7"><span class="nav-text">二、表面特征相关工具</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81-%E5%A1%AB%E6%8C%96%E6%96%B9%EF%BC%88Cut-Fill%EF%BC%89"><span class="nav-text">三、 填挖方（Cut Fill）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%B1%B1%E5%BD%B1%EF%BC%88Hillshade%EF%BC%89"><span class="nav-text">四、山影（Hillshade）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%8F%AF%E8%A7%81%E6%80%A7%E5%88%86%E6%9E%90"><span class="nav-text">五、可见性分析</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81-%E5%90%84%E7%A7%8D%E7%AD%89%E5%80%BC%E7%BA%BF%E5%B7%A5%E5%85%B7"><span class="nav-text">一、 各种等值线工具</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E8%A1%A8%E9%9D%A2%E7%89%B9%E5%BE%81%E7%9B%B8%E5%85%B3%E5%B7%A5%E5%85%B7"><span class="nav-text">二、表面特征相关工具</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81-%E5%A1%AB%E6%8C%96%E6%96%B9%EF%BC%88Cut-Fill%EF%BC%89"><span class="nav-text">三、 填挖方（Cut Fill）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%B1%B1%E5%BD%B1%EF%BC%88Hillshade%EF%BC%89"><span class="nav-text">四、山影（Hillshade）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%8F%AF%E8%A7%81%E6%80%A7%E5%88%86%E6%9E%90"><span class="nav-text">五、可见性分析</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>我们可以利用“表面分析（Surface）”工具量化及可视化地形地貌。</p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_Toolset.png"></p>
+<p><img loading="lazy" width="204" height="226" style="aspect-ratio: 204 / 226; max-width: min(100%, 88vh * 204 / 226)" src="/images/blogImg/SASurface_Toolset.png"></p>
 <p><strong>坡向（Aspect）：</strong>获得栅格表面的坡向。求得每个像元到其相邻像元方向像元值的变化率最大的下坡方向。</p>
 <p><strong>等值线（Contour）：</strong>根据栅格表面创建等值线（等值线图）的线要素类。</p>
 <p><strong>等值线序列（Contour List）：</strong>根据栅格表面创建所选等值线值的要素类。</p>
@@ -141,7 +142,7 @@
 <p>下面分类来看一下这些工具：</p>
 <h1 id="一、-各种等值线工具"><a href="#一、-各种等值线工具" class="headerlink" title="一、 各种等值线工具"></a><strong>一、 各种等值线工具</strong></h1><p><strong>1） 等值线（Contour）</strong></p>
 <p>根据栅格表面数据创建等值线线要素类。可以指定起算线和间隔。</p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_Contour.png"></p>
+<p><img loading="lazy" width="359" height="349" style="aspect-ratio: 359 / 349; max-width: min(100%, 88vh * 359 / 349)" src="/images/blogImg/SASurface_Contour.png"></p>
 <p><strong>2） 等值线列表（Contour list）</strong></p>
 <p>根据栅格表面创建所指定等值线值的要素类。</p>
 <p><strong>3）含障碍的等值线（Contour with Barriers）</strong></p>
@@ -150,7 +151,7 @@
 <p>少数情况下，所创建等值线的轮廓可能会呈方形或不均匀，看起来犹如沿着栅格像元的边界。出现这种情况可能是因为各栅格的值为整数且恰好落在等值线上。这并不是个问题，该等值线不过是原样呈现数据而已。</p>
 <p>如果希望等值线更平滑，可行的方法包括对源数据进行平滑处理或调整起始等值线。</p>
 <h1 id="二、表面特征相关工具"><a href="#二、表面特征相关工具" class="headerlink" title="二、表面特征相关工具"></a><strong>二、表面特征相关工具</strong></h1><p><strong>1） 坡向（Aspect）</strong></p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_Aspect.png"></p>
+<p><img loading="lazy" width="296" height="287" style="aspect-ratio: 296 / 287; max-width: min(100%, 88vh * 296 / 287)" src="/images/blogImg/SASurface_Aspect.png"></p>
 <p>此工具求得每个像元到其相邻的各个像元方向的 z 值上变化率最大的下坡方向。</p>
 <p>从概念上讲，坡向工具将根据要处理的像元或中心像元周围一个 3 x 3 的像元邻域的 z 值拟合出一个平面。该平面的朝向就是待处理像元的坡向。</p>
 <p>输出栅格的值将是坡向的罗盘方向。坡向由 0 到 359.9 度之间的正度数表示，以北为基准方向按顺时针进行测量。会为输入栅格中的平坦（具有零坡度）像元分配 -1 坡向。</p>
@@ -159,7 +160,7 @@
 <p>坡度是指各像元中 z 值的最大变化率。</p>
 <p>从概念上讲，该工具会将一个平面与要处理的像元或中心像元周围一个 3 x 3 的像元邻域的 z 值进行拟合。该平面的坡度值通过最大平均值法来计算。</p>
 <p>如果邻域内某个像元位置的 z 值为 NoData，则将中心像元的 z 值指定给该位置。如果直接邻域（3 x 3 窗口）中的中心像元为 NoData，则输出将为 NoData。</p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_Slope.gif"></p>
+<p><img loading="lazy" width="466" height="131" style="aspect-ratio: 466 / 131; max-width: min(100%, 88vh * 466 / 131)" src="/images/blogImg/SASurface_Slope.gif"></p>
 <p>确定输出坡度数据的测量单位（度或百分比）。</p>
 <ul>
 <li>DEGREE — 坡度倾角，单位：度，范围：0 ~ 90。</li>
@@ -171,17 +172,17 @@
 <p>主要输出结果为每个像元的表面曲率。曲率是表面的二阶导数，或者可称之为坡度的坡度。曲率为正说明该像元的表面向上凸。曲率为负说明该像元的表面开口朝上凹入。值为 0 说明表面是平的。</p>
 <p>可供选择的输出曲率类型为：剖面曲率（沿最大斜率的坡度）和平面曲率（垂直于最大坡度的方向）。</p>
 <p>从应用的角度看，该工具的输出可用于描述流域盆地的物理特征，从而便于理解侵蚀过程和径流形成过程。坡度会影响下坡时的总体移动速率。坡向将决定流向。剖面曲率将影响流动的加速和减速，进而将影响到侵蚀和沉积。平面曲率会影响流动的汇聚和分散。</p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_Curvature.gif"></p>
+<p><img loading="lazy" width="244" height="295" style="aspect-ratio: 244 / 295; max-width: min(100%, 88vh * 244 / 295)" src="/images/blogImg/SASurface_Curvature.gif"></p>
 <h1 id="三、-填挖方（Cut-Fill）"><a href="#三、-填挖方（Cut-Fill）" class="headerlink" title="三、 填挖方（Cut Fill）"></a><strong>三、 填挖方（Cut Fill）</strong></h1><p>计算两表面间体积的变化。通常用于执行填挖操作。</p>
 <p>默认情况下，将使用专用渲染器来高亮显示执行填挖操作的位置。该渲染器将被挖的区域绘制成蓝色，将被填的区域绘制成红色。没有变化的区域将显示为灰色。</p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_CutFill.png">  </p>
-<h1 id="四、山影（Hillshade）"><a href="#四、山影（Hillshade）" class="headerlink" title="四、山影（Hillshade）"></a><strong>四、山影（Hillshade）</strong></h1><p><img loading="lazy" src="/images/blogImg/SASurface_Hillshade.gif"></p>
+<p><img loading="lazy" width="522" height="762" style="aspect-ratio: 522 / 762; max-width: min(100%, 88vh * 522 / 762)" src="/images/blogImg/SASurface_CutFill.png">  </p>
+<h1 id="四、山影（Hillshade）"><a href="#四、山影（Hillshade）" class="headerlink" title="四、山影（Hillshade）"></a><strong>四、山影（Hillshade）</strong></h1><p><img loading="lazy" width="252" height="247" style="aspect-ratio: 252 / 247; max-width: min(100%, 88vh * 252 / 247)" src="/images/blogImg/SASurface_Hillshade.gif"></p>
 <p>此工具考虑的主要因素是太阳（照明源）在天空中的位置。看下此工具的参数设置：</p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_HillshadeTool.png"></p>
+<p><img loading="lazy" width="426" height="366" style="aspect-ratio: 426 / 366; max-width: min(100%, 88vh * 426 / 366)" src="/images/blogImg/SASurface_HillshadeTool.png"></p>
 <p><strong>方位角（Azimuth）</strong>指的是太阳的角度方向，是以北为基准方向在 0 到 360 度范围内按顺时针进行测量的。90º 的方位角为东。此工具默认方向角为 315º (NW)。</p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_Azimuth.gif"></p>
+<p><img loading="lazy" width="257" height="119" style="aspect-ratio: 257 / 119; max-width: min(100%, 88vh * 257 / 119)" src="/images/blogImg/SASurface_Azimuth.gif"></p>
 <p><strong>高度（Altitude）</strong>指的是太阳高出地平线的角度或坡度。高度的单位为度，范围为 0（位于地平线上）到 90（位于头上）之间。此工具默认值为 45 度。</p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_Altitude.gif"></p>
+<p><img loading="lazy" width="200" height="113" style="aspect-ratio: 200 / 113; max-width: min(100%, 88vh * 200 / 113)" src="/images/blogImg/SASurface_Altitude.gif"></p>
 <p><strong>Model shadows</strong></p>
 <p>通过对选择 Model shadows，可计算局部照明度以及像元是否落入阴影内。阴影值为0，所有其他像元的编码为介于 1 和 255 之间的整数。</p>
 <p><strong>Z 因子（Z factor）</strong></p>
@@ -190,19 +191,19 @@
 <p>例如，如果 z 单位是英尺而 x,y 单位是米，则应使用 z 因子 0.3048 将 z 单位从英尺转换为米（1 英尺 &#x3D; 0.3048 米）</p>
 <p>关于工具的详细算法：<a target="_blank" rel="noopener" href="http://help.arcgis.com/zh-cn/arcgisdesktop/10.0/help/index.html#/na/009z000000z2000000/">http://help.arcgis.com/zh-cn/arcgisdesktop/10.0/help/index.html#/na/009z000000z2000000/</a></p>
 <h1 id="五、可见性分析"><a href="#五、可见性分析" class="headerlink" title="五、可见性分析"></a><strong>五、可见性分析</strong></h1><p><strong>1） 视点分析</strong></p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_ViewPoint.png"></p>
+<p><img loading="lazy" width="348" height="341" style="aspect-ratio: 348 / 341; max-width: min(100%, 88vh * 348 / 341)" src="/images/blogImg/SASurface_ViewPoint.png"></p>
 <p>视点工具生成的是在观测点处能够看到哪些位置的像元的二进制编码信息。观察点被限制为最多16 个。此工具仅支持点要素输入。</p>
 <p>可见性信息存储在 VALUE 项中。如果要显示通过视点 3 能看到的所有栅格区域，就打开输出栅格属性表，然后选择视点 3 (OBS3) 等于 1 而其他所有视点等于 0 的记录。</p>
 <p>例如，如下是7个观测点的可视性分析结果的属性表：</p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_MultiViewPoints.png"></p>
+<p><img loading="lazy" width="638" height="169" style="aspect-ratio: 638 / 169; max-width: min(100%, 88vh * 638 / 169)" src="/images/blogImg/SASurface_MultiViewPoints.png"></p>
 <p><strong>2） 视域</strong></p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_Viewshed.png"></p>
+<p><img loading="lazy" width="348" height="341" style="aspect-ratio: 348 / 341; max-width: min(100%, 88vh * 348 / 341)" src="/images/blogImg/SASurface_Viewshed.png"></p>
 <p>视域工具会创建一个栅格数据，以记录可从输入<strong>视点</strong>或 <strong>视点折线要素</strong>位置看到每个区域的次数。该值记录在输出栅格表的 VALUE 项中。</p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_ViewshedTable.png"></p>
+<p><img loading="lazy" width="257" height="112" style="aspect-ratio: 257 / 112; max-width: min(100%, 88vh * 257 / 112)" src="/images/blogImg/SASurface_ViewshedTable.png"></p>
 <p><strong>TIPS：控制可见性分析</strong></p>
 <p>通过在要素属性数据集中指定不同的项，可限制所检查的栅格区域。共有九项：SPOT、OFFSETA、OFFSETB、AZIMUTH1、AZIMUTH2、VERT1、VERT2、RADIUS1 和 RADIUS2。</p>
 <p>附图帮助理解：</p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_Paras.png"></p>
+<p><img loading="lazy" width="1140" height="338" style="aspect-ratio: 1140 / 338; max-width: min(100%, 88vh * 1140 / 338)" src="/images/blogImg/SASurface_Paras.png"></p>
 <p>这些值的默认值：</p>
 <table>
 <thead>
@@ -259,7 +260,7 @@
 </tr>
 </tbody></table>
 <p>如果视点要素数据集是点要素类，则每个观测点都可具有属性表中的唯一一组观测约束。如果视点要素数据集是折线要素类，则沿输入折线的每个折点都会使用属性表的折线记录中包含的相同观测约束。如果某项不存在，将使用默认值。</p>
-<p><img loading="lazy" src="/images/blogImg/SASurface_ParaGraph.gif"></p>
+<p><img loading="lazy" width="396" height="251" style="aspect-ratio: 396 / 251; max-width: min(100%, 88vh * 396 / 251)" src="/images/blogImg/SASurface_ParaGraph.gif"></p>
 <p>O了，关于表面分析的工具，总结到此结束。</p>
 </div>
   <footer class="post-footer" lang="en">
@@ -286,7 +287,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -333,8 +354,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/08/20/SASurface/","identifier":"2012/08/20/SASurface/","title":"空间分析之表面分析"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

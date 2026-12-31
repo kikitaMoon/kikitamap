@@ -65,14 +65,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/MDColorBalance2_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2014/11/20/MDColorBalance2/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -117,9 +111,16 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%95%B6%E5%B5%8C%E6%95%B0%E6%8D%AE%E9%9B%86%E7%9A%84%E8%89%B2%E5%BD%A9%E5%B9%B3%E8%A1%A1"><span class="nav-text">镶嵌数据集的色彩平衡</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%9B%E5%BB%BA%E6%8E%A5%E7%BC%9D%E7%BA%BF"><span class="nav-text">创建接缝线</span></a></li></ol></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%95%B6%E5%B5%8C%E6%95%B0%E6%8D%AE%E9%9B%86%E7%9A%84%E8%89%B2%E5%BD%A9%E5%B9%B3%E8%A1%A1"><span class="nav-text">镶嵌数据集的色彩平衡</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%9B%E5%BB%BA%E6%8E%A5%E7%BC%9D%E7%BA%BF"><span class="nav-text">创建接缝线</span></a></li></ol></li></ol></nav></details>
   
-  <div class="post-body" itemprop="articleBody"><h1 id="镶嵌数据集的色彩平衡"><a href="#镶嵌数据集的色彩平衡" class="headerlink" title="镶嵌数据集的色彩平衡"></a>镶嵌数据集的色彩平衡</h1><p><img loading="lazy" src="/images/blogImg/MDColorBalance2_Toolset.png"></p>
+  <div class="post-body" itemprop="articleBody"><h1 id="镶嵌数据集的色彩平衡"><a href="#镶嵌数据集的色彩平衡" class="headerlink" title="镶嵌数据集的色彩平衡"></a>镶嵌数据集的色彩平衡</h1><p><img loading="lazy" width="256" height="120" style="aspect-ratio: 256 / 120; max-width: min(100%, 88vh * 256 / 120)" src="/images/blogImg/MDColorBalance2_Toolset.png"></p>
 <h2 id="创建接缝线"><a href="#创建接缝线" class="headerlink" title="创建接缝线"></a>创建接缝线</h2><p>在对镶嵌数据集进行镶嵌的时候，有时还会用到接缝线（Seamline）。在前面总结过镶嵌数据集的镶嵌方法，其中最后一种是 Seamline 镶嵌方法。<strong>在创建接缝线之前，建议先进行色彩平衡</strong>，因此就拿到这里一起说。</p>
 <p>当我们把镶嵌方法选为了 Seamline 镶嵌方法时，Seamline 就会替代 Footprint 来作为每幅栅格数据的边线。这样会让接缝更自然，镶嵌数据集看起来会更像是无缝的一整张栅格数据。如果为镶嵌数据集创建了接缝线，还有个好处就是，我们可以根据需要去编辑接缝线，例如有的接缝线刚好穿过一个建筑物，我们就可以尽可能让边线绕过建筑物，让影像看起来拼接的自然美观一些。</p>
 <p>工具<strong>Build Seamlines</strong>用来为镶嵌数据集创建接缝线的。Seamline 与 Footprints 类似：每个面表示一个图像。面的形状表示查看镶嵌数据集时将用于生成镶嵌图像的那部分图像。构建了 Seamline 之后，ArcMap 中显示镶嵌数据集时，会又多了一个图层 Seamline。根据镶嵌方法，等级值将存储在属性表的 SOrder 字段中。</p>
@@ -128,21 +129,21 @@
 <p>构建接缝线，有五种计算方法可选：**GEOMETRY ,&nbsp;RADIOMETRY , COPY_FOOTPRINT ,&nbsp;COPY_TO_SIBLING ,&nbsp;EDGE_DETECTION&nbsp;**。</p>
 <p>为了更直观的认识上面构建接缝线的方法，我还是用个简单的数据来说明问题：</p><span id="more"></span>
 <p>数据是按照北西方法镶嵌，加上Footprint是这样的：</p>
-<p><img loading="lazy" src="/images/blogImg/MDColorBalance2_Default.png"></p>
+<p><img loading="lazy" width="433" height="262" style="aspect-ratio: 433 / 262; max-width: min(100%, 88vh * 433 / 262)" src="/images/blogImg/MDColorBalance2_Default.png"></p>
 <p><strong>Geometry &#x2F; 几何</strong>—— 根据当前的排序方法和Footprint来生成接缝线。通过这种方法生成的接缝线一眼就知道了栅格数据之间的压盖关系，并且接缝线（面）之间没有要素压盖。</p>
-<p><img loading="lazy" src="/images/blogImg/MDColorBalance2_Geometry.png"><img loading="lazy" src="/images/blogImg/MDColorBalance2_Geometry2.png"></p>
+<p><img loading="lazy" width="432" height="271" style="aspect-ratio: 432 / 271; max-width: min(100%, 88vh * 432 / 271)" src="/images/blogImg/MDColorBalance2_Geometry.png"><img loading="lazy" width="434" height="266" style="aspect-ratio: 434 / 266; max-width: min(100%, 88vh * 434 / 266)" src="/images/blogImg/MDColorBalance2_Geometry2.png"></p>
 <p><strong>Radiometry&#x2F; 辐射度</strong>—— 通过检查相交区域的值和样式来构建接缝线，接缝线是Footprint交点之间的折线。这种方法拼接的影像看起来更自然一些。</p>
-<p><img loading="lazy" src="/images/blogImg/MDColorBalance2_Radiometry.jpg"><img loading="lazy" src="/images/blogImg/MDColorBalance2_Radiometry2.jpg"></p>
+<p><img loading="lazy" width="449" height="274" style="aspect-ratio: 449 / 274; max-width: min(100%, 88vh * 449 / 274)" src="/images/blogImg/MDColorBalance2_Radiometry.jpg"><img loading="lazy" width="439" height="270" style="aspect-ratio: 439 / 270; max-width: min(100%, 88vh * 439 / 270)" src="/images/blogImg/MDColorBalance2_Radiometry2.jpg"></p>
 <p><strong>Copy_footprint&#x2F;复制轮廓</strong>—— 这种方法的接缝线只是相应轮廓线的副本。</p>
-<p><img loading="lazy" src="/images/blogImg/MDColorBalance2_CopyFootprint.png"></p>
+<p><img loading="lazy" width="425" height="269" style="aspect-ratio: 425 / 269; max-width: min(100%, 88vh * 425 / 269)" src="/images/blogImg/MDColorBalance2_CopyFootprint.png"></p>
 <p><strong>Copy_to_sibling&#x2F;复制到同类</strong>—— 此方法将已有的接缝线复制到与其组名相同的同类要素中。这种方法常常用于全色波段与多光谱波段范围不同的卫星影像，从而确保它们共享相同的接缝线。&nbsp;这里没有合适的数据，不放图了。</p>
 <p><strong>Edge_detection&#x2F;边缘检测</strong>—— 对相交区域应用边缘检测过滤器，以确定该区域中要素的边。然后，沿检测到的边创建接缝线。这种方法创建的接缝线也很漂亮和自然。</p>
 <p>举个例子，看下面的影像边界是不是扎眼？</p>
-<p><img loading="lazy" src="/images/blogImg/MDColorBalance2_EdgeDetection.jpg"></p>
+<p><img loading="lazy" width="481" height="336" style="aspect-ratio: 481 / 336; max-width: min(100%, 88vh * 481 / 336)" src="/images/blogImg/MDColorBalance2_EdgeDetection.jpg"></p>
 <p>使用边界探测方法创建接缝线后，一条沿着马路的折线（面的边界）产生了。</p>
-<p><img loading="lazy" src="/images/blogImg/MDColorBalance2_EdgeCreation.jpg"></p>
+<p><img loading="lazy" width="476" height="327" style="aspect-ratio: 476 / 327; max-width: min(100%, 88vh * 476 / 327)" src="/images/blogImg/MDColorBalance2_EdgeCreation.jpg"></p>
 <p>使用 接缝线方法拼接后就更加自然了。</p>
-<p><img loading="lazy" src="/images/blogImg/MDColorBalance2_Done.png"></p>
+<p><img loading="lazy" width="488" height="341" style="aspect-ratio: 488 / 341; max-width: min(100%, 88vh * 488 / 341)" srcset="/images/inline/750ca998ad8cc608b88c.webp 400w, /images/blogImg/MDColorBalance2_Done.png 488w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MDColorBalance2_Done.png"></p>
 <p><strong>Sort Method</strong></p>
 <p>默认情况下，Seamline 排序是使用 “North-West” 镶嵌方法生成的。还可以选择使用 “CLOSEST_TO_VIEWPOINT&nbsp;” 或 “BY_ATTRIBUTE&nbsp;” 镶嵌方法来创建接缝线。这与前面说的镶嵌方法的理念是一样的，不再啰嗦了。</p>
 <p><strong>Cell Size</strong></p>
@@ -187,7 +188,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -234,8 +255,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/11/20/MDColorBalance2/","identifier":"2014/11/20/MDColorBalance2/","title":"镶嵌数据集工具小结（八）色彩平衡与接缝线 Ⅱ"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

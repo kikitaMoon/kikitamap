@@ -58,14 +58,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/RasterZoneRegion_Zone.gif">
   <link rel="canonical" href="https://kikitamap.com/2014/09/01/RasterZoneRegion/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -113,11 +107,11 @@
   <div class="post-body" itemprop="articleBody"><p>Zone 与 Region 在字面上都是区域的意思，但是在做分析与统计的时候二者却是有区别的。</p>
 <p><strong>什么是Zone？</strong></p>
 <p>简而言之，具有相同值的像元就属于一个Zone。也就是，Zone由栅格中所有具有相同值的像元组成，分区可以由相邻像元和&#x2F;或不相连像元组成。如下图一目了然：</p>
-<p><img loading="lazy" src="/images/blogImg/RasterZoneRegion_Zone.gif"></p>
+<p><img loading="lazy" width="380" height="197" style="aspect-ratio: 380 / 197; max-width: min(100%, 88vh * 380 / 197)" src="/images/blogImg/RasterZoneRegion_Zone.gif"></p>
 <p><strong>什么是Region？</strong></p>
 <p>一个Zone内的每组相连像元都可视为一个Region</span>。ArcGIS 中提供了从 Zone 获得 Region 的工具 Group Region。</p>
-<p><img loading="lazy" src="/images/blogImg/RasterZoneRegion_Region.png"></p>
-<p><img loading="lazy" src="/images/blogImg/RasterZoneRegion_GroupRegion.png"></p>
+<p><img loading="lazy" width="444" height="163" style="aspect-ratio: 444 / 163; max-width: min(100%, 88vh * 444 / 163)" src="/images/blogImg/RasterZoneRegion_Region.png"></p>
+<p><img loading="lazy" width="698" height="231" style="aspect-ratio: 698 / 231; max-width: min(100%, 88vh * 698 / 231)" srcset="/images/inline/8570012986f6e89c52e1.webp 400w, /images/blogImg/RasterZoneRegion_GroupRegion.png 698w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RasterZoneRegion_GroupRegion.png"></p>
 <p><strong>工具的工作顺序：</strong> 扫描的第一个区域接收值 1，第二个区域接收值 2，依此类推，直到所有区域都已赋值。扫描将按从左至右、从上至下的顺序进行。赋给输出区域的值，取决于系统在扫描过程中是在什么时候遇到它们的。</p>
 <p><strong>与原始Zone的关系：</strong> 默认，生成的数据的属性表中会有 LINK 字段，记录Region从Zone的来源：</p><span id="more"></span>
 <p><img loading="lazy" src="/images/blogImg/RasterZoneRegion_table.tiff"></p>
@@ -146,7 +140,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -193,8 +207,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/09/01/RasterZoneRegion/","identifier":"2014/09/01/RasterZoneRegion/","title":"栅格数据中的 Zone 与 Region"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

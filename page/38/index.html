@@ -51,14 +51,8 @@
 <meta property="article:tag" content="spatial inteligence,AI,3D,tech-enhanced geography,geospatial AI">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/page/38/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -108,8 +102,8 @@
   </div>
 
   <div class="post-body" itemprop="articleBody"><p>整理有关 ArcGIS 10.1 3D分析工具箱中，3D Feature 工具箱中，各个工具的功能及注意事项。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Toolset.png"></p>
-<h1 id="1-Add-Z-information-（添加-Z-信息）"><a href="#1-Add-Z-information-（添加-Z-信息）" class="headerlink" title="1. Add Z information （添加 Z 信息）"></a><strong>1. Add Z information （添加 Z 信息）</strong></h1><p><img loading="lazy" src="/images/blogImg/3D3DFeatures_AddZInfo.png"></p>
+<p><img loading="lazy" width="267" height="244" style="aspect-ratio: 267 / 244; max-width: min(100%, 88vh * 267 / 244)" src="/images/blogImg/3D3DFeatures_Toolset.png"></p>
+<h1 id="1-Add-Z-information-（添加-Z-信息）"><a href="#1-Add-Z-information-（添加-Z-信息）" class="headerlink" title="1. Add Z information （添加 Z 信息）"></a><strong>1. Add Z information （添加 Z 信息）</strong></h1><p><img loading="lazy" width="553" height="432" style="aspect-ratio: 553 / 432; max-width: min(100%, 88vh * 553 / 432)" src="/images/blogImg/3D3DFeatures_AddZInfo.png"></p>
 <p><strong>各种几何类型的Z信息：</strong></p>
 <ul>
 <li><p><strong>Points</strong> - Z 值</p>
@@ -153,12 +147,12 @@
   <div class="post-body" itemprop="articleBody"><p>为了表示连续的表面，ArcGIS 提供了多种表示、存储函数表面的数据格式，主要是以下四类，其中包括10.1带来的新类型：LAS Dataset。</p>
 <p>我们可以借助于ArcGIS的3D分析扩展，对这些函数表面数据进行三维的显示、分析等。但是需要注意的是，这些数据并不是真正意义上的真三维，这是我们常说的2.5D。因为这些数据在某个XY坐标对对应的位置上，只能存储一个Z值，而真正的三维实体是在某个位置上有一系列的Z值。这种三维实体，ArcGIS中是以Multipatch存储和表示的。</p>
 <p><strong>1.Raster</strong></p>
-<p><img loading="lazy" src="/images/blogImg/3DSupportedSurface_Raster.png"></p>
+<p><img loading="lazy" width="550" height="404" style="aspect-ratio: 550 / 404; max-width: min(100%, 88vh * 550 / 404)" srcset="/images/inline/d455d60704327623f793.webp 400w, /images/blogImg/3DSupportedSurface_Raster.png 550w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/3DSupportedSurface_Raster.png"></p>
 <p>这是最常见的一种栅格表面数据格式，通常是浮点型的连续栅格。</p>
 <p><strong>2.TIN</strong></p>
-<p><img loading="lazy" src="/images/blogImg/3DSupportedSurface_TIN.gif"></p>
+<p><img loading="lazy" width="248" height="160" style="aspect-ratio: 248 / 160; max-width: min(100%, 88vh * 248 / 160)" src="/images/blogImg/3DSupportedSurface_TIN.gif"></p>
 <p><strong>3.LAS Dataset</strong></p>
-<p><img loading="lazy" src="/images/blogImg/3DSupportedSurface_LAS.png"></p>
+<p><img loading="lazy" width="672" height="335" style="aspect-ratio: 672 / 335; max-width: min(100%, 88vh * 672 / 335)" srcset="/images/inline/d92ce766aa7b584fadaa.webp 400w, /images/blogImg/3DSupportedSurface_LAS.png 672w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/3DSupportedSurface_LAS.png"></p>
 <p><strong>4.Terrain Dataset</strong></p></div>
   <a class="read-more" href="/2012/11/17/3DSupportedSurface/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
@@ -189,7 +183,7 @@
 <ul>
 <li>那神马是立方体投影（cube projection）？<br>也就是将地球投影到各面都是正方形的六面体上。如下图：</li>
 </ul>
-<p><img loading="lazy" src="/images/blogImg/ArcSceneArcGlobe.gif"></p>
+<p><img loading="lazy" width="299" height="220" style="aspect-ratio: 299 / 220; max-width: min(100%, 88vh * 299 / 220)" src="/images/blogImg/ArcSceneArcGlobe.gif"></p>
 <p>需要说明，这种投影，经线和纬线都是直线；在纬度 +45° 和 -45° 之间，东南西北方向是准确的，比例尺是正确的；在极面上，由中心确定的方向是真实的。<br>但是这种投影不适合制图，仅适用于ArcGlobe。</p>
 <h1 id="3-内存管理与缓存机制"><a href="#3-内存管理与缓存机制" class="headerlink" title="3. 内存管理与缓存机制"></a>3. 内存管理与缓存机制</h1><p>ArcScene - 将所有数据加载到内存中，必要的时候使用虚拟内存。也因此，ArcScene通常用来展示小场景、小数据量。<br>ArcGlobe - 通常专用于超大型数据集，缓存过程中会建立索引并将所有数据组织为各个切片和细节层次。</p></div>
   <a class="read-more" href="/2012/11/17/ArcSceneArcGlobe/#more" rel="contents" lang="en">Read more &raquo;</a>
@@ -216,7 +210,7 @@
   </div>
 
   <div class="post-body" itemprop="articleBody"><p>接收雨水的区域以及雨水到达出水口前所流经的网络被称为水系。流经水系的水流只是通常所说的水文循环的一个子集，水文循环还包括降雨、蒸发和地下水流。水文分析工具重点处理的是水在地表上的运动情况。“水文分析”工具用于为地表水流建立模型。</p>
-<p><img loading="lazy" src="/images/blogImg/SAHydrology_Toolset.png"></p>
+<p><img loading="lazy" width="215" height="241" style="aspect-ratio: 215 / 241; max-width: min(100%, 88vh * 215 / 241)" src="/images/blogImg/SAHydrology_Toolset.png"></p>
 <p><strong>盆域分析（Basin）</strong>：创建描绘所有流域盆地的栅格。</p>
 <p><strong>填洼（Fill）</strong>：通过填充表面栅格中的汇来移除数据中的小缺陷。</p>
 <p><strong>流量（Flow Accumulation）</strong>：创建每个像元累积流量的栅格。可选择性应用权重系数。</p>
@@ -250,7 +244,7 @@
 
   <div class="post-body" itemprop="articleBody"><p>在实际工作中，由于成本的限制、测量工作实施困难大等因素，我们不能对研究区域的每一位置都进行测量（如高程、降雨、化学物质浓度和噪声等级）。这时，我们可以考虑合理选取采样点，然后通过采样点的测量值，使用适当的数学模型，对区域所有位置进行预测，形成测量值表面。插值之所以可称为一种可行的方案，是因为我们假设，空间分布对象都是空间相关的，也就是说，彼此接近的对象往往具有相似的特征。</p>
 <p>ArcGIS的空间分析中，提供了插值（Interpolation）工具集，如下：</p>
-<p><img loading="lazy" src="/images/blogImg/SAInterpolation_Toolset.png"></p>
+<p><img loading="lazy" width="208" height="183" style="aspect-ratio: 208 / 183; max-width: min(100%, 88vh * 208 / 183)" src="/images/blogImg/SAInterpolation_Toolset.png"></p>
 <br>
 
 <h1 id="1-反距离权重法（IDW–Inverse-Distance-Weighted）"><a href="#1-反距离权重法（IDW–Inverse-Distance-Weighted）" class="headerlink" title="1. 反距离权重法（IDW–Inverse Distance Weighted）"></a><strong>1. 反距离权重法（IDW–Inverse Distance Weighted）</strong></h1><p>此方法假定所映射的变量因受到与其采样位置间的距离的影响而减小。</p>
@@ -272,7 +266,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -319,8 +333,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":false}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   
 

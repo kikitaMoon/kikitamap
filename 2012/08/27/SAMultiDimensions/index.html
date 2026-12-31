@@ -59,14 +59,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/SAMultiDimensions_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2012/08/27/SAMultiDimensions/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -111,18 +105,25 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%B3%A2%E6%AE%B5%E9%9B%86%E7%BB%9F%E8%AE%A1%E5%B7%A5%E5%85%B7%EF%BC%88Band-Collection-Statistics%EF%BC%89"><span class="nav-text">一、波段集统计工具（Band Collection Statistics）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%88%9B%E5%BB%BA%E7%89%B9%E5%BE%81%EF%BC%88Create-Signature%EF%BC%89"><span class="nav-text">二、创建特征（Create Signature）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%BC%96%E8%BE%91%E7%89%B9%E5%BE%81%EF%BC%88Edit-Signature%EF%BC%89"><span class="nav-text">三、编辑特征（Edit Signature）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%A0%91%E7%8A%B6%E5%9B%BE%EF%BC%88Dendrogram%EF%BC%89"><span class="nav-text">四、树状图（Dendrogram）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E6%B3%95%E5%88%86%E7%B1%BB%EF%BC%88Maximum-Likelihood-Classification%EF%BC%89"><span class="nav-text">五、最大似然法分类（Maximum Likelihood Classification）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%AD%E3%80%81Iso-%E8%81%9A%E7%B1%BB%EF%BC%88Iso-Cluster%EF%BC%89"><span class="nav-text">六、Iso 聚类（Iso Cluster）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%83%E3%80%81Iso-%E8%81%9A%E7%B1%BB%E9%9D%9E%E7%9B%91%E7%9D%A3%E5%88%86%E7%B1%BB%EF%BC%88Iso-Cluster-Unsupervised-Classification%EF%BC%89"><span class="nav-text">七、Iso 聚类非监督分类（Iso Cluster Unsupervised Classification）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E7%B1%BB%E5%88%AB%E6%A6%82%E7%8E%87%EF%BC%88Class-Probability%EF%BC%89"><span class="nav-text">八、类别概率（Class Probability）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90%EF%BC%88Principal-Components%EF%BC%89"><span class="nav-text">九、主成分分析（Principal Components）</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%B3%A2%E6%AE%B5%E9%9B%86%E7%BB%9F%E8%AE%A1%E5%B7%A5%E5%85%B7%EF%BC%88Band-Collection-Statistics%EF%BC%89"><span class="nav-text">一、波段集统计工具（Band Collection Statistics）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%88%9B%E5%BB%BA%E7%89%B9%E5%BE%81%EF%BC%88Create-Signature%EF%BC%89"><span class="nav-text">二、创建特征（Create Signature）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%BC%96%E8%BE%91%E7%89%B9%E5%BE%81%EF%BC%88Edit-Signature%EF%BC%89"><span class="nav-text">三、编辑特征（Edit Signature）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%A0%91%E7%8A%B6%E5%9B%BE%EF%BC%88Dendrogram%EF%BC%89"><span class="nav-text">四、树状图（Dendrogram）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E6%B3%95%E5%88%86%E7%B1%BB%EF%BC%88Maximum-Likelihood-Classification%EF%BC%89"><span class="nav-text">五、最大似然法分类（Maximum Likelihood Classification）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%AD%E3%80%81Iso-%E8%81%9A%E7%B1%BB%EF%BC%88Iso-Cluster%EF%BC%89"><span class="nav-text">六、Iso 聚类（Iso Cluster）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%83%E3%80%81Iso-%E8%81%9A%E7%B1%BB%E9%9D%9E%E7%9B%91%E7%9D%A3%E5%88%86%E7%B1%BB%EF%BC%88Iso-Cluster-Unsupervised-Classification%EF%BC%89"><span class="nav-text">七、Iso 聚类非监督分类（Iso Cluster Unsupervised Classification）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E7%B1%BB%E5%88%AB%E6%A6%82%E7%8E%87%EF%BC%88Class-Probability%EF%BC%89"><span class="nav-text">八、类别概率（Class Probability）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90%EF%BC%88Principal-Components%EF%BC%89"><span class="nav-text">九、主成分分析（Principal Components）</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>通过多元统计分析可以探查许多不同类型的属性之间的关系。</p>
 <p>有两种可用的多元分析：分类（监督分类与非监督分类&#x2F;Supervised&amp;Unsupervised)）和主成分分析&#x2F;Principal Component Analysis  (PCA)。</p>
 <p>ArcGIS 提供了如下工具：</p>
-<p><img loading="lazy" src="/images/blogImg/SAMultiDimensions_Toolset.png"></p>
+<p><img loading="lazy" width="299" height="175" style="aspect-ratio: 299 / 175; max-width: min(100%, 88vh * 299 / 175)" src="/images/blogImg/SAMultiDimensions_Toolset.png"></p>
 <br>
 
 <h1 id="一、波段集统计工具（Band-Collection-Statistics）"><a href="#一、波段集统计工具（Band-Collection-Statistics）" class="headerlink" title="一、波段集统计工具（Band Collection Statistics）"></a><strong>一、波段集统计工具（Band Collection Statistics）</strong></h1><p>栅格波段必须具有一个公共交集。如果不存在公共交集，则会出现错误，且不会创建任何输出。</p>
 <p>如果栅格波段的范围不同，统计数据将以所有输入栅格波段的共同的空间范围来计算。默认情况下，像元大小为输入栅格的最大像元的大小；否则，将取决于栅格分析环境设置。</p>
 <p>此工具计算每个图层的基本统计测量值（最小值、最大值、平均值和标准差），如果勾选协方差和相关矩阵，还可以得到这两个值。</p>
-<p><img loading="lazy" src="/images/blogImg/SAMultiDimensions_BandColSts.png"></p><span id="more"></span>
+<p><img loading="lazy" width="512" height="349" style="aspect-ratio: 512 / 349; max-width: min(100%, 88vh * 512 / 349)" src="/images/blogImg/SAMultiDimensions_BandColSts.png"></p><span id="more"></span>
 <h1 id="二、创建特征（Create-Signature）"><a href="#二、创建特征（Create-Signature）" class="headerlink" title="二、创建特征（Create Signature）"></a><strong>二、创建特征（Create Signature）</strong></h1><p>创建由输入样本数据和一组栅格波段定义的类的 ASCII 特征文件。该工具可创建将用作其他多元分析工具的输入参数的文件。</p>
 <p>该文件由两部分组成：</p>
 <p>1） 所有类的常规信息，例如图层数、输入栅格名称和类别数。<br>2） 每个类别的特征文件，由样本数、平均值和协方差矩阵组成。</p>
@@ -151,7 +152,7 @@
 <li>FILE — 先验概率将会分配给输入 ASCII 先验概率文件中的各个类。</li>
 </ul>
 <p>以下是通过三类样本的特征文件，分类的栅格数据的示例：</p>
-<p><img loading="lazy" src="/images/blogImg/SAMultiDimensions_Classification.png"></p>
+<p><img loading="lazy" width="1372" height="688" style="aspect-ratio: 1372 / 688; max-width: min(100%, 88vh * 1372 / 688)" srcset="/images/inline/385928827e2904d37af6.webp 400w, /images/inline/d68e433cb34282cb6298.webp 680w, /images/inline/50696d471129c6216184.webp 1080w, /images/blogImg/SAMultiDimensions_Classification.png 1372w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SAMultiDimensions_Classification.png"></p>
 <h1 id="六、Iso-聚类（Iso-Cluster）"><a href="#六、Iso-聚类（Iso-Cluster）" class="headerlink" title="六、Iso 聚类（Iso Cluster）"></a><strong>六、Iso 聚类（Iso Cluster）</strong></h1><blockquote>
 <p>Iso表示：iterative self-organizing –迭代自组织方法。</p>
 </blockquote>
@@ -164,7 +165,7 @@
 <h1 id="九、主成分分析（Principal-Components）"><a href="#九、主成分分析（Principal-Components）" class="headerlink" title="九、主成分分析（Principal Components）"></a><strong>九、主成分分析（Principal Components）</strong></h1><p>对一组栅格波段执行主成分分析 (PCA) 并生成单波段栅格作为输出。此工具生成的是波段数与指定的成分数相同的多波段栅格。</p>
 <p>主成分分析工具用于将输入多元属性空间中的输入波段内的数据变换到相对于原始空间对轴进行旋转的新的多元属性空间。新空间中的轴（属性）互不相关。之所以在主成分分析中对数据进行变换，主要是希望通过消除冗余的方式来压缩数据。</p>
 <p>以上提到的几个工具，在ArcGIS 10.x版本中，除了在ArcToolbox中可以找到，在 Image Classification 工具条中也可以找到对应的功能，如下图：</p>
-<p><img loading="lazy" src="/images/blogImg/SAMultiDimensions_Toolbar.png"></p>
+<p><img loading="lazy" width="397" height="174" style="aspect-ratio: 397 / 174; max-width: min(100%, 88vh * 397 / 174)" src="/images/blogImg/SAMultiDimensions_Toolbar.png"></p>
 <p>这个工具集涉及很多遥感的理论知识，仅仅使用工具是不够的，后面需要多多学习…… </p>
 </div>
   <footer class="post-footer" lang="en">
@@ -191,7 +192,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -238,8 +259,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/08/27/SAMultiDimensions/","identifier":"2012/08/27/SAMultiDimensions/","title":"空间分析之多元分析"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

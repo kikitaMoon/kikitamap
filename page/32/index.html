@@ -51,14 +51,8 @@
 <meta property="article:tag" content="spatial inteligence,AI,3D,tech-enhanced geography,geospatial AI">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/page/32/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -189,7 +183,7 @@
 <p>（2）<strong>CDbl</strong>：</p>
 <p>CDbl 函数可把表达式转换为双精度（Double）类型。</p>
 <p>结果示例：</p>
-<p><img loading="lazy" src="/images/blogImg/ConvertDMS.jpg"></p></div>
+<p><img loading="lazy" width="763" height="142" style="aspect-ratio: 763 / 142; max-width: min(100%, 88vh * 763 / 142)" src="/images/blogImg/ConvertDMS.jpg"></p></div>
   <a class="read-more" href="/2013/07/22/ConvertDMS/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
 
@@ -215,14 +209,14 @@
 
   <div class="post-body" itemprop="articleBody"><p>&nbsp; &nbsp; 日常我们会碰到有很多根据已知采样点生成等值面、等值线的需求，。由散点采样值估算相应区域，我们一般会想到插值，这样就获得了这个区域的连续表面。</p>
 <p>&nbsp; &nbsp; 在ArcGIS中，插值的方法较多，主要有两个扩展模块的功能可以选用。一般情况下可以选择 Spatial Analyst 工具箱中，IDW，Kriging等方法进行插值。如果有更加复杂的参数设置和更加专业深入的插值分析，可以使用 Geostatistical Analyst，这里暂不赘述。</p>
-<p>&nbsp; &nbsp;&nbsp;<img loading="lazy" src="/images/blogImg/BuildingCountor_Toolset.jpg">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<img loading="lazy" src="/images/blogImg/BuildingCountor_Toolset2.jpg"></p>
+<p>&nbsp; &nbsp;&nbsp;<img loading="lazy" width="235" height="423" style="aspect-ratio: 235 / 423; max-width: min(100%, 88vh * 235 / 423)" src="/images/blogImg/BuildingCountor_Toolset.jpg">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<img loading="lazy" width="298" height="290" style="aspect-ratio: 298 / 290; max-width: min(100%, 88vh * 298 / 290)" src="/images/blogImg/BuildingCountor_Toolset2.jpg"></p>
 <p>&nbsp; &nbsp; 这里以IDW插值为例，简述等值面、等值线的生成。</p>
 <br>
 
 <h1 id="一、采样点插值"><a href="#一、采样点插值" class="headerlink" title="一、采样点插值"></a>一、采样点插值</h1><p>例如获取了如下一组点的臭氧浓度的采样值：</p>
-<p><img loading="lazy" src="/images/blogImg/BuildingCountor_Points.jpg"></p>
+<p><img loading="lazy" width="569" height="422" style="aspect-ratio: 569 / 422; max-width: min(100%, 88vh * 569 / 422)" src="/images/blogImg/BuildingCountor_Points.jpg"></p>
 <p>使用 IDW 工具，设置输入数据，插值使用的字段，搜索半径等参数，获得栅格表面。</p>
-<p><img loading="lazy" src="/images/blogImg/BuildingCountor_IDW.jpg"></p></div>
+<p><img loading="lazy" width="540" height="398" style="aspect-ratio: 540 / 398; max-width: min(100%, 88vh * 540 / 398)" src="/images/blogImg/BuildingCountor_IDW.jpg"></p></div>
   <a class="read-more" href="/2013/07/12/BuildingCountor/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
 
@@ -273,7 +267,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -320,8 +334,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":false}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   
 

@@ -55,14 +55,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/shapefileCodePage.jpg">
   <link rel="canonical" href="https://kikitamap.com/2014/02/13/shapefileCodePage/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -107,7 +101,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%80%98dbfDefault%E2%80%99-%E7%9A%84%E4%BD%9C%E7%94%A8"><span class="nav-text">‘dbfDefault’ 的作用</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%8D%E9%80%82%E7%94%A8%E2%80%99dbfDefault%E2%80%99-%E7%9A%84%E6%83%85%E5%86%B5"><span class="nav-text">不适用’dbfDefault’ 的情况</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%80%98dbfDefault%E2%80%99-%E8%AE%BE%E7%BD%AE%E6%96%B9%E6%B3%95"><span class="nav-text">‘dbfDefault’ 设置方法</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%80%98dbfDefault%E2%80%99-%E7%9A%84%E4%BD%9C%E7%94%A8"><span class="nav-text">‘dbfDefault’ 的作用</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%8D%E9%80%82%E7%94%A8%E2%80%99dbfDefault%E2%80%99-%E7%9A%84%E6%83%85%E5%86%B5"><span class="nav-text">不适用’dbfDefault’ 的情况</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%80%98dbfDefault%E2%80%99-%E8%AE%BE%E7%BD%AE%E6%96%B9%E6%B3%95"><span class="nav-text">‘dbfDefault’ 设置方法</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>在 ArcGIS Desktop&nbsp;(ArcMap, ArcCatalog, and ArcToolbox)中，有编码页转换功能（CODE PAGE CONVERSION），可以读写多种字符编码的 shapefile 和 dBASE 表。 在系统注册表中，编码页转换功能（CODE PAGE CONVERSION）命名为 ‘dbfDefault’，可以修改这个值。 </p>
 <p>在&nbsp;ArcGIS 10.2.1 之前，可以直接按照 ‘dbfDefault’ 设置方法 到注册表中修改。 </p>
@@ -177,7 +178,7 @@
 <li><p>创建项 **<code>Common</code>**， 接着在其下创建 <strong><code>CodePage</code></strong> 项， 添加 <strong><code>字符串</code></strong> ，名称： <strong><code>dbfDefault</code></strong> ，健值： <strong><code>oem</code> （或者<code>936</code>）</strong>。</p>
 </li>
 </ol>
-<p><img loading="lazy" src="/images/blogImg/shapefileCodePage.jpg"></p>
+<p><img loading="lazy" width="802" height="433" style="aspect-ratio: 802 / 433; max-width: min(100%, 88vh * 802 / 433)" srcset="/images/inline/8f7be6e15cbe1121cf16.webp 400w, /images/blogImg/shapefileCodePage.jpg 802w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/shapefileCodePage.jpg"></p>
 <br>
 
 <p>如下为支持的编码值：</p>
@@ -219,7 +220,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -266,8 +287,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/02/13/shapefileCodePage/","identifier":"2014/02/13/shapefileCodePage/","title":"shapefile与字符集编码设置"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

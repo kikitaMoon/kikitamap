@@ -57,14 +57,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/checkOpenGLVersion_dxdiag.jpg">
   <link rel="canonical" href="https://kikitamap.com/2013/03/04/checkOpenGLVersion/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -109,22 +103,29 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%91%98%E8%A6%81"><span class="nav-text">摘要</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%BF%87%E7%A8%8B"><span class="nav-text">过程</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E6%A3%80%E6%B5%8B%E6%98%BE%E5%8D%A1%E7%B1%BB%E5%9E%8B%EF%BC%88Windows%EF%BC%89%EF%BC%9A"><span class="nav-text">1.检测显卡类型（Windows）：</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%A3%80%E6%B5%8B-OpenGL%E7%89%88%E6%9C%AC%EF%BC%88Windows%EF%BC%8CMac%EF%BC%8C%E7%A7%BB%E5%8A%A8%E8%AE%BE%E5%A4%87%EF%BC%89"><span class="nav-text">2.检测 OpenGL版本（Windows，Mac，移动设备）</span></a></li></ol></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%91%98%E8%A6%81"><span class="nav-text">摘要</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%BF%87%E7%A8%8B"><span class="nav-text">过程</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E6%A3%80%E6%B5%8B%E6%98%BE%E5%8D%A1%E7%B1%BB%E5%9E%8B%EF%BC%88Windows%EF%BC%89%EF%BC%9A"><span class="nav-text">1.检测显卡类型（Windows）：</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%A3%80%E6%B5%8B-OpenGL%E7%89%88%E6%9C%AC%EF%BC%88Windows%EF%BC%8CMac%EF%BC%8C%E7%A7%BB%E5%8A%A8%E8%AE%BE%E5%A4%87%EF%BC%89"><span class="nav-text">2.检测 OpenGL版本（Windows，Mac，移动设备）</span></a></li></ol></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><h1 id="摘要"><a href="#摘要" class="headerlink" title="摘要"></a><strong>摘要</strong></h1><p>OpenGL是一个行业标准的3D图像API。运行 CityEngine 需要 OpenGL 2.x 或更高版本。OpenGL 驱动通常与显卡驱动和支持的软件（例如：DirectX）一同安装。</p>
 <br>
 
 <h1 id="过程"><a href="#过程" class="headerlink" title="过程"></a><strong>过程</strong></h1><h2 id="1-检测显卡类型（Windows）："><a href="#1-检测显卡类型（Windows）：" class="headerlink" title="1.检测显卡类型（Windows）："></a>1.检测显卡类型（Windows）：</h2><p>1） 打开 “<strong>运行</strong>” 窗口。</p>
 <p>2）输入&nbsp;<strong><code>dxdiag</code></strong>&nbsp;进入 DirectX诊断工具，即列出显卡信息。</p>
-<p><img loading="lazy" src="/images/blogImg/checkOpenGLVersion_dxdiag.jpg"></p>
+<p><img loading="lazy" width="690" height="465" style="aspect-ratio: 690 / 465; max-width: min(100%, 88vh * 690 / 465)" srcset="/images/inline/8fc36fcc3c61e3c4d474.webp 400w, /images/blogImg/checkOpenGLVersion_dxdiag.jpg 690w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/checkOpenGLVersion_dxdiag.jpg"></p>
 <h2 id="2-检测-OpenGL版本（Windows，Mac，移动设备）"><a href="#2-检测-OpenGL版本（Windows，Mac，移动设备）" class="headerlink" title="2.检测 OpenGL版本（Windows，Mac，移动设备）"></a>2.检测 OpenGL版本（Windows，Mac，移动设备）</h2><p>需要安装个第三方小软件。。名字叫：OpenGL Extension Viewer.</p><span id="more"></span>
 <p>下载并安装 OpenGL Extension Viewer </p>
 <p><strong>Mac、移动设备</strong>：在 OpenGL Extension Viewer 网页中，对应的选择从 Mac App Store、iTunes Store、Android Market下载即可。</p>
-<p><img loading="lazy" src="/images/blogImg/checkOpenGLVersion_download.png"></p>
+<p><img loading="lazy" width="413" height="697" style="aspect-ratio: 413 / 697; max-width: min(100%, 88vh * 413 / 697)" src="/images/blogImg/checkOpenGLVersion_download.png"></p>
 <br>
 
 <p>OpenGL Extension Viewer是个免费的应用程序，由 Realtech VR 开发。此工具可以显示当前安装的 OpenGL 版本，并且可以检测和升级显卡驱动。</p>
-<p><img loading="lazy" src="/images/blogImg/checkOpenGLVersion_Viewer.jpg"></p>
+<p><img loading="lazy" width="688" height="566" style="aspect-ratio: 688 / 566; max-width: min(100%, 88vh * 688 / 566)" src="/images/blogImg/checkOpenGLVersion_Viewer.jpg"></p>
 <br>
 
 <p>本文内容来源于 ArcGIS Resource Center 技术文件，编号：<a target="_blank" rel="noopener" href="http://support.esri.com/en/knowledgebase/techarticles/detail/39476">39476</a></p>
@@ -153,7 +154,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -200,8 +221,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2013/03/04/checkOpenGLVersion/","identifier":"2013/03/04/checkOpenGLVersion/","title":"如何检测显卡类型和OpenGL版本?"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

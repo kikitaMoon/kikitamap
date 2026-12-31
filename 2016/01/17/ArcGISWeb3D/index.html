@@ -68,14 +68,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/ArcGISWeb3D_Portal.png">
   <link rel="canonical" href="https://kikitamap.com/2016/01/17/ArcGISWeb3D/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -120,7 +114,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83"><span class="nav-text">测试环境</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8D%E5%8F%AF%E4%B8%8D%E7%9F%A5%E7%9A%84%E5%85%88%E5%86%B3%E6%9D%A1%E4%BB%B6"><span class="nav-text">不可不知的先决条件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%9B%E5%BB%BA%E5%92%8C%E5%8F%91%E5%B8%83Scene-Service-%E7%9A%84%E8%BF%87%E7%A8%8B"><span class="nav-text">创建和发布Scene Service 的过程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Web-%E5%89%8D%E7%AB%AF%E8%AE%BF%E9%97%AE%E6%9C%8D%E5%8A%A1"><span class="nav-text">Web 前端访问服务</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83"><span class="nav-text">测试环境</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8D%E5%8F%AF%E4%B8%8D%E7%9F%A5%E7%9A%84%E5%85%88%E5%86%B3%E6%9D%A1%E4%BB%B6"><span class="nav-text">不可不知的先决条件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%9B%E5%BB%BA%E5%92%8C%E5%8F%91%E5%B8%83Scene-Service-%E7%9A%84%E8%BF%87%E7%A8%8B"><span class="nav-text">创建和发布Scene Service 的过程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Web-%E5%89%8D%E7%AB%AF%E8%AE%BF%E9%97%AE%E6%9C%8D%E5%8A%A1"><span class="nav-text">Web 前端访问服务</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>ArcGIS 产品家族的 Web 3D 功能众多用户期待已久，从 ArcGIS 10.3.1 版本开始，Esri 放了个大招，千呼万唤始出来的 Web 3D 功能，终于不再犹抱琵琶半遮面了。 那到底如何将创建和发布3D场景呢？ 下面就把今天的测试过程记录下。</p>
 <br>
@@ -161,7 +162,7 @@
 <br>
 
 <p><strong>4</strong> 将 ArcGIS Server 与门户联合；并且将 ArcGIS Server 指定为门户的托管服务器。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISWeb3D_Portal.png"></p>
+<p><img loading="lazy" width="1110" height="944" style="aspect-ratio: 1110 / 944; max-width: min(100%, 88vh * 1110 / 944)" srcset="/images/inline/afb34ed1fd402b8e6cc9.webp 400w, /images/inline/b3065ecf70535899380a.webp 680w, /images/blogImg/ArcGISWeb3D_Portal.png 1110w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ArcGISWeb3D_Portal.png"></p>
 <p><strong>具体如何配置？</strong> 参考帮助文档，这里不赘述，虽然略有繁琐但有章可依：</p>
 <p><strong>联合 ArcGIS Server 站点与门户</strong><br><a target="_blank" rel="noopener" href="http://server.arcgis.com/zh-cn/server/latest/administer/windows/federate-an-arcgis-server-site-with-your-portal.htm">http://server.arcgis.com/zh-cn/server/latest/administer/windows/federate-an-arcgis-server-site-with-your-portal.htm</a></p>
 <p><strong>配置托管服务器</strong><br><a target="_blank" rel="noopener" href="http://server.arcgis.com/zh-cn/server/latest/administer/windows/configure-hosting-server-for-portal.htm">http://server.arcgis.com/zh-cn/server/latest/administer/windows/configure-hosting-server-for-portal.htm</a></p>
@@ -172,28 +173,28 @@
 <h2 id="创建和发布Scene-Service-的过程"><a href="#创建和发布Scene-Service-的过程" class="headerlink" title="创建和发布Scene Service 的过程"></a>创建和发布Scene Service 的过程</h2><br>
 
 <p><strong>1. 打开 ArcGIS Pro ，创建场景，加入场景数据。其中建筑物模型为 File Geodatabase 中的 Multipatch Feature Class。</strong></p>
-<p>   <img loading="lazy" src="/images/blogImg/ArcGISWeb3D_Pro.png"></p>
+<p>   <img loading="lazy" width="1858" height="1079" style="aspect-ratio: 1858 / 1079; max-width: min(100%, 88vh * 1858 / 1079)" srcset="/images/inline/eb5c7151aa27d9b4ad1d.webp 400w, /images/inline/97e47d84a8fa62534d76.webp 680w, /images/inline/17bc8895b64f99502d3d.webp 1080w, /images/inline/08d4791b49d65fcd285f.webp 1360w, /images/blogImg/ArcGISWeb3D_Pro.png 1858w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ArcGISWeb3D_Pro.png"></p>
 <br>
 
 <p><strong>2. 确保连接并激活 Portal，且自己的账户有创建内容、发布托管要素和发布托管场景的权限。</strong></p>
 <p>这里需要说明下，目前，只用 Portal for ArcGIS 才支持发布 Multipatch 数据源的 Scene Service。 ArcGIS Online 暂不支持。如果大家的 ArcGIS Pro 是60天试用版本的许可，默认激活的门户是ArcGIS Online，需要添加并切换到一个可用的Portal。</p>
-<p>   <img loading="lazy" src="/images/blogImg/ArcGISWeb3D_ActivePortal.png"></p>
+<p>   <img loading="lazy" width="825" height="611" style="aspect-ratio: 825 / 611; max-width: min(100%, 88vh * 825 / 611)" src="/images/blogImg/ArcGISWeb3D_ActivePortal.png"></p>
 <br>
 
 <p><strong>3. 确保ArcGIS Pro 中场景的打开方式是 Global View。如果是 Local View ，也可以切换。</strong></p>
-<p>   <img loading="lazy" src="/images/blogImg/ArcGISWeb3D_Global.png"></p>
+<p>   <img loading="lazy" width="602" height="413" style="aspect-ratio: 602 / 413; max-width: min(100%, 88vh * 602 / 413)" src="/images/blogImg/ArcGISWeb3D_Global.png"></p>
 <br>
 
 
 <p><strong>4. 分享场景，分析服务，确保没有 Error，如果有，需要事先修复。</strong></p>
-<p>  <img loading="lazy" src="/images/blogImg/ArcGISWeb3D_Analysis.png"></p>
+<p>  <img loading="lazy" width="1858" height="1080" style="aspect-ratio: 1858 / 1080; max-width: min(100%, 88vh * 1858 / 1080)" srcset="/images/inline/353050fda597347a7f60.webp 400w, /images/inline/ca0e8e8649039b7d4908.webp 680w, /images/inline/618519cb6b406050194f.webp 1080w, /images/inline/3804db70e635ba5b5bec.webp 1360w, /images/blogImg/ArcGISWeb3D_Analysis.png 1858w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ArcGISWeb3D_Analysis.png"></p>
 <br>
 
 <p><strong>5. 等待完成，确保Job目录中所有任务全部成功完成。</strong></p>
-<p>  <img loading="lazy" src="/images/blogImg/ArcGISWeb3D_Job.png"></p>
+<p>  <img loading="lazy" width="1218" height="798" style="aspect-ratio: 1218 / 798; max-width: min(100%, 88vh * 1218 / 798)" srcset="/images/inline/6e5b01868db29273e5c3.webp 400w, /images/inline/8ddbd27af7a7df473c96.webp 680w, /images/inline/38442b23370dc643097d.webp 1080w, /images/blogImg/ArcGISWeb3D_Job.png 1218w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ArcGISWeb3D_Job.png"></p>
 <p>  根据数据量的不同，带宽的不同，硬件配置的不同，整个发布服务的过程时间长短不一。</p>
 <p>  我的这个测试中共89个精细程度不一的建筑物模型，发布全过程大约耗时1分钟，供参考。</p>
-<p>  <img loading="lazy" src="/images/blogImg/ArcGISWeb3D_Finish.png"></p>
+<p>  <img loading="lazy" width="1098" height="712" style="aspect-ratio: 1098 / 712; max-width: min(100%, 88vh * 1098 / 712)" srcset="/images/inline/8139c2e59d6e8d555150.webp 400w, /images/inline/76b310201ec01c49c7c1.webp 680w, /images/blogImg/ArcGISWeb3D_Finish.png 1098w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ArcGISWeb3D_Finish.png"></p>
 <br>
 
 <br>
@@ -204,13 +205,13 @@
 <br>
 
 <p>好像还不错哦</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISWeb3D_web.png"></p>
+<p><img loading="lazy" width="1446" height="970" style="aspect-ratio: 1446 / 970; max-width: min(100%, 88vh * 1446 / 970)" srcset="/images/inline/a104670a3cfbd623d001.webp 400w, /images/inline/42d0762bbf90b9b93707.webp 680w, /images/inline/eb04f17078489e75ee3a.webp 1080w, /images/blogImg/ArcGISWeb3D_web.png 1446w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ArcGISWeb3D_web.png"></p>
 <p>表示树木的 Feature Layer 可以在 Web 端修改渲染</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISWeb3D_webTree.png"></p>
+<p><img loading="lazy" width="1446" height="970" style="aspect-ratio: 1446 / 970; max-width: min(100%, 88vh * 1446 / 970)" srcset="/images/inline/f4bc6cf41222754c403f.webp 400w, /images/inline/8a9a5546fd7b0a3171d3.webp 680w, /images/inline/3b2b662eb1be273ac604.webp 1080w, /images/blogImg/ArcGISWeb3D_webTree.png 1446w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ArcGISWeb3D_webTree.png"></p>
 <p>再凑近看看细节</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISWeb3D_Detail.png"></p>
+<p><img loading="lazy" width="1446" height="970" style="aspect-ratio: 1446 / 970; max-width: min(100%, 88vh * 1446 / 970)" srcset="/images/inline/95e8c82c1c85e93819af.webp 400w, /images/inline/48d51ab42c0a9d1f7f87.webp 680w, /images/inline/6cabad42e4f3ef266df3.webp 1080w, /images/blogImg/ArcGISWeb3D_Detail.png 1446w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ArcGISWeb3D_Detail.png"></p>
 <p>再换换底图，做几个Slide</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISWeb3D_Basemap.png"></p>
+<p><img loading="lazy" width="1446" height="970" style="aspect-ratio: 1446 / 970; max-width: min(100%, 88vh * 1446 / 970)" srcset="/images/inline/4c5a5caa62cdabd8ab20.webp 400w, /images/inline/a4b8eabdd895f1e2b272.webp 680w, /images/inline/ec901f1dbbc1031444d6.webp 1080w, /images/blogImg/ArcGISWeb3D_Basemap.png 1446w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ArcGISWeb3D_Basemap.png"></p>
 <br>
 
 <br>
@@ -241,7 +242,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -288,8 +309,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2016/01/17/ArcGISWeb3D/","identifier":"2016/01/17/ArcGISWeb3D/","title":"实践 ArcGIS Web 3D"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

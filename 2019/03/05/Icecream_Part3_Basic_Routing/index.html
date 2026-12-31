@@ -59,14 +59,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/Icecream_Part3_Basic_Routing.png">
   <link rel="canonical" href="https://kikitamap.com/2019/03/05/Icecream_Part3_Basic_Routing/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -111,7 +105,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Routing-Service"><span class="nav-text">1 Routing Service</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-Request-Route"><span class="nav-text">2 Request Route</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-Drawing-the-Route"><span class="nav-text">3 Drawing the Route</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-More"><span class="nav-text">4 More</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Routing-Service"><span class="nav-text">1 Routing Service</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-Request-Route"><span class="nav-text">2 Request Route</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-Drawing-the-Route"><span class="nav-text">3 Drawing the Route</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-More"><span class="nav-text">4 More</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>Part 1 中我们准备了底图，Part 2 中我们获取了位置，现在终于开张了，“您有新的  ‘ 饿了乎 ’  订单到了！”  我们给外卖小哥规划下路线吧！</p>
 <h3 id="1-Routing-Service"><a href="#1-Routing-Service" class="headerlink" title="1 Routing Service"></a>1 Routing Service</h3><p>首先，HERE Map API 中提供了一个叫做 Platform 的类，实例化Platform后，我就可以借以访问 HERE Routing Service。 有关 Routing API 的帮助文档，点<a target="_blank" rel="noopener" href="https://developer.here.com/documentation/routing/topics/what-is.html">这里</a>。</p>
@@ -138,7 +139,7 @@
 <li>如上代码是我修改后的版本。</li>
 </ul>
 </blockquote>
-<p><img loading="lazy" src="/images/blogImg/Icecream_Part3_Basic_Routing.png"></p>
+<p><img loading="lazy" width="1634" height="920" style="aspect-ratio: 1634 / 920; max-width: min(100%, 88vh * 1634 / 920)" srcset="/images/inline/875ca93e2c5acd784907.webp 400w, /images/inline/beac22112bbb0b193f3f.webp 680w, /images/inline/4a4f1d85dffe5d6bc2c6.webp 1080w, /images/inline/0e4d1900cba146e68fdc.webp 1360w, /images/blogImg/Icecream_Part3_Basic_Routing.png 1634w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/Icecream_Part3_Basic_Routing.png"></p>
 <h3 id="4-More"><a href="#4-More" class="headerlink" title="4 More"></a>4 More</h3><p>到 Steps 3 路径规划的功能基本实现了，Step 4 再增加一个获取当前位置作为起点，并将指定位置作为终点的功能吧。</p>
 <p>例如，外卖小哥要给颐和园逛公园的小朋友送去冰凉可口的冰激凌……</p>
 <figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// a small helper which converts a location into a waypoint</span></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">locationToWaypointString</span>(<span class="params">coordinates</span>) &#123;</span><br><span class="line">  <span class="keyword">return</span> <span class="string">&#x27;geo!&#x27;</span> + coordinates.<span class="property">lat</span> + <span class="string">&#x27;,&#x27;</span> + coordinates.<span class="property">lng</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// set a flag called RouteRendered</span></span><br><span class="line"><span class="comment">// to ensure that the route is only rendered the first time</span></span><br><span class="line"><span class="keyword">var</span> routeRendered = <span class="literal">false</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">updatePosition</span>(<span class="params">event</span>) &#123;</span><br><span class="line">  <span class="keyword">var</span> coordinates = &#123;</span><br><span class="line">    <span class="attr">lat</span>: event.<span class="property">coords</span>.<span class="property">latitude</span>,</span><br><span class="line">    <span class="attr">lng</span>: event.<span class="property">coords</span>.<span class="property">longitude</span></span><br><span class="line">  &#125;;</span><br><span class="line"></span><br><span class="line">  <span class="keyword">var</span> marker = <span class="keyword">new</span> H.<span class="property">map</span>.<span class="title class_">Marker</span>(coordinates);</span><br><span class="line">  map.<span class="title function_">addObject</span>(marker);</span><br><span class="line"></span><br><span class="line">  <span class="comment">// If the route has not been rendered yet, </span></span><br><span class="line">  <span class="comment">// calculate and render it</span></span><br><span class="line">  <span class="keyword">if</span> (!routeRendered) &#123;</span><br><span class="line">    <span class="keyword">var</span> route = <span class="keyword">new</span> <span class="title class_">HERERoute</span>(map, platform, &#123;</span><br><span class="line">      <span class="attr">mode</span>: <span class="string">&#x27;fastest;car&#x27;</span>,</span><br><span class="line">      <span class="attr">representation</span>: <span class="string">&#x27;display&#x27;</span>,</span><br><span class="line">      <span class="attr">waypoint0</span>: <span class="title function_">locationToWaypointString</span>(coordinates),</span><br><span class="line">      <span class="attr">waypoint1</span>: <span class="title function_">locationToWaypointString</span>(<span class="title class_">EndCoordinates</span>)</span><br><span class="line">    &#125;);</span><br><span class="line">    routeRendered = <span class="literal">true</span>;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// request the user&#x27;s current location</span></span><br><span class="line">navigator.<span class="property">geolocation</span>.<span class="title function_">watchPosition</span>(updatePosition);</span><br><span class="line"></span><br></pre></td></tr></table></figure>
@@ -146,7 +147,7 @@
 
 
 <p>结果大概是这样：</p>
-<p><img loading="lazy" src="/images/blogImg/Icecream_Part3_Basic_Routing_current.png"></p>
+<p><img loading="lazy" width="960" height="1038" style="aspect-ratio: 960 / 1038; max-width: min(100%, 88vh * 960 / 1038)" srcset="/images/inline/c294cd7e58f4348466ed.webp 400w, /images/inline/3630e2c33d68930d43d0.webp 680w, /images/blogImg/Icecream_Part3_Basic_Routing_current.png 960w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/Icecream_Part3_Basic_Routing_current.png"></p>
 <blockquote>
 <p>由于相关法律的限制，HERE Developer 网站中提供免费试用的中国境内的 HERE 在线地图是非常粗略的等级（Entry Level），如下代码仅为了展示功能，并不为了较真位置的精确程度。</p>
 <p> 当然，精密级别的 China HERE Map 也已经上线了 ，并且有 <a target="_blank" rel="noopener" href="https://developer.here.com/documentation?variant=cn">China Spec HLS API</a> 可供使用，只是没有默认包含在<a target="_blank" rel="noopener" href="https://developer.here.com/documentation?create=Freemium-Basic&keepState=true&step=terms">Global Freemium licenses</a> 之中。如果需要试用评估或购买，需要通过 <a target="_blank" rel="noopener" href="https://developer.here.com/contact-us#contact-sales">商务途径</a>；也可以留言我，我也愿意帮助联系。</p>
@@ -178,7 +179,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -225,8 +246,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2019/03/05/Icecream_Part3_Basic_Routing/","identifier":"2019/03/05/Icecream_Part3_Basic_Routing/","title":"HERE MAP API - Part3 Basic Routing"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

@@ -67,14 +67,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/DiveinPathDistanceAnalyst2_Horizontalfactor.jpg">
   <link rel="canonical" href="https://kikitamap.com/2014/09/15/DiveinPathDistanceAnalyst2/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -119,44 +113,51 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%B0%B4%E5%B9%B3%E7%B3%BB%E6%95%B0"><span class="nav-text">水平系数</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%B0%B4%E5%B9%B3%E7%B3%BB%E6%95%B0"><span class="nav-text">水平系数</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>接着上一篇文章，继续说说水平影响因子：</p>
 <p>​	</p>
 <h1 id="水平系数"><a href="#水平系数" class="headerlink" title="水平系数"></a><strong>水平系数</strong></h1><p>水平系数 (HF) 从像元移动时所遇到的水平阻力因素的角度出发，确定从一个像元移到另一个像元的成本，或者说是困难。</p>
-<p>在路径距离分析中，提供了确定水平方向成本的参数，如下图：<br>​	<br><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_Horizontalfactor.jpg"></p>
+<p>在路径距离分析中，提供了确定水平方向成本的参数，如下图：<br>​	<br><img loading="lazy" width="729" height="245" style="aspect-ratio: 729 / 245; max-width: min(100%, 88vh * 729 / 245)" srcset="/images/inline/7dce38777cb6406a2e83.webp 400w, /images/blogImg/DiveinPathDistanceAnalyst2_Horizontalfactor.jpg 729w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DiveinPathDistanceAnalyst2_Horizontalfactor.jpg"></p>
 <p><strong>水平栅格</strong>中存储了各个像元位置指定的水平角度，例如在上面开车的例子中，指的就是风向。</p>
 <p>水平方向以度为单位进行定义，0 表示位于待处理像元的上方（或北方），值沿顺时针方向增加，形成一个圆并在 360 度时回到原始位置。</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_Angle.gif"></p>
+<p><img loading="lazy" width="446" height="185" style="aspect-ratio: 446 / 185; max-width: min(100%, 88vh * 446 / 185)" src="/images/blogImg/DiveinPathDistanceAnalyst2_Angle.gif"></p>
 <p>另外引入的一个概念是，水平相对移动角度 (HRMA)，这是水平角度和前进角度的夹角，对于上面的例子，就是汽车的行驶角度和风向的夹角。</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_HRMA.png"></p><span id="more"></span>
+<p><img loading="lazy" width="592" height="234" style="aspect-ratio: 592 / 234; max-width: min(100%, 88vh * 592 / 234)" src="/images/blogImg/DiveinPathDistanceAnalyst2_HRMA.png"></p><span id="more"></span>
 <p>HRMA 值的范围介于 -180 到 180 度之间。但是，在水平系数图中，x 轴上的值介于 0 到 180 之间，也就是工具中使用的是HRMA的绝对值。确定了 HRMA 后，会使用一个图表来确定实际的水平系数。y 轴表示 HF，而 x 轴表示 HRMA。</p>
 <p><strong>水平系数关键字</strong>，允许我们通过选择工具中提供的适合的算法，工具中提供了：&nbsp;BINARY、FORWARD、LINEAR、INVERSE_LINEAR、TABLE 五种方法。<br>​	</p>
 <p><strong>（1）Binary——二元水平系数：</strong></p>
 <p>当 HRMA 小于切削角时，通过像元部分的 HF 设置为与零系数（Zero Factor）相关联的值。如果 HRMA 大于切削角，则此部分的 HF 设置为无穷大。默认切削角（Cut Angle）为 45 度。默认零系数为 1.0。</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_Binary.gif"></p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_Binary2.jpg"></p>
+<p><img loading="lazy" width="461" height="272" style="aspect-ratio: 461 / 272; max-width: min(100%, 88vh * 461 / 272)" src="/images/blogImg/DiveinPathDistanceAnalyst2_Binary.gif"></p>
+<p><img loading="lazy" width="577" height="261" style="aspect-ratio: 577 / 261; max-width: min(100%, 88vh * 577 / 261)" srcset="/images/inline/d17e5302858a77aa92f9.webp 400w, /images/blogImg/DiveinPathDistanceAnalyst2_Binary2.jpg 577w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DiveinPathDistanceAnalyst2_Binary2.jpg"></p>
 <p><strong>（2）Forward——前向水平系数：</strong></p>
 <p>如果某段行程的 HRMA 小于 45 度，则 HF 设置为与零系数（Zero Factor）相关联的值。当 HRMA 大于或等于 45 度且小于 90 度时，HF 设置为边值（Side Value）。如果未指定边值，则默认边值为 1。如果 HRMA 大于或等于 90 度，则 HF 设置为无穷大。默认零系数为0 .5。</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_Forward.gif"></p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_Forward2.jpg"><br>​	</p>
+<p><img loading="lazy" width="461" height="272" style="aspect-ratio: 461 / 272; max-width: min(100%, 88vh * 461 / 272)" src="/images/blogImg/DiveinPathDistanceAnalyst2_Forward.gif"></p>
+<p><img loading="lazy" width="572" height="244" style="aspect-ratio: 572 / 244; max-width: min(100%, 88vh * 572 / 244)" srcset="/images/inline/5c4c0c0a2cdbba0211e4.webp 400w, /images/blogImg/DiveinPathDistanceAnalyst2_Forward2.jpg 572w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DiveinPathDistanceAnalyst2_Forward2.jpg"><br>​	</p>
 <p><strong>（3）LINEAR——线性水平系数</strong></p>
 <p>HF 由 HRMA-HF 坐标系中的一条直线确定。这条线在 y 轴（表示 HF 系数）上与零系数（Zero Factor）相关联的值处进行截取。线的斜率（Slop）可以使用 SLOPE参数指定。如果未确定斜率，则默认值为 0.5&#x2F;45 或 1&#x2F;90（指定为 0.01111）。默认切削角为 181 度，这相当于无切削。默认零系数为 0.5。</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_Linear.gif"></p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_Linear2.jpg"></p>
+<p><img loading="lazy" width="461" height="272" style="aspect-ratio: 461 / 272; max-width: min(100%, 88vh * 461 / 272)" src="/images/blogImg/DiveinPathDistanceAnalyst2_Linear.gif"></p>
+<p><img loading="lazy" width="577" height="296" style="aspect-ratio: 577 / 296; max-width: min(100%, 88vh * 577 / 296)" srcset="/images/inline/4f7f3fa30a434d0245e0.webp 400w, /images/blogImg/DiveinPathDistanceAnalyst2_Linear2.jpg 577w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DiveinPathDistanceAnalyst2_Linear2.jpg"></p>
 <p>​	</p>
 <p><strong>（4）INVERSE_LINEAR——逆线性水平系数</strong></p>
 <p>HF 由 HRMA-HF 坐标系中的一条直线的逆向值确定。这条线在 y 轴（表示 HF 系数）上与零系数相关联的值处进行截取。线的斜率可以使用 SLOPE 修饰属性进行指定。如果未确定斜率，则默认值为 -2&#x2F;180 或 -1&#x2F;90（指定为 0.01111）。默认切削角为 181 度，这相当于无切削。默认零系数为 2.0。</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_InverseLinear.gif"></p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_InverseLinear2.jpg"></p>
+<p><img loading="lazy" width="461" height="272" style="aspect-ratio: 461 / 272; max-width: min(100%, 88vh * 461 / 272)" src="/images/blogImg/DiveinPathDistanceAnalyst2_InverseLinear.gif"></p>
+<p><img loading="lazy" width="571" height="286" style="aspect-ratio: 571 / 286; max-width: min(100%, 88vh * 571 / 286)" srcset="/images/inline/39043c28f3f3f2c20d5c.webp 400w, /images/blogImg/DiveinPathDistanceAnalyst2_InverseLinear2.jpg 571w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DiveinPathDistanceAnalyst2_InverseLinear2.jpg"></p>
 <p><strong>（5）Table——自定义表格</strong></p>
 <p>如果前面四种既定算法不能满足要求，我们还可以自定表格，方法就是，在任意文本编辑器中创建的 ASCII 文件来定义图表。</p>
 <p>该文件的每一行有两列值与之对应。第一列值用于识别 HRMA（以度为单位表示），第二列值为 HF。文件中的每行指定图表中的一个点。</p>
 <p>两个连续的点定义 HRMA-HF 坐标系中的一条线段。HRMA 角度必须按升序输入。对于所有小于第一个（最低）输入值或大于最后一个（最大）输入值的 HRMA 角度，其 HF 系数将设置为无穷大。</p>
 <p>在 ASCII 文件中，无穷大的 HF 表示为 -1。</p>
 <p>示例：</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_Table.jpg">	</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_Table2.jpg"></p>
+<p><img loading="lazy" width="117" height="328" style="aspect-ratio: 117 / 328; max-width: min(100%, 88vh * 117 / 328)" src="/images/blogImg/DiveinPathDistanceAnalyst2_Table.jpg">	</p>
+<p><img loading="lazy" width="573" height="274" style="aspect-ratio: 573 / 274; max-width: min(100%, 88vh * 573 / 274)" srcset="/images/inline/a5023ccbfae9d6cf9336.webp 400w, /images/blogImg/DiveinPathDistanceAnalyst2_Table2.jpg 573w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DiveinPathDistanceAnalyst2_Table2.jpg"></p>
 <p>有关水平影响因子的总结就到这里，下一篇继续整理和讲解垂直因子……</p>
 <p>​	</p>
 </div>
@@ -184,7 +185,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -231,8 +252,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/09/15/DiveinPathDistanceAnalyst2/","identifier":"2014/09/15/DiveinPathDistanceAnalyst2/","title":"深入路径距离分析（二）"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

@@ -57,14 +57,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/AnchorPointinMaplex_LabelPosition.gif">
   <link rel="canonical" href="https://kikitamap.com/2012/02/07/AnchorPointinMaplex/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -110,9 +104,9 @@
 
   
   <div class="post-body" itemprop="articleBody"><p>开启Maplex标注引擎后，面要素的标注选项中有一项叫做Anchor Point，用来设置带有背景牵引线的标注的放置位置。</p>
-<p><img loading="lazy" src="/images/blogImg/AnchorPointinMaplex_LabelPosition.gif"></p>
+<p><img loading="lazy" width="398" height="597" style="aspect-ratio: 398 / 597; max-width: min(100%, 88vh * 398 / 597)" src="/images/blogImg/AnchorPointinMaplex_LabelPosition.gif"></p>
 <p>一共提供了四种放置位置，一起来了解下区别在哪里。</p>
-<p><img loading="lazy" src="/images/blogImg/AnchorPointinMaplex_Type.gif"></p>
+<p><img loading="lazy" width="420" height="265" style="aspect-ratio: 420 / 265; max-width: min(100%, 88vh * 420 / 265)" src="/images/blogImg/AnchorPointinMaplex_Type.gif"></p>
 <ol>
 <li>几何中心(然后轮廓线上最近点)   Geometric center (then closest point on outline)</li>
 </ol>
@@ -129,7 +123,7 @@
 <li>未裁剪多边形的几何中心(然后侵蚀中心)   Geometric center of unclipped polygon (then eroded center)</li>
 </ol>
 <p>先尝试忽略中间“洞”的多边形的几何中心，不行再放到侵蚀中心。<br>​<br>下图作为这几个中心的比较：</p>
-<p><img loading="lazy" src="/images/blogImg/AnchorPointinMaplex_Compare.gif"></p>
+<p><img loading="lazy" width="246" height="183" style="aspect-ratio: 246 / 183; max-width: min(100%, 88vh * 246 / 183)" src="/images/blogImg/AnchorPointinMaplex_Compare.gif"></p>
 <p>其实，如果嫌麻烦，把Placement选项设置好也可以满足大部分需求。</p>
 </div>
   <footer class="post-footer" lang="en">
@@ -156,7 +150,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -203,8 +217,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/02/07/AnchorPointinMaplex/","identifier":"2012/02/07/AnchorPointinMaplex/","title":"Maplex中设置面要素标注锚点位置"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

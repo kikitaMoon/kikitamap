@@ -60,14 +60,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/3DFunctionalSurface_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2012/11/18/3DFunctionalSurface/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -112,9 +106,16 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-Add-Surface-Information%EF%BC%88%E6%B7%BB%E5%8A%A0%E8%A1%A8%E9%9D%A2%E4%BF%A1%E6%81%AF%EF%BC%89"><span class="nav-text">1. Add Surface Information（添加表面信息）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-Interpolate-shape%EF%BC%88%E6%8F%92%E5%80%BC-Shape%EF%BC%89"><span class="nav-text">2. Interpolate shape（插值 Shape）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-nbsp-Intersect-3D-Line-With-Surface%EF%BC%88-nbsp-3D%E7%BA%BF%E4%B8%8E%E8%A1%A8%E9%9D%A2%E7%9B%B8%E4%BA%A4%EF%BC%89"><span class="nav-text">3. Intersect 3D Line With Surface（ 3D线与表面相交）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-nbsp-Stack-Profile%EF%BC%88%E5%A0%86%E6%A0%88%E5%89%96%E9%9D%A2%EF%BC%89"><span class="nav-text">4. Stack Profile（堆栈剖面）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-nbsp-Surface-Volume%EF%BC%88%E8%A1%A8%E9%9D%A2%E4%BD%93%E7%A7%AF%EF%BC%89"><span class="nav-text">5. Surface Volume（表面体积）</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-Add-Surface-Information%EF%BC%88%E6%B7%BB%E5%8A%A0%E8%A1%A8%E9%9D%A2%E4%BF%A1%E6%81%AF%EF%BC%89"><span class="nav-text">1. Add Surface Information（添加表面信息）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-Interpolate-shape%EF%BC%88%E6%8F%92%E5%80%BC-Shape%EF%BC%89"><span class="nav-text">2. Interpolate shape（插值 Shape）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-nbsp-Intersect-3D-Line-With-Surface%EF%BC%88-nbsp-3D%E7%BA%BF%E4%B8%8E%E8%A1%A8%E9%9D%A2%E7%9B%B8%E4%BA%A4%EF%BC%89"><span class="nav-text">3. Intersect 3D Line With Surface（ 3D线与表面相交）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-nbsp-Stack-Profile%EF%BC%88%E5%A0%86%E6%A0%88%E5%89%96%E9%9D%A2%EF%BC%89"><span class="nav-text">4. Stack Profile（堆栈剖面）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-nbsp-Surface-Volume%EF%BC%88%E8%A1%A8%E9%9D%A2%E4%BD%93%E7%A7%AF%EF%BC%89"><span class="nav-text">5. Surface Volume（表面体积）</span></a></li></ol></nav></details>
   
-  <div class="post-body" itemprop="articleBody"><p><img loading="lazy" src="/images/blogImg/3DFunctionalSurface_Toolset.png"></p>
+  <div class="post-body" itemprop="articleBody"><p><img loading="lazy" width="258" height="120" style="aspect-ratio: 258 / 120; max-width: min(100%, 88vh * 258 / 120)" src="/images/blogImg/3DFunctionalSurface_Toolset.png"></p>
 <h1 id="1-Add-Surface-Information（添加表面信息）"><a href="#1-Add-Surface-Information（添加表面信息）" class="headerlink" title="1. Add Surface Information（添加表面信息）"></a><strong>1. Add Surface Information（添加表面信息）</strong></h1><p>向点、线或面要素的属性表添加表面高程信息。</p>
 <table>
 <thead>
@@ -141,12 +142,12 @@
 </tr>
 </tbody></table>
 <h1 id="2-Interpolate-shape（插值-Shape）"><a href="#2-Interpolate-shape（插值-Shape）" class="headerlink" title="2. Interpolate shape（插值 Shape）"></a><strong>2. Interpolate shape（插值 Shape）</strong></h1><p>根据从栅格、不规则三角网 (TIN)、或 terrain 数据集获取的高程值为要素类插入 z 值。</p>
-<p><img loading="lazy" src="/images/blogImg/3DFunctionalSurface_InterpolateShape.gif"></p>
+<p><img loading="lazy" width="493" height="183" style="aspect-ratio: 493 / 183; max-width: min(100%, 88vh * 493 / 183)" src="/images/blogImg/3DFunctionalSurface_InterpolateShape.gif"></p>
 <h1 id="3-nbsp-Intersect-3D-Line-With-Surface（-nbsp-3D线与表面相交）"><a href="#3-nbsp-Intersect-3D-Line-With-Surface（-nbsp-3D线与表面相交）" class="headerlink" title="3.&nbsp;Intersect 3D Line With Surface（&nbsp;3D线与表面相交）"></a><strong>3.&nbsp;Intersect 3D Line With Surface（&nbsp;3D线与表面相交）</strong></h1><p>计算 3D 线要素与一个或多个表面的几何交集，并以分割线要素和点的形式返回交集。</p>
-<p><img loading="lazy" src="/images/blogImg/3DFunctionalSurface_IntersectLineSurface.png"></p><span id="more"></span>
+<p><img loading="lazy" width="453" height="361" style="aspect-ratio: 453 / 361; max-width: min(100%, 88vh * 453 / 361)" src="/images/blogImg/3DFunctionalSurface_IntersectLineSurface.png"></p><span id="more"></span>
 <h1 id="4-nbsp-Stack-Profile（堆栈剖面）"><a href="#4-nbsp-Stack-Profile（堆栈剖面）" class="headerlink" title="4.&nbsp;Stack Profile（堆栈剖面）"></a><strong>4.&nbsp;Stack Profile（堆栈剖面）</strong></h1><p>创建表格和可选图表，用于说明一个或多个多面体、栅格、TIN 或 terrain 表面上的线要素的剖面。</p>
 <p>这个工具可以来制作剖面图。</p>
-<p><img loading="lazy" src="/images/blogImg/3DFunctionalSurface_Stack.png"></p>
+<p><img loading="lazy" width="422" height="261" style="aspect-ratio: 422 / 261; max-width: min(100%, 88vh * 422 / 261)" src="/images/blogImg/3DFunctionalSurface_Stack.png"></p>
 <p>表中各个字段的含义：</p>
 <ul>
 <li>FIRST_DIST - 到剖面段中第一个折点的距离。</li>
@@ -159,7 +160,7 @@
 <li>SRC_NAME - 剖面源的名称和路径。</li>
 </ul>
 <h1 id="5-nbsp-Surface-Volume（表面体积）"><a href="#5-nbsp-Surface-Volume（表面体积）" class="headerlink" title="5.&nbsp;Surface Volume（表面体积）"></a><strong>5.&nbsp;Surface Volume（表面体积）</strong></h1><p>可计算指定参考平面以上或以下的栅格、不规则三角网 (TIN) 或 terrain 数据集表面的面积和体积。</p>
-<p><img loading="lazy" src="/images/blogImg/3DFunctionalSurface_Volumn.gif"></p>
+<p><img loading="lazy" width="621" height="223" style="aspect-ratio: 621 / 223; max-width: min(100%, 88vh * 621 / 223)" src="/images/blogImg/3DFunctionalSurface_Volumn.gif"></p>
 </div>
   <footer class="post-footer" lang="en">
     
@@ -185,7 +186,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -232,8 +253,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/11/18/3DFunctionalSurface/","identifier":"2012/11/18/3DFunctionalSurface/","title":"3D分析之Functional Surface工具箱"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

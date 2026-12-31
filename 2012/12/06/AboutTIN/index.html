@@ -64,14 +64,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/AboutTIN_Points.png">
   <link rel="canonical" href="https://kikitamap.com/2012/12/06/AboutTIN/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -116,7 +110,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%95%B0%E5%AD%97%E9%AB%98%E7%A8%8B%E6%A8%A1%E5%9E%8B%EF%BC%88DEM%EF%BC%89"><span class="nav-text">数字高程模型（DEM）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#TIN%E7%9A%84%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86"><span class="nav-text">TIN的基本知识</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A2-TIN%E5%9C%A8ArcGIS%E4%B8%AD%E7%9A%84%E5%AD%98%E5%82%A8"><span class="nav-text">Ⅲ TIN在ArcGIS中的存储</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A3-%E5%A6%82%E4%BD%95%E5%88%9B%E5%BB%BATIN"><span class="nav-text">Ⅳ 如何创建TIN</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E4%BB%8E%E7%9F%A2%E9%87%8F%E6%95%B0%E6%8D%AE%E5%88%9B%E5%BB%BA"><span class="nav-text">1. 从矢量数据创建</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E4%BB%8E%E6%A0%85%E6%A0%BC%E6%95%B0%E6%8D%AE%E5%88%9B%E5%BB%BA"><span class="nav-text">2. 从栅格数据创建</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E4%BB%8E%E5%85%B6%E4%BB%96%E6%95%B0%E6%8D%AE%E5%88%9B%E5%BB%BA"><span class="nav-text">3. 从其他数据创建</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A4-%E7%BC%96%E8%BE%91%E5%B7%B2%E6%9C%89TIN"><span class="nav-text">Ⅴ 编辑已有TIN</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A5-%E4%BB%8ETIN%E4%B8%AD%E8%BE%93%E5%87%BA%E5%87%A0%E4%BD%95%E4%BF%A1%E6%81%AF"><span class="nav-text">Ⅵ 从TIN中输出几何信息</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A6-%E5%85%B6%E4%BB%96%E4%BB%85%E9%80%82%E7%94%A8%E4%BA%8ETIN%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">Ⅶ 其他仅适用于TIN的工具</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%95%B0%E5%AD%97%E9%AB%98%E7%A8%8B%E6%A8%A1%E5%9E%8B%EF%BC%88DEM%EF%BC%89"><span class="nav-text">数字高程模型（DEM）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#TIN%E7%9A%84%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86"><span class="nav-text">TIN的基本知识</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A2-TIN%E5%9C%A8ArcGIS%E4%B8%AD%E7%9A%84%E5%AD%98%E5%82%A8"><span class="nav-text">Ⅲ TIN在ArcGIS中的存储</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A3-%E5%A6%82%E4%BD%95%E5%88%9B%E5%BB%BATIN"><span class="nav-text">Ⅳ 如何创建TIN</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E4%BB%8E%E7%9F%A2%E9%87%8F%E6%95%B0%E6%8D%AE%E5%88%9B%E5%BB%BA"><span class="nav-text">1. 从矢量数据创建</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E4%BB%8E%E6%A0%85%E6%A0%BC%E6%95%B0%E6%8D%AE%E5%88%9B%E5%BB%BA"><span class="nav-text">2. 从栅格数据创建</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E4%BB%8E%E5%85%B6%E4%BB%96%E6%95%B0%E6%8D%AE%E5%88%9B%E5%BB%BA"><span class="nav-text">3. 从其他数据创建</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A4-%E7%BC%96%E8%BE%91%E5%B7%B2%E6%9C%89TIN"><span class="nav-text">Ⅴ 编辑已有TIN</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A5-%E4%BB%8ETIN%E4%B8%AD%E8%BE%93%E5%87%BA%E5%87%A0%E4%BD%95%E4%BF%A1%E6%81%AF"><span class="nav-text">Ⅵ 从TIN中输出几何信息</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E2%85%A6-%E5%85%B6%E4%BB%96%E4%BB%85%E9%80%82%E7%94%A8%E4%BA%8ETIN%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">Ⅶ 其他仅适用于TIN的工具</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><h1 id="数字高程模型（DEM）"><a href="#数字高程模型（DEM）" class="headerlink" title="数字高程模型（DEM）"></a>数字高程模型（DEM）</h1><p>地球表面高低起伏，呈现一种连续变化的曲面，这种曲面无法用平面地图来确切表示。于是我们就利用一种全新的数字地球表面的方法——&nbsp;<strong>数字高程模型&nbsp;<strong>的方法，这种方法已被普遍广泛采用。数字高程模型即</strong>DEM（Digital Elevation Model）</strong>，是以数字形式按一定结构组织在一起，表示实际地形特征空间分布的模型，也是地形形状大小和起伏的数字描述。</p>
 <p>DEM有三种主要的表示模型：<strong>规则格网模型，等高线模型和不规则三角网</strong>。</p>
@@ -140,7 +141,7 @@
 <h2 id="1-从矢量数据创建"><a href="#1-从矢量数据创建" class="headerlink" title="1. 从矢量数据创建"></a>1. 从矢量数据创建</h2><p>这是最常用的一种方法。可以通过点、线、面来构建TIN，不同的几何类型可以提供不同的表面要素类型（SF_Type），我们一起来了解下不同的 SF_Type。</p>
 <p><strong>（1） 离散多点（Mass Point）</strong></p>
 <p>离散多点是 TIN 中的主要输入要素，由它们来决定表面的总体形状。</p>
-<p><img loading="lazy" src="/images/blogImg/AboutTIN_Points.png"><img loading="lazy" src="/images/blogImg/AboutTIN_Points2.png"></p>
+<p><img loading="lazy" width="481" height="374" style="aspect-ratio: 481 / 374; max-width: min(100%, 88vh * 481 / 374)" srcset="/images/inline/1122b0626a88a88f12e2.webp 400w, /images/blogImg/AboutTIN_Points.png 481w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AboutTIN_Points.png"><img loading="lazy" width="467" height="365" style="aspect-ratio: 467 / 365; max-width: min(100%, 88vh * 467 / 365)" srcset="/images/inline/6a12d90c454d1c33cc97.webp 400w, /images/blogImg/AboutTIN_Points2.png 467w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AboutTIN_Points2.png"></p>
 <p><strong>(2) 隔断线（Breakline）</strong></p>
 <p>隔断线通常用于呈现自然要素（如山脊线或河流）或建筑要素（如道路）。隔断线有以下两种：硬隔断线与软隔断线。</p>
 <p>隔断线可以有高程信息，也可以没有高程信息。</p>
@@ -159,7 +160,7 @@
 <p><strong>Z Tolerance</strong> ：输入栅格与输出 TIN 之间所允许的最大高度差（z 单位）。默认情况下，z 容差是输入栅格 z 范围的 1&#x2F;10。</p>
 <p><strong>Max point</strong>：用于控制将在处理过程终止前添加到 TIN 的最大点数。默认情况下，该过程将一直持续到所有点被添加完。</p>
 <p>对比如下设置了默认 Z 容差和 500 的Z容差的TIN 效果：</p>
-<p><img loading="lazy" src="/images/blogImg/AboutTIN_Tolerance.png"></p>
+<p><img loading="lazy" width="654" height="266" style="aspect-ratio: 654 / 266; max-width: min(100%, 88vh * 654 / 266)" srcset="/images/inline/74af7dc6f80cc6b0dff1.webp 400w, /images/blogImg/AboutTIN_Tolerance.png 654w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AboutTIN_Tolerance.png"></p>
 <h2 id="3-从其他数据创建"><a href="#3-从其他数据创建" class="headerlink" title="3. 从其他数据创建"></a>3. 从其他数据创建</h2><p>（1）将 ArcGIS terrain dataset 数据转成 TIN。使用工具 terrain to TIN。</p>
 <p>可使用 terrain 金字塔等级的 z 容差或窗口大小分辨率来决定TIN的精细程度。默认值为 0（z 容差），或全分辨率（窗口大小）。</p>
 <p>（2）将 LAS Dataset 转成 TIN，使用工具 LAS Dataset to TIN。可通过一定得细化类型和细化方法生成TIN。</p>
@@ -169,18 +170,18 @@
 
 <h1 id="Ⅴ-编辑已有TIN"><a href="#Ⅴ-编辑已有TIN" class="headerlink" title="Ⅴ 编辑已有TIN"></a>Ⅴ 编辑已有TIN</h1><p>如果使用矢量数据批量编辑TIN，可以使用工具 Edit TIN，位于ArcToolbox中的3D分析工具箱。</p>
 <p>如果需要进行交互式的TIN编辑，可以使用ArcMap中提供的 TIN Editing 工具条。</p>
-<p><img loading="lazy" src="/images/blogImg/AboutTIN_TINEditor.png"></p>
+<p><img loading="lazy" width="381" height="44" style="aspect-ratio: 381 / 44; max-width: min(100%, 88vh * 381 / 44)" src="/images/blogImg/AboutTIN_TINEditor.png"></p>
 <p>如果调出TIN Editing工具条后，工具都是灰色的，那是因为没有设置编辑对象。</p>
 <p>要编辑的 TIN 必须是 3D Analyst 工具条的下拉菜单中的选定图层。</p>
-<p><img loading="lazy" src="/images/blogImg/AboutTIN_3DAnalyst.png"></p>
+<p><img loading="lazy" width="500" height="45" style="aspect-ratio: 500 / 45; max-width: min(100%, 88vh * 500 / 45)" src="/images/blogImg/AboutTIN_3DAnalyst.png"></p>
 <p>可见，TIN编辑的功能是依赖于3D分析扩展许可的。</p>
 <p>交互式的TIN编辑中有个GP工具没有的功能：</p>
 <p><strong>从中心线分级（Grade from centralline ……）</strong>，可用于向 TIN 表面添加道路、堤坝和类似护堤的要素。需要事先选中某一矢量线要素。</p>
-<p><img loading="lazy" src="/images/blogImg/AboutTIN_Grade.png"></p>
+<p><img loading="lazy" width="464" height="292" style="aspect-ratio: 464 / 292; max-width: min(100%, 88vh * 464 / 292)" src="/images/blogImg/AboutTIN_Grade.png"></p>
 <br>
 
 <h1 id="Ⅵ-从TIN中输出几何信息"><a href="#Ⅵ-从TIN中输出几何信息" class="headerlink" title="Ⅵ 从TIN中输出几何信息"></a><strong>Ⅵ 从TIN中输出几何信息</strong></h1><p>使用ArcToolbox中的工具可以将TIN中的信息提取为矢量要素。位于3D分析工具箱中的转换工具集下：</p>
-<p><img loading="lazy" src="/images/blogImg/AboutTIN_FromTIN.png"></p>
+<p><img loading="lazy" width="183" height="164" style="aspect-ratio: 183 / 164; max-width: min(100%, 88vh * 183 / 164)" src="/images/blogImg/AboutTIN_FromTIN.png"></p>
 <ol>
 <li><p><strong>TIN Domain</strong>：获得TIN的范围，可以选择生成线或者面。</p>
 </li>
@@ -195,7 +196,7 @@
 <li><p><strong>TIN Triangle</strong>： 生成构成TIN的三角形面。并为每个三角形提供山体阴影的坡度、坡向和可选属性以及标签值。</p>
 </li>
 </ol>
-<p><img loading="lazy" src="/images/blogImg/AboutTIN_Triangle.png"></p>
+<p><img loading="lazy" width="546" height="88" style="aspect-ratio: 546 / 88; max-width: min(100%, 88vh * 546 / 88)" src="/images/blogImg/AboutTIN_Triangle.png"></p>
 <ol start="7">
 <li><strong>TIN to Raster</strong>： 将TIN生成栅格数据。可选插值方法、数据类型、数据格式等。</li>
 </ol>
@@ -203,7 +204,7 @@
 
 <h1 id="Ⅶ-其他仅适用于TIN的工具"><a href="#Ⅶ-其他仅适用于TIN的工具" class="headerlink" title="Ⅶ 其他仅适用于TIN的工具"></a>Ⅶ 其他仅适用于TIN的工具</h1><p>（1）如果使用的10.0之后的版本，TIN的存储版本有区别，可以使用<strong>Copy TIN</strong> 工具将 TIN 数据转成低版本（10.0之前）的 TIN 数据。</p>
 <p>（2）如果需要裁剪TIN的边界，可以使用工具<strong>Delineate TIN Data Area</strong> 工具，设置最长边参数，删除 TIN 中的长边。</p>
-<p><img loading="lazy" src="/images/blogImg/AboutTIN_Delineate.gif"></p>
+<p><img loading="lazy" width="500" height="250" style="aspect-ratio: 500 / 250; max-width: min(100%, 88vh * 500 / 250)" src="/images/blogImg/AboutTIN_Delineate.gif"></p>
 <p>（3） 如果需要比较两个TIN的差异，使用工具<strong>Compare TIN</strong>。</p>
 <br>
 <br>
@@ -234,7 +235,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -281,8 +302,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/12/06/AboutTIN/","identifier":"2012/12/06/AboutTIN/","title":"不规则三角网（TIN）"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

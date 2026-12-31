@@ -61,14 +61,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/textureinCE_1.png">
   <link rel="canonical" href="https://kikitamap.com/2018/03/22/textureinCE/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -113,7 +107,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#material-colormap"><span class="nav-text">material.colormap</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#material-bumpmap"><span class="nav-text">material.bumpmap</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#material-dirtmap"><span class="nav-text">material.dirtmap</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-text"></span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#material-colormap"><span class="nav-text">material.colormap</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#material-bumpmap"><span class="nav-text">material.bumpmap</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#material-dirtmap"><span class="nav-text">material.dirtmap</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-text"></span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>​        </p>
 <p>​        经常看到官微、公众号的各种推送，了解到很多轰动一时的大片和电游的视觉制作都有CityEngine 助力过。CityEngine 在影娱视觉行业早已硕果累累，而对于GIS大众，CityEngine 算是刚从幕后走到了台前，从神秘娱乐圈走近了烟火人间。这几年来，这个不姓“Arc”的非主流产品在不断地推陈出新，吸引着慕名围观的用户去了解。3D模型的纹理贴图问题通常是建模中的高频问题，作为前排围观群众之一，我今天就用CityEngine做一面“墙”娱乐一下吧。</p>
@@ -154,13 +155,13 @@
 </tr>
 </tbody></table>
 <p><strong>下面我通过几个实例来说明下它们的用途：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/textureinCE_1.png"></p>
+<p><img loading="lazy" width="929" height="296" style="aspect-ratio: 929 / 296; max-width: min(100%, 88vh * 929 / 296)" srcset="/images/inline/213186cafc3374c66a60.webp 400w, /images/inline/b48809e39d128bb1626d.webp 680w, /images/blogImg/textureinCE_1.png 929w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/textureinCE_1.png"></p>
 <p>​        基于共同的基础脚本向下进行，这里不再解释，相信你一看即懂。</p>
 <figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/**</span></span><br><span class="line"><span class="comment"> * File:    MyTestforBaseTexure.cga</span></span><br><span class="line"><span class="comment"> * Created: 21 Mar 2018 08:26:37 GMT</span></span><br><span class="line"><span class="comment"> * Author:  Xiaoyan Mu</span></span><br><span class="line"><span class="comment"> */</span></span><br><span class="line"></span><br><span class="line">version <span class="string">&quot;2017.1&quot;</span></span><br><span class="line">attr height = <span class="number">6</span></span><br><span class="line">wall_tex        = <span class="string">&quot;facades/textures/brickwall.jpg&quot;</span></span><br><span class="line">dirt_tex        = <span class="string">&quot;facades/textures/dirtmap.15.tif&quot;</span></span><br><span class="line">graffiti_tex    = <span class="string">&quot;facades/kiktia/Graffiti.jpg&quot;</span></span><br><span class="line"><span class="title class_">Lot</span> --&gt; <span class="title function_">extrude</span>(height) <span class="title class_">Building</span></span><br><span class="line"><span class="title class_">Building</span> --&gt; <span class="title function_">comp</span>(<span class="params">f</span>) &#123;side : <span class="title class_">Sidefacade</span>&#125;</span><br></pre></td></tr></table></figure>
 
 
 
-<h2 id="material-colormap"><a href="#material-colormap" class="headerlink" title="material.colormap"></a>material.colormap</h2><span id="more"></span><p><img loading="lazy" src="/images/blogImg/textureinCE_2.png"></p>
+<h2 id="material-colormap"><a href="#material-colormap" class="headerlink" title="material.colormap"></a>material.colormap</h2><span id="more"></span><p><img loading="lazy" width="842" height="441" style="aspect-ratio: 842 / 441; max-width: min(100%, 88vh * 842 / 441)" srcset="/images/inline/1e0b9a92c9162170e93e.webp 400w, /images/inline/d1ee6183d6cf6f924bda.webp 680w, /images/blogImg/textureinCE_2.png 842w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/textureinCE_2.png"></p>
 <figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="title class_">Sidefacade</span> --&gt;</span><br><span class="line">	<span class="title function_">setupProjection</span>(<span class="number">0</span>, scope.<span class="property">xy</span>, <span class="number">1.5</span>, <span class="number">1</span>, <span class="number">1</span>) </span><br><span class="line">	<span class="title function_">texture</span>(wall_tex)  # <span class="title function_">set</span>(material.<span class="property">colormap</span>,wall_tex)</span><br><span class="line">	<span class="title function_">projectUV</span>(<span class="number">0</span>) </span><br></pre></td></tr></table></figure>
 
 <p>​        <code>texture(wall_tex)</code> ，实际是 <code>set(material.colormap,wall_tex)</code> 的简写，这个函数仅用于为当前shape指定纹理图片，而没有创建纹理坐标系。因此事先需要使用 <code>setupProjection()</code> ，用于指定贴图表面上的UV坐标系，以及贴图矩阵的排布样式。最后使用 <code>ProjectUV()</code>将贴图UV坐标系应用到贴图表面，这个过程有时被称为“烘焙（bake）”。相关函数的具体语法请查 <a target="_blank" rel="noopener" href="http://cehelp.esri.com/help/index.jsp?topic=/com.procedural.cityengine.help/html/toc.html"><strong>帮助</strong></a>。</p>
@@ -172,18 +173,18 @@
 <p>Usually baking requires having the model UV-unwrapped and -mapped, so the resulting image is properly fit to the model.</p>
 </blockquote>
 <h2 id="material-bumpmap"><a href="#material-bumpmap" class="headerlink" title="material.bumpmap"></a>material.bumpmap</h2><p>​    <code>material.bumpmap</code> 可以实现贴图的浮雕效果。</p>
-<p><img loading="lazy" src="/images/blogImg/textureinCE_3.png"></p>
+<p><img loading="lazy" width="843" height="698" style="aspect-ratio: 843 / 698; max-width: min(100%, 88vh * 843 / 698)" srcset="/images/inline/9b794a1f49e021654eed.webp 400w, /images/inline/127a711c2bd0d378fe1c.webp 680w, /images/blogImg/textureinCE_3.png 843w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/textureinCE_3.png"></p>
 <figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="title class_">Sidefacade</span> --&gt;</span><br><span class="line">	<span class="title function_">setupProjection</span>(<span class="number">1</span>, scope.<span class="property">xy</span>, <span class="number">1.5</span>, <span class="number">1</span>, <span class="number">1</span>) </span><br><span class="line">	<span class="title function_">set</span>(material.<span class="property">bumpmap</span>,wall_tex)  </span><br><span class="line">	<span class="title function_">projectUV</span>(<span class="number">1</span>)</span><br></pre></td></tr></table></figure>
 
 
 
 <h2 id="material-dirtmap"><a href="#material-dirtmap" class="headerlink" title="material.dirtmap"></a>material.dirtmap</h2><p>​        如果想使这面墙更逼真，来点“做旧”的感觉，可以使用 <code>material.dirtmap</code> 通道来增加图片镶嵌的效果。</p>
-<p><img loading="lazy" src="/images/blogImg/textureinCE_4.png"></p>
+<p><img loading="lazy" width="869" height="638" style="aspect-ratio: 869 / 638; max-width: min(100%, 88vh * 869 / 638)" srcset="/images/inline/0ecbaed481c62df8d37f.webp 400w, /images/inline/6319cc5f6898b10186ca.webp 680w, /images/blogImg/textureinCE_4.png 869w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/textureinCE_4.png"></p>
 <figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="title class_">Sidefacade</span> --&gt;</span><br><span class="line">	<span class="title function_">setupProjection</span>(<span class="number">0</span>, scope.<span class="property">xy</span>, <span class="number">1.5</span>, <span class="number">1</span>, <span class="number">1</span>) </span><br><span class="line">	<span class="title function_">texture</span>(wall_tex)</span><br><span class="line">	<span class="title function_">projectUV</span>(<span class="number">0</span>) </span><br><span class="line">    # <span class="title class_">Add</span> dirtmap channel</span><br><span class="line">    <span class="title function_">setupProjection</span>(<span class="number">2</span>, scope.<span class="property">xy</span>, scope.<span class="property">sx</span>, scope.<span class="property">sy</span>)</span><br><span class="line">	<span class="title function_">set</span>(material.<span class="property">dirtmap</span>, dirt_tex)</span><br><span class="line">	<span class="title function_">projectUV</span>(<span class="number">2</span>)</span><br></pre></td></tr></table></figure>
 
 <p>​        相同的方法来做一面涂鸦墙也可以哦。（涂鸦图片来自网络，侵删）</p>
 <p>​        将dirtmap换张图，  <code>set(material.dirtmap, graffiti_tex)</code></p>
-<p><img loading="lazy" src="/images/blogImg/textureinCE_5.png"></p>
+<p><img loading="lazy" width="946" height="557" style="aspect-ratio: 946 / 557; max-width: min(100%, 88vh * 946 / 557)" srcset="/images/inline/39a45e7488a74cebfe39.webp 400w, /images/inline/e3f9b23e0503304dc80d.webp 680w, /images/blogImg/textureinCE_5.png 946w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/textureinCE_5.png"></p>
 <p>先到这里，下篇继续……</p>
 <h2 id=""><a href="#" class="headerlink" title=""></a></h2></div>
   <footer class="post-footer" lang="en">
@@ -210,7 +211,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -257,8 +278,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2018/03/22/textureinCE/","identifier":"2018/03/22/textureinCE/","title":"CityEngine中纹理贴图之道(一)"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

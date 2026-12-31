@@ -60,14 +60,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/ArcGISforAutoCAD_AutoCAD.gif">
   <link rel="canonical" href="https://kikitamap.com/2012/02/07/ArcGISforAutoCAD/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -112,7 +106,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81-%E7%AE%80%E4%BB%8B"><span class="nav-text">一、 简介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81-%E7%B3%BB%E7%BB%9F%E8%A6%81%E6%B1%82"><span class="nav-text">二、 系统要求</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81-%E5%AE%89%E8%A3%85%E4%B8%8E%E5%8A%A0%E8%BD%BD"><span class="nav-text">三、 安装与加载</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E8%8E%B7%E5%8F%96%E5%B9%B6%E5%AE%89%E8%A3%85%E6%8F%92%E4%BB%B6"><span class="nav-text">1. 获取并安装插件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%8F%92%E4%BB%B6%E7%9A%84%E5%8A%A0%E8%BD%BD"><span class="nav-text">2. 插件的加载</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9%EF%BC%9A"><span class="nav-text">注意事项：</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81-%E5%8A%9F%E8%83%BD%E4%B8%8E%E4%BD%BF%E7%94%A8"><span class="nav-text">四、 功能与使用</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Map-Service"><span class="nav-text">1. Map Service</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-CAD-Feature-Class"><span class="nav-text">2. CAD Feature Class</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%9D%90%E6%A0%87%E7%B3%BB%E7%BB%9F"><span class="nav-text">3. 坐标系统</span></a></li></ol></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81-%E7%AE%80%E4%BB%8B"><span class="nav-text">一、 简介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81-%E7%B3%BB%E7%BB%9F%E8%A6%81%E6%B1%82"><span class="nav-text">二、 系统要求</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81-%E5%AE%89%E8%A3%85%E4%B8%8E%E5%8A%A0%E8%BD%BD"><span class="nav-text">三、 安装与加载</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E8%8E%B7%E5%8F%96%E5%B9%B6%E5%AE%89%E8%A3%85%E6%8F%92%E4%BB%B6"><span class="nav-text">1. 获取并安装插件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%8F%92%E4%BB%B6%E7%9A%84%E5%8A%A0%E8%BD%BD"><span class="nav-text">2. 插件的加载</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9%EF%BC%9A"><span class="nav-text">注意事项：</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81-%E5%8A%9F%E8%83%BD%E4%B8%8E%E4%BD%BF%E7%94%A8"><span class="nav-text">四、 功能与使用</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Map-Service"><span class="nav-text">1. Map Service</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-CAD-Feature-Class"><span class="nav-text">2. CAD Feature Class</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%9D%90%E6%A0%87%E7%B3%BB%E7%BB%9F"><span class="nav-text">3. 坐标系统</span></a></li></ol></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><h2 id="一、-简介"><a href="#一、-简介" class="headerlink" title="一、 简介"></a><strong>一、 简介</strong></h2><p> ArcGIS for AutoCAD是Esri提供的一个针对AutoCAD免费插件。此插件可以使AutoCAD作为ArcGIS Server的客户端加载服务；并且可以作为GIS结构编辑器来组织CAD数据，从而作为直接可用的GIS 要素类；给CAD数据定义坐标系，可以被ArcGIS产品识别。</p>
 <br>
@@ -135,21 +136,21 @@
 <h2 id="三、-安装与加载"><a href="#三、-安装与加载" class="headerlink" title="三、 安装与加载"></a><strong>三、 安装与加载</strong></h2><p>下面以AutoCAD 2010（x64），ArcGIS for AutoCAD 250（x64）为例，介绍一下此插件的安装使用过程。</p>
 <h3 id="1-获取并安装插件"><a href="#1-获取并安装插件" class="headerlink" title="1. 获取并安装插件"></a><strong>1. 获取并安装插件</strong></h3><p>插件的下载地址：<a target="_blank" rel="noopener" href="http://support.esrichina-bj.cn/2011/0224/963.html">http://support.esrichina-bj.cn/2011/0224/963.html</a><br> 注意此插件区分32bit与64bit，选择合适版本下载，我这里使用ArcGISforAutoCADDownloadx64.exe。<br> 在已经安装AutoCAD的前提下，双击运行此exe即可。</p>
 <h3 id="2-插件的加载"><a href="#2-插件的加载" class="headerlink" title="2. 插件的加载"></a><strong>2. 插件的加载</strong></h3><p>以管理员身份运行AutoCAD，在AutoCAD的命令提示行中输入：NETLOAD。出现资源管理器窗口，浏览至插件的安装目录，选择 ArcGISForAutoCAD.dll打开。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISforAutoCAD_AutoCAD.gif"></p>
+<p><img loading="lazy" width="1024" height="647" style="aspect-ratio: 1024 / 647; max-width: min(100%, 88vh * 1024 / 647)" src="/images/blogImg/ArcGISforAutoCAD_AutoCAD.gif"></p>
 <p>之后出现插件加载画面。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISforAutoCAD_Launch.gif"></p>
+<p><img loading="lazy" width="338" height="185" style="aspect-ratio: 338 / 185; max-width: min(100%, 88vh * 338 / 185)" src="/images/blogImg/ArcGISforAutoCAD_Launch.gif"></p>
 <p>加载ArcGIS for AutoCAD插件成功。</p>
-<p>加载后，会多出ArcGIS for AutoCAD插件栏，如下图：<br><img loading="lazy" src="/images/blogImg/ArcGISforAutoCAD_Menu.gif"></p>
+<p>加载后，会多出ArcGIS for AutoCAD插件栏，如下图：<br><img loading="lazy" width="580" height="112" style="aspect-ratio: 580 / 112; max-width: min(100%, 88vh * 580 / 112)" src="/images/blogImg/ArcGISforAutoCAD_Menu.gif"></p>
 <h3 id="注意事项："><a href="#注意事项：" class="headerlink" title="注意事项："></a><strong>注意事项：</strong></h3><p>添加ArcGIS Online服务时，可能会遇到错误：“<strong>找不到资源：</strong>‘<strong>basemapui\basemapcenter.xaml’</strong>”。</p>
 <p>解决方法：这是个已知问题，下载补丁既可以解决此问题，地址：<a target="_blank" rel="noopener" href="http://resources.arcgis.com/zh-cn/content/patches-and-service-packs?fa=listPatches&PID=129">http://resources.arcgis.com/zh-cn/content/patches-and-service-packs?fa=listPatches&PID=129</a></p>
 <p>至此，ArcGIS for AutoCAD 插件即可以开始使用啦。</p>
 <h2 id="四、-功能与使用"><a href="#四、-功能与使用" class="headerlink" title="四、 功能与使用"></a><strong>四、 功能与使用</strong></h2><h3 id="1-Map-Service"><a href="#1-Map-Service" class="headerlink" title="1. Map Service"></a><strong>1. Map Service</strong></h3><p>有了这个插件，首先可以使AutoCAD直接加载Map Service：</p>
 <p>(1) ArcGIS Online</p>
 <p>使用Esri Map Gallery中的地图作为地图，添加到现有的CAD工程中。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISforAutoCAD_Basemap.gif"></p>
+<p><img loading="lazy" width="916" height="672" style="aspect-ratio: 916 / 672; max-width: min(100%, 88vh * 916 / 672)" src="/images/blogImg/ArcGISforAutoCAD_Basemap.gif"></p>
 <p>(2) ArcGIS Server</p>
 <p>向现有的CAD工程中添加ArcGIS Server服务。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISforAutoCAD_AGSServer.gif"></p>
+<p><img loading="lazy" width="957" height="635" style="aspect-ratio: 957 / 635; max-width: min(100%, 88vh * 957 / 635)" src="/images/blogImg/ArcGISforAutoCAD_AGSServer.gif"></p>
 <h3 id="2-CAD-Feature-Class"><a href="#2-CAD-Feature-Class" class="headerlink" title="2. CAD Feature Class"></a><strong>2. CAD Feature Class</strong></h3><p>此插件可以将 AutoCAD 作为 GIS 方案编辑器，用来将 CAD 数据组织为可供 GIS 使用的要素类。</p>
 <p>类型对象过滤器是预定义的，用来约束ArcGIS Desktop支持的feature class与DWG 对象的对应关系。</p>
 <p>DWG 对象与ArcGIS 要素的强制对应关系如下：</p>
@@ -208,7 +209,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -255,8 +276,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/02/07/ArcGISforAutoCAD/","identifier":"2012/02/07/ArcGISforAutoCAD/","title":"ArcGIS for AutoCAD 小结"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

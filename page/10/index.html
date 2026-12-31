@@ -51,14 +51,8 @@
 <meta property="article:tag" content="spatial inteligence,AI,3D,tech-enhanced geography,geospatial AI">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/page/10/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -107,13 +101,13 @@
     <a class="comment-link" href="/2018/03/15/osm2ce/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2018/03/15/osm2ce/">Disqus</span></a>
   </div>
 
-  <div class="post-body" itemprop="articleBody"><p><img loading="lazy" src="/images/blogImg/osm2ce_1.png"></p>
+  <div class="post-body" itemprop="articleBody"><p><img loading="lazy" width="1840" height="1005" style="aspect-ratio: 1840 / 1005; max-width: min(100%, 88vh * 1840 / 1005)" srcset="/images/inline/8e56437e813ff1654046.webp 400w, /images/inline/c92abc87a36ab77c0c78.webp 680w, /images/inline/6a1b7f9c52cc85e20277.webp 1080w, /images/inline/9f7f60ff0e143d67cd48.webp 1360w, /images/blogImg/osm2ce_1.png 1840w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/osm2ce_1.png"></p>
 <p>说到免费开放的数据，自然会想到 Open Street Map，这里分享下在 ArcGIS 产品线中osm数据的使用实践。</p>
 <blockquote>
 <p>环境：ArcGIS Desktop 10.6， Esri CityEngine 2017.1</p>
 </blockquote>
 <h3 id="在ArcMap中使用osm数据"><a href="#在ArcMap中使用osm数据" class="headerlink" title="在ArcMap中使用osm数据"></a><strong>在ArcMap中使用osm数据</strong></h3><p>一般情况下，我们可以在 <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/">Open Street Map</a> 官网可以通过指定范围直接下载osm格式数据，然后在 ArcMap中直接读取。如下，以Esri中国所在的金泰大厦为中心的数据：</p>
-<p><img loading="lazy" src="/images/blogImg/osm2ce_2.png" alt="ArcMap直读OSM"></p>
+<p><img loading="lazy" width="1836" height="1080" style="aspect-ratio: 1836 / 1080; max-width: min(100%, 88vh * 1836 / 1080)" srcset="/images/inline/5d3075ad7d66367c595f.webp 400w, /images/inline/9cc688e6abc8f0f4e311.webp 680w, /images/blogImg/osm2ce_2.png 1836w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/osm2ce_2.png" alt="ArcMap直读OSM"></p>
 <p>osm数据是基于xml的数据格式，ArcMap不能直接编辑。如果希望导入地理数据库中编辑，可以利用插件，这是Esri额外提供的一个桌面端的免费开源的osm插件，<a target="_blank" rel="noopener" href="https://www.arcgis.com/home/item.html?id=0c4b24608fc94542ba5d1130c0606802">ArcGIS Editor for OSM 10.6.x Desktop</a>。 通过这个插件可以下载、更新OSM数据有关这个插件的源码、文档，可以在<a target="_blank" rel="noopener" href="https://github.com/Esri/arcgis-osm-editor">Github</a>上获得。</p>
 <blockquote>
 <p>OSM is an XML-based format used to describe vector data in a map. It defines three basic data types—nodes, ways, and closed ways—which are used to describe all the other elements: </p>
@@ -337,7 +331,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -384,8 +398,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":false}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   
 

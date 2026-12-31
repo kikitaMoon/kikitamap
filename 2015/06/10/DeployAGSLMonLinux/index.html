@@ -68,14 +68,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/DeployAGSLMonLinux_vsftp.png">
   <link rel="canonical" href="https://kikitamap.com/2015/06/10/DeployAGSLMonLinux/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -120,7 +114,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E2%98%85-%E5%AE%89%E8%A3%85%E4%B9%8B%E5%89%8D%E4%B8%80%E5%AE%9A%E8%A6%81%E4%BA%86%E8%A7%A3%E7%B3%BB%E7%BB%9F%E8%A6%81%E6%B1%82%EF%BC%8C%E8%BF%99%E4%B8%80%E6%AD%A5%E5%BE%88%E9%87%8D%E8%A6%81%EF%BC%8C%E8%BF%99%E9%87%8C%E4%B8%8D%E5%95%B0%E5%97%A6%EF%BC%8C%E8%AF%A6%E6%83%85%E7%82%B9-%E8%BF%99%E9%87%8C-%E3%80%82"><span class="nav-text">**★ 安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点 这里**。</span></a></li></ol></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E5%87%86%E5%A4%87%E5%AE%89%E8%A3%85%E6%96%87%E4%BB%B6"><span class="nav-text">1. 准备安装文件</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E5%88%9B%E5%BB%BA%E8%B4%A6%E6%88%B7"><span class="nav-text">2. 创建账户</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%88%9B%E5%BB%BA-Trusted-Storage%E7%9B%AE%E5%BD%95%E5%B9%B6%E8%B5%8B%E6%9D%83"><span class="nav-text">3. 创建 Trusted Storage目录并赋权</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-%E5%AE%89%E8%A3%85-ArcGIS-License-Manager"><span class="nav-text">4. 安装 ArcGIS License Manager</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-1-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2%E5%AE%89%E8%A3%85"><span class="nav-text">Option 1 图形界面安装</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-2-%E9%9D%99%E9%BB%98%E5%AE%89%E8%A3%85"><span class="nav-text">Option 2 静默安装</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-%E6%8E%88%E6%9D%83%E8%AE%B8%E5%8F%AF"><span class="nav-text">5. 授权许可</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E8%B5%84%E6%BA%90%E6%95%B4%E7%90%86"><span class="nav-text">相关资源整理</span></a></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E2%98%85-%E5%AE%89%E8%A3%85%E4%B9%8B%E5%89%8D%E4%B8%80%E5%AE%9A%E8%A6%81%E4%BA%86%E8%A7%A3%E7%B3%BB%E7%BB%9F%E8%A6%81%E6%B1%82%EF%BC%8C%E8%BF%99%E4%B8%80%E6%AD%A5%E5%BE%88%E9%87%8D%E8%A6%81%EF%BC%8C%E8%BF%99%E9%87%8C%E4%B8%8D%E5%95%B0%E5%97%A6%EF%BC%8C%E8%AF%A6%E6%83%85%E7%82%B9-%E8%BF%99%E9%87%8C-%E3%80%82"><span class="nav-text">**★ 安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点 这里**。</span></a></li></ol></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E5%87%86%E5%A4%87%E5%AE%89%E8%A3%85%E6%96%87%E4%BB%B6"><span class="nav-text">1. 准备安装文件</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E5%88%9B%E5%BB%BA%E8%B4%A6%E6%88%B7"><span class="nav-text">2. 创建账户</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%88%9B%E5%BB%BA-Trusted-Storage%E7%9B%AE%E5%BD%95%E5%B9%B6%E8%B5%8B%E6%9D%83"><span class="nav-text">3. 创建 Trusted Storage目录并赋权</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-%E5%AE%89%E8%A3%85-ArcGIS-License-Manager"><span class="nav-text">4. 安装 ArcGIS License Manager</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-1-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2%E5%AE%89%E8%A3%85"><span class="nav-text">Option 1 图形界面安装</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-2-%E9%9D%99%E9%BB%98%E5%AE%89%E8%A3%85"><span class="nav-text">Option 2 静默安装</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-%E6%8E%88%E6%9D%83%E8%AE%B8%E5%8F%AF"><span class="nav-text">5. 授权许可</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E8%B5%84%E6%BA%90%E6%95%B4%E7%90%86"><span class="nav-text">相关资源整理</span></a></nav></details>
   
   <div class="post-body" itemprop="articleBody"><blockquote>
 <p>这篇文章中使用的环境信息：</p>
@@ -133,20 +134,20 @@
 
 <h1 id="1-准备安装文件"><a href="#1-准备安装文件" class="headerlink" title="1. 准备安装文件"></a>1. 准备安装文件</h1><p>我的Linux服务器是虚拟机，没有光驱，选择ftp上传安装文件。一般在各种linux的发行版中，默认带有的ftp软件是vsftp。</p>
 <p>检查vsftpd软件是否安装， <strong># rpm -qa|grep vsftp</strong><br>启动 vsftp 服务，**# service vsftpd start**</p>
-<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_vsftp.png"></p>
+<p><img loading="lazy" width="994" height="113" style="aspect-ratio: 994 / 113; max-width: min(100%, 88vh * 994 / 113)" srcset="/images/inline/cba575730c90c5c6dae4.webp 400w, /images/inline/1ac55a2f68602fe16ddd.webp 680w, /images/blogImg/DeployAGSLMonLinux_vsftp.png 994w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DeployAGSLMonLinux_vsftp.png"></p>
 <p>使用ftp客户端上传 ArcGIS License Manager （LM）安装包。如果上传的 iso 镜像文件之后使用 mount 命令挂载，其实也可以仅将光盘中 LicenseManager 目录下的 linux 文件夹上传，此文件夹为 LM 的Linux安装包。</p>
 <p>包含如下几个文件（夹）：</p><span id="more"></span>
-<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_Setup.png"></p>
+<p><img loading="lazy" width="1519" height="496" style="aspect-ratio: 1519 / 496; max-width: min(100%, 88vh * 1519 / 496)" src="/images/blogImg/DeployAGSLMonLinux_Setup.png"></p>
 <br>
 
 <br>
 
 
 <h1 id="2-创建账户"><a href="#2-创建账户" class="headerlink" title="2. 创建账户"></a>2. 创建账户</h1><p>ArcGIS License Manager 不允许 root 账户安装，因此要创建一个其它账户，例如：arcgis</p>
-<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_CreateArcGIS.png"></p>
+<p><img loading="lazy" width="836" height="138" style="aspect-ratio: 836 / 138; max-width: min(100%, 88vh * 836 / 138)" srcset="/images/inline/76111c686714fdea2acd.webp 400w, /images/blogImg/DeployAGSLMonLinux_CreateArcGIS.png 836w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DeployAGSLMonLinux_CreateArcGIS.png"></p>
 <blockquote>
 <p>PS : 如果使用 root 账户直接安装，则会遇到错误提示：</p>
-<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_RootError.png"></p>
+<p><img loading="lazy" width="1052" height="144" style="aspect-ratio: 1052 / 144; max-width: min(100%, 88vh * 1052 / 144)" srcset="/images/inline/5cf788a49b14caa2f00f.webp 400w, /images/inline/89bf7f246f63e46b5b82.webp 680w, /images/blogImg/DeployAGSLMonLinux_RootError.png 1052w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DeployAGSLMonLinux_RootError.png"></p>
 </blockquote>
 <br>
 
@@ -154,12 +155,12 @@
 
 <h1 id="3-创建-Trusted-Storage目录并赋权"><a href="#3-创建-Trusted-Storage目录并赋权" class="headerlink" title="3. 创建 Trusted Storage目录并赋权"></a>3. 创建 Trusted Storage目录并赋权</h1><p>在安装 ArcGIS License Manager 之前，需要手动创建用于存储许可 Trusted Storage File (TSF) 的目录，具体目录为：“&#x2F;usr&#x2F;local&#x2F;share&#x2F;macrovision&#x2F;storage” </p>
 <p>创建目录：</p>
-<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_mkdir.png"></p>
+<p><img loading="lazy" width="773" height="69" style="aspect-ratio: 773 / 69; max-width: min(100%, 88vh * 773 / 69)" src="/images/blogImg/DeployAGSLMonLinux_mkdir.png"></p>
 <p>为目录赋权：</p>
-<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_chmod.png"></p>
+<p><img loading="lazy" width="1016" height="192" style="aspect-ratio: 1016 / 192; max-width: min(100%, 88vh * 1016 / 192)" srcset="/images/inline/3c5f593f0323be58dcc1.webp 400w, /images/inline/27ba42417ea68dac3189.webp 680w, /images/blogImg/DeployAGSLMonLinux_chmod.png 1016w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DeployAGSLMonLinux_chmod.png"></p>
 <blockquote>
 <p>如果不创建这个目录而直接安装 LM 程序，就会遇到 Fatal Error 提示：</p>
-<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_GrantError.png"></p>
+<p><img loading="lazy" width="1427" height="109" style="aspect-ratio: 1427 / 109; max-width: min(100%, 88vh * 1427 / 109)" srcset="/images/inline/894b381f57e901da1a6e.webp 400w, /images/inline/adfef8ffbbf19f4a283f.webp 680w, /images/inline/83ad41a837584e09013b.webp 1080w, /images/blogImg/DeployAGSLMonLinux_GrantError.png 1427w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DeployAGSLMonLinux_GrantError.png"></p>
 </blockquote>
 <br>
 
@@ -173,15 +174,15 @@
 <p>设置DISPLAY环境变量 :<br>例如： <strong>$ export DISPLAY&#x3D;<em>192.168.100.115</em>:0.0</strong></p>
 <p>运行 Setup 文件开始安装，建议使用精细模式（Verbose Mode），这样如果安装失败，我们可以通过运行过程中的消息判断问题的所在。例如，没有创建必要的目录，没有安装必要地包，没有足够的权限，等等问题。</p>
 <p><strong>$ .&#x2F;Setup -v</strong></p>
-<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_Setup.png"></p>
+<p><img loading="lazy" width="1519" height="496" style="aspect-ratio: 1519 / 496; max-width: min(100%, 88vh * 1519 / 496)" src="/images/blogImg/DeployAGSLMonLinux_Setup.png"></p>
 <p>稍等片刻，即弹出界面：</p>
-<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_GraphicWindows.png"></p>
+<p><img loading="lazy" width="1026" height="773" style="aspect-ratio: 1026 / 773; max-width: min(100%, 88vh * 1026 / 773)" srcset="/images/inline/94dbd1350049880354c5.webp 400w, /images/inline/a5cc6a5de985d53622f0.webp 680w, /images/blogImg/DeployAGSLMonLinux_GraphicWindows.png 1026w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DeployAGSLMonLinux_GraphicWindows.png"></p>
 <p>后面按照向导，下一步即可，此处省略100字……</p>
 <br>
 
 <h2 id="Option-2-静默安装"><a href="#Option-2-静默安装" class="headerlink" title="Option 2 静默安装"></a><strong>Option 2 静默安装</strong></h2><p>如果选择静默安装也可以，例如：</p>
 <p><strong>$ .&#x2F;Setup -m silent -v -l Yes</strong></p>
-<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_Silence.png"></p>
+<p><img loading="lazy" width="1480" height="384" style="aspect-ratio: 1480 / 384; max-width: min(100%, 88vh * 1480 / 384)" srcset="/images/inline/cf6471e25eac37e30c01.webp 400w, /images/inline/07c3cb2a2c8e14ee5a96.webp 680w, /images/inline/931439e0d8cd23f2038a.webp 1080w, /images/blogImg/DeployAGSLMonLinux_Silence.png 1480w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DeployAGSLMonLinux_Silence.png"></p>
 <blockquote>
 <p><strong>如果需要了解安装ArcGIS 许可管理器的选项：</strong></p>
 </blockquote>
@@ -198,9 +199,9 @@
 
 
 <p>仍然建议GUI mode 授权，运行LM安装目录中的 SoftwareAuthorizationLS 程序：</p>
-<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_Authorization.png"></p>
+<p><img loading="lazy" width="959" height="356" style="aspect-ratio: 959 / 356; max-width: min(100%, 88vh * 959 / 356)" srcset="/images/inline/af5240e52c8c47d48073.webp 400w, /images/inline/6bb4cafe39c7f1cedd44.webp 680w, /images/blogImg/DeployAGSLMonLinux_Authorization.png 959w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DeployAGSLMonLinux_Authorization.png"></p>
 <p>稍后弹出界面：</p>
-<p><img loading="lazy" src="/images/blogImg/DeployAGSLMonLinux_Authorization2.png"></p>
+<p><img loading="lazy" width="810" height="946" style="aspect-ratio: 810 / 946; max-width: min(100%, 88vh * 810 / 946)" srcset="/images/inline/27eaf9b9d58feb98e91f.webp 400w, /images/inline/773d05c6a2c96fdb23c7.webp 680w, /images/blogImg/DeployAGSLMonLinux_Authorization2.png 810w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DeployAGSLMonLinux_Authorization2.png"></p>
 <p>后面按照向导，下一步即可，可以参考windows的授权手册，此处省略100字……</p>
 <br>
 
@@ -240,7 +241,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -287,8 +308,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/06/10/DeployAGSLMonLinux/","identifier":"2015/06/10/DeployAGSLMonLinux/","title":"在Linux上安装ArcGIS许可管理器备忘录"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

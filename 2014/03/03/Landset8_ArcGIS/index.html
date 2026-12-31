@@ -56,14 +56,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/Landset8_ArcGIS_AddRaster.jpg">
   <link rel="canonical" href="https://kikitamap.com/2014/03/03/Landset8_ArcGIS/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -111,8 +105,8 @@
   <div class="post-body" itemprop="articleBody"><p>如果现在使用的 ArcGIS 10.2 版本，如果需要向镶嵌数据集中添加 Landset 8 的数据，需要安装一个补丁：<strong>ArcGIS 10.2 for (Desktop, Engine, Server) Landsat 8 Patch</strong>。</p>
 <p><strong>下载地址</strong>：<a target="_blank" rel="noopener" href="http://support.esri.com/en/downloads/patches-servicepacks/view/productid/66/metaid/2012">http://support.esri.com/en/downloads/patches-servicepacks/view/productid/66/metaid/2012</a></p>
 <p>如果使用的是，ArcGIS 10.2.1，无需任何补丁，可以直接向镶嵌数据集中添加 Landset 8 的数据。</p>
-<p><img loading="lazy" src="/images/blogImg/Landset8_ArcGIS_AddRaster.jpg"></p>
-<p><img loading="lazy" src="/images/blogImg/Landset8_ArcGIS_Meta.jpg"></p>
+<p><img loading="lazy" width="803" height="854" style="aspect-ratio: 803 / 854; max-width: min(100%, 88vh * 803 / 854)" srcset="/images/inline/3d68ce806bde3a1a4018.webp 400w, /images/blogImg/Landset8_ArcGIS_AddRaster.jpg 803w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/Landset8_ArcGIS_AddRaster.jpg"></p>
+<p><img loading="lazy" width="1512" height="983" style="aspect-ratio: 1512 / 983; max-width: min(100%, 88vh * 1512 / 983)" srcset="/images/inline/2ef924afcde01a9191b3.webp 400w, /images/inline/08bc832145004a39735f.webp 680w, /images/blogImg/Landset8_ArcGIS_Meta.jpg 1512w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/Landset8_ArcGIS_Meta.jpg"></p>
 <br>
 
 <br>
@@ -304,7 +298,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -351,8 +365,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/03/03/Landset8_ArcGIS/","identifier":"2014/03/03/Landset8_ArcGIS/","title":"Landset 8 与 ArcGIS"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

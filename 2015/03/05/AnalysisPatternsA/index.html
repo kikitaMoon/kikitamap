@@ -60,14 +60,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/AnalysisPatternsA_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2015/03/05/AnalysisPatternsA/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -112,10 +106,17 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%9B%B6%E5%81%87%E8%AE%BE%E3%80%81P%E5%80%BC%E3%80%81Z%E5%BE%97%E5%88%86%E3%80%81%E7%BD%AE%E4%BF%A1%E5%BA%A6"><span class="nav-text">零假设、P值、Z得分、置信度</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%A9%BA%E9%97%B4%E5%85%B3%E7%B3%BB%E7%9A%84%E6%A6%82%E5%BF%B5%E5%8C%96"><span class="nav-text">空间关系的概念化</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%8D%E8%B7%9D%E7%A6%BB%E3%80%81%E5%8F%8D%E8%B7%9D%E7%A6%BB%E5%B9%B3%E6%96%B9%EF%BC%88%E9%98%BB%E6%8A%97%EF%BC%89"><span class="nav-text">反距离、反距离平方（阻抗）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B7%9D%E7%A6%BB%E8%8C%83%E5%9B%B4%EF%BC%88%E5%BD%B1%E5%93%8D%E7%9A%84%E8%8C%83%E5%9B%B4%EF%BC%89"><span class="nav-text">距离范围（影响的范围）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%97%A0%E5%B7%AE%E5%88%AB%E7%9A%84%E5%8C%BA%E5%9F%9F"><span class="nav-text">无差别的区域</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9D%A2%E9%82%BB%E6%8E%A5%EF%BC%88%E4%B8%80%E9%98%B6%EF%BC%89"><span class="nav-text">面邻接（一阶）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#K%E6%9C%80%E8%BF%91%E9%82%BB%E5%9F%9F"><span class="nav-text">K最近邻域</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%80%9A%E8%BF%87%E6%96%87%E4%BB%B6%E8%8E%B7%E5%8F%96%E7%A9%BA%E9%97%B4%E6%9D%83%E9%87%8D%EF%BC%88%E7%94%A8%E6%88%B7%E5%AE%9A%E4%B9%89%E7%9A%84%E7%A9%BA%E9%97%B4%E5%85%B3%E7%B3%BB%EF%BC%89"><span class="nav-text">通过文件获取空间权重（用户定义的空间关系）</span></a></li></ol></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%9B%B6%E5%81%87%E8%AE%BE%E3%80%81P%E5%80%BC%E3%80%81Z%E5%BE%97%E5%88%86%E3%80%81%E7%BD%AE%E4%BF%A1%E5%BA%A6"><span class="nav-text">零假设、P值、Z得分、置信度</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%A9%BA%E9%97%B4%E5%85%B3%E7%B3%BB%E7%9A%84%E6%A6%82%E5%BF%B5%E5%8C%96"><span class="nav-text">空间关系的概念化</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%8D%E8%B7%9D%E7%A6%BB%E3%80%81%E5%8F%8D%E8%B7%9D%E7%A6%BB%E5%B9%B3%E6%96%B9%EF%BC%88%E9%98%BB%E6%8A%97%EF%BC%89"><span class="nav-text">反距离、反距离平方（阻抗）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B7%9D%E7%A6%BB%E8%8C%83%E5%9B%B4%EF%BC%88%E5%BD%B1%E5%93%8D%E7%9A%84%E8%8C%83%E5%9B%B4%EF%BC%89"><span class="nav-text">距离范围（影响的范围）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%97%A0%E5%B7%AE%E5%88%AB%E7%9A%84%E5%8C%BA%E5%9F%9F"><span class="nav-text">无差别的区域</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9D%A2%E9%82%BB%E6%8E%A5%EF%BC%88%E4%B8%80%E9%98%B6%EF%BC%89"><span class="nav-text">面邻接（一阶）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#K%E6%9C%80%E8%BF%91%E9%82%BB%E5%9F%9F"><span class="nav-text">K最近邻域</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%80%9A%E8%BF%87%E6%96%87%E4%BB%B6%E8%8E%B7%E5%8F%96%E7%A9%BA%E9%97%B4%E6%9D%83%E9%87%8D%EF%BC%88%E7%94%A8%E6%88%B7%E5%AE%9A%E4%B9%89%E7%9A%84%E7%A9%BA%E9%97%B4%E5%85%B3%E7%B3%BB%EF%BC%89"><span class="nav-text">通过文件获取空间权重（用户定义的空间关系）</span></a></li></ol></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>有时对于数据量较大的地理数据，我们希望通过一定的统计方法将空间模式量化，从而获知这些地理数据在空间上是聚合的、还是离散的、还是随机的等。</p>
-<p><img loading="lazy" src="/images/blogImg/AnalysisPatternsA_Toolset.png" alt="分析模式工具集"></p>
+<p><img loading="lazy" width="461" height="124" style="aspect-ratio: 461 / 124; max-width: min(100%, 88vh * 461 / 124)" srcset="/images/inline/7003b3a5fcaea5fdef7e.webp 400w, /images/blogImg/AnalysisPatternsA_Toolset.png 461w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AnalysisPatternsA_Toolset.png" alt="分析模式工具集"></p>
 <p>在了解如上工具之前，有一些空间统计学的基本知识还是要先搞明白，磨刀不误砍柴工，那就开始吧。</p>
 <br>
 
@@ -123,7 +124,7 @@
 <p>什么是 P 值？ 什么是 Z 得分？</p>
 <p><strong>P值</strong> 就是概率值，它表示观测到的空间模式是由某随机过程创建而成的概率，或者我们简单的理解成是观测到的空间模式是随机空间模式的概率。P 值越小，也就是观测到的空间模式是随机空间模式的可能性越小，也就是我们越可以拒绝开始的零假设。</p>
 <p><strong>Z得分</strong> 表示标准差的倍数。例如，如果工具返回的 z 得分为 +2.5，我们就会说，结果是 2.5 倍标准差。如下所示，z 得分和 p 值都与标准正态分布相关联。</p>
-<p><img loading="lazy" src="/images/blogImg/AnalysisPatternsA_Normal.png" alt="正态分布"></p><span id="more"></span>
+<p><img loading="lazy" width="570" height="396" style="aspect-ratio: 570 / 396; max-width: min(100%, 88vh * 570 / 396)" src="/images/blogImg/AnalysisPatternsA_Normal.png" alt="正态分布"></p><span id="more"></span>
 <p>z 得分和 p 值结果是统计显著性的量度，用来判断是否拒绝零假设。在正态分布的两端出现非常高（正值）或非常低（负值）的 z 得分，这些得分与非常小的 p 值关联。当运行要素模式分析工具得到很小的 p 值以及绝对值很大的 z 得分时，就表明观测到的空间模式不太可能反映零假设中假定的随机模式。</p>
 <p>那么，P值需要多小？或者说要小到什么程度，才能拒绝零假设呢？这时就需要我们自己主观选择一个 <strong>置信度（Confidence Level）</strong>，典型的置信度有 90%、95%、99%。其中显见，99%的置信度是最保守的。</p>
 <br>
@@ -131,19 +132,19 @@
 <h1 id="空间关系的概念化"><a href="#空间关系的概念化" class="headerlink" title="空间关系的概念化"></a>空间关系的概念化</h1><p>空间统计分析和传统（非空间）统计分析的一个重要区别是空间统计分析将空间关系整合到算法中。在我们执行各种各样的空间统计工具时，需要选择一项“空间关系概念化”，如何选择就主要取决于要测量的对象。如下是常见的选项：</p>
 <br>
 
-<h2 id="反距离、反距离平方（阻抗）"><a href="#反距离、反距离平方（阻抗）" class="headerlink" title="反距离、反距离平方（阻抗）"></a>反距离、反距离平方（阻抗）</h2><p> <img loading="lazy" src="/images/blogImg/AnalysisPatternsA_InverseDistance.png"><br>使用“反距离”选项时，空间关系的概念模型是一种阻抗或距离衰减。距离越远，影响越小。<br>INVERSE_DISTANCE：表示与远处的要素相比，附近的邻近要素对目标要素的计算的影响要大一些；INVERSE_DISTANCE_SQUARED：与 INVERSE_DISTANCE 类似，但它的坡度更明显，因此影响下降得更快，并且只有目标要素的最近邻域会对要素的计算产生重大影响。</p>
+<h2 id="反距离、反距离平方（阻抗）"><a href="#反距离、反距离平方（阻抗）" class="headerlink" title="反距离、反距离平方（阻抗）"></a>反距离、反距离平方（阻抗）</h2><p> <img loading="lazy" width="182" height="155" style="aspect-ratio: 182 / 155; max-width: min(100%, 88vh * 182 / 155)" src="/images/blogImg/AnalysisPatternsA_InverseDistance.png"><br>使用“反距离”选项时，空间关系的概念模型是一种阻抗或距离衰减。距离越远，影响越小。<br>INVERSE_DISTANCE：表示与远处的要素相比，附近的邻近要素对目标要素的计算的影响要大一些；INVERSE_DISTANCE_SQUARED：与 INVERSE_DISTANCE 类似，但它的坡度更明显，因此影响下降得更快，并且只有目标要素的最近邻域会对要素的计算产生重大影响。</p>
 <blockquote>
 <p>例如：反欧氏距离适用于对连续数据（如温度变化）进行建模。再比如测量某种种子植物的聚集程度，使用反距离可能最合适。</p>
 </blockquote>
 <br>
 
-<h2 id="距离范围（影响的范围）"><a href="#距离范围（影响的范围）" class="headerlink" title="距离范围（影响的范围）"></a>距离范围（影响的范围）</h2><p><img loading="lazy" src="/images/blogImg/AnalysisPatternsA_FixDistance.png"><br>FIXED_DISTANCE_BAND：将对邻近要素环境中的每个要素进行分析。在指定临界距离内的邻近要素将分配值为 1 的权重，并对目标要素的计算产生重大影响。在指定临界距离外的邻近要素将分配值为零的权重，并且不会对目标要素的计算产生任何影响。</p>
+<h2 id="距离范围（影响的范围）"><a href="#距离范围（影响的范围）" class="headerlink" title="距离范围（影响的范围）"></a>距离范围（影响的范围）</h2><p><img loading="lazy" width="201" height="163" style="aspect-ratio: 201 / 163; max-width: min(100%, 88vh * 201 / 163)" src="/images/blogImg/AnalysisPatternsA_FixDistance.png"><br>FIXED_DISTANCE_BAND：将对邻近要素环境中的每个要素进行分析。在指定临界距离内的邻近要素将分配值为 1 的权重，并对目标要素的计算产生重大影响。在指定临界距离外的邻近要素将分配值为零的权重，并且不会对目标要素的计算产生任何影响。</p>
 <blockquote>
 <p>例如：要研究通勤模式并且已知平均上下班路程为 15 英里，则最好使用 15 英里的固定距离进行分析。</p>
 </blockquote>
 <br>
 
-<h2 id="无差别的区域"><a href="#无差别的区域" class="headerlink" title="无差别的区域"></a>无差别的区域</h2><p><img loading="lazy" src="/images/blogImg/AnalysisPatternsA_ZoneIndiff.png"><br>ZONE_OF_INDIFFERENCE：将“反距离”模型和“固定距离范围”模型合并为一体，在目标要素的指定临界距离内的要素将分配值为 1 的权重，并且会影响目标要素的计算。一旦超出该临界距离，权重就会随距离的增加而减小。</p>
+<h2 id="无差别的区域"><a href="#无差别的区域" class="headerlink" title="无差别的区域"></a>无差别的区域</h2><p><img loading="lazy" width="194" height="162" style="aspect-ratio: 194 / 162; max-width: min(100%, 88vh * 194 / 162)" src="/images/blogImg/AnalysisPatternsA_ZoneIndiff.png"><br>ZONE_OF_INDIFFERENCE：将“反距离”模型和“固定距离范围”模型合并为一体，在目标要素的指定临界距离内的要素将分配值为 1 的权重，并且会影响目标要素的计算。一旦超出该临界距离，权重就会随距离的增加而减小。</p>
 <blockquote>
 <p>举个常见的例子，工作日的午饭我们通常会在公司附近解决，选餐馆的时候，可能在500米以内哪家都行，超过500米就可能太过占用时间从而影响中午的休息、娱乐等等，当餐馆距离公司超过500米，随着距离的增加，权重就不断减小。</p>
 </blockquote>
@@ -181,7 +182,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -228,8 +249,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/03/05/AnalysisPatternsA/","identifier":"2015/03/05/AnalysisPatternsA/","title":"空间统计（二）分析模式 A"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

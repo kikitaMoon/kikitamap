@@ -64,14 +64,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/SAZonal_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2012/08/24/SAZonal/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -116,16 +110,23 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E7%A1%AE%E5%AE%9A%E5%8C%BA%E5%9F%9F%E4%B8%AD%E7%B1%BB%E7%9A%84%E9%9D%A2%E7%A7%AF%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">一、确定区域中类的面积的工具</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9D%A2%E7%A7%AF%E5%88%B6%E8%A1%A8%EF%BC%88Tabulate-Area%EF%BC%89"><span class="nav-text">面积制表（Tabulate Area）</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%A1%AB%E5%85%85%E6%8C%87%E5%AE%9A%E5%8C%BA%E5%9F%9F%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">二、填充指定区域的工具</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8C%BA%E5%9F%9F%E5%A1%AB%E5%85%85%EF%BC%88Zonal-Fill-%EF%BC%89"><span class="nav-text">区域填充（Zonal Fill ）</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BD%9C%E7%94%A8%E4%BA%8E%E5%8C%BA%E5%9F%9F%E5%BD%A2%E7%8A%B6%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">三、作用于区域形状的工具</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%86%E5%8C%BA%E5%87%A0%E4%BD%95%E7%BB%9F%E8%AE%A1%EF%BC%88Zonal-Geometry%EF%BC%89"><span class="nav-text">分区几何统计（Zonal Geometry）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%A5%E8%A1%A8%E6%A0%BC%E6%98%BE%E7%A4%BA%E5%88%86%E5%8C%BA%E5%87%A0%E4%BD%95%E7%BB%9F%E8%AE%A1%EF%BC%88Zonal-Geometry-as-Table%EF%BC%89"><span class="nav-text">以表格显示分区几何统计（Zonal Geometry as Table）</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E7%A1%AE%E5%AE%9A%E6%9F%90%E8%BE%93%E5%85%A5%E6%A0%85%E6%A0%BC%E5%80%BC%E5%9C%A8%E5%8F%A6%E4%B8%80%E5%8C%BA%E5%9F%9F%E4%B8%AD%E7%9A%84%E9%A2%91%E6%95%B0%E5%88%86%E5%B8%83%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">四、确定某输入栅格值在另一区域中的频数分布的工具</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8C%BA%E5%9F%9F%E7%9B%B4%E6%96%B9%E5%9B%BE%EF%BC%88Zonal-Histogram%EF%BC%89"><span class="nav-text">区域直方图（Zonal Histogram）</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%BD%9C%E7%94%A8%E4%BA%8E%E5%8C%BA%E5%9F%9F%E5%B1%9E%E6%80%A7%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">五、作用于区域属性的工具</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%86%E5%8C%BA%E7%BB%9F%E8%AE%A1%EF%BC%88Zonal-Statistics%EF%BC%89"><span class="nav-text">分区统计（Zonal Statistics）</span></a></li></ol></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E7%A1%AE%E5%AE%9A%E5%8C%BA%E5%9F%9F%E4%B8%AD%E7%B1%BB%E7%9A%84%E9%9D%A2%E7%A7%AF%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">一、确定区域中类的面积的工具</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9D%A2%E7%A7%AF%E5%88%B6%E8%A1%A8%EF%BC%88Tabulate-Area%EF%BC%89"><span class="nav-text">面积制表（Tabulate Area）</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%A1%AB%E5%85%85%E6%8C%87%E5%AE%9A%E5%8C%BA%E5%9F%9F%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">二、填充指定区域的工具</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8C%BA%E5%9F%9F%E5%A1%AB%E5%85%85%EF%BC%88Zonal-Fill-%EF%BC%89"><span class="nav-text">区域填充（Zonal Fill ）</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BD%9C%E7%94%A8%E4%BA%8E%E5%8C%BA%E5%9F%9F%E5%BD%A2%E7%8A%B6%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">三、作用于区域形状的工具</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%86%E5%8C%BA%E5%87%A0%E4%BD%95%E7%BB%9F%E8%AE%A1%EF%BC%88Zonal-Geometry%EF%BC%89"><span class="nav-text">分区几何统计（Zonal Geometry）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%A5%E8%A1%A8%E6%A0%BC%E6%98%BE%E7%A4%BA%E5%88%86%E5%8C%BA%E5%87%A0%E4%BD%95%E7%BB%9F%E8%AE%A1%EF%BC%88Zonal-Geometry-as-Table%EF%BC%89"><span class="nav-text">以表格显示分区几何统计（Zonal Geometry as Table）</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E7%A1%AE%E5%AE%9A%E6%9F%90%E8%BE%93%E5%85%A5%E6%A0%85%E6%A0%BC%E5%80%BC%E5%9C%A8%E5%8F%A6%E4%B8%80%E5%8C%BA%E5%9F%9F%E4%B8%AD%E7%9A%84%E9%A2%91%E6%95%B0%E5%88%86%E5%B8%83%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">四、确定某输入栅格值在另一区域中的频数分布的工具</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8C%BA%E5%9F%9F%E7%9B%B4%E6%96%B9%E5%9B%BE%EF%BC%88Zonal-Histogram%EF%BC%89"><span class="nav-text">区域直方图（Zonal Histogram）</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%BD%9C%E7%94%A8%E4%BA%8E%E5%8C%BA%E5%9F%9F%E5%B1%9E%E6%80%A7%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="nav-text">五、作用于区域属性的工具</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%86%E5%8C%BA%E7%BB%9F%E8%AE%A1%EF%BC%88Zonal-Statistics%EF%BC%89"><span class="nav-text">分区统计（Zonal Statistics）</span></a></li></ol></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>空间分析扩展中，有关区域分析，提供了如下工具：</p>
-<p><img loading="lazy" src="/images/blogImg/SAZonal_Toolset.png"></p>
+<p><img loading="lazy" width="240" height="139" style="aspect-ratio: 240 / 139; max-width: min(100%, 88vh * 240 / 139)" src="/images/blogImg/SAZonal_Toolset.png"></p>
 <p>可以将其分为这样几类：</p>
 <h1 id="一、确定区域中类的面积的工具"><a href="#一、确定区域中类的面积的工具" class="headerlink" title="一、确定区域中类的面积的工具"></a><strong>一、确定区域中类的面积的工具</strong></h1><h2 id="面积制表（Tabulate-Area）"><a href="#面积制表（Tabulate-Area）" class="headerlink" title="面积制表（Tabulate Area）"></a><strong>面积制表（Tabulate Area）</strong></h2><p>面积制表工具以表的形式进行输出。在此表中：</p>
 <p>1）区域数据集的每个唯一值均有一条记录。</p>
 <p>2）类数据集的每个唯一值均有一个字段。</p>
 <p>3）每个记录将存储每个区域内每个类的面积。</p>
-<p><img loading="lazy" src="/images/blogImg/SAZonal_TabulateArea.gif"></p><span id="more"></span>
+<p><img loading="lazy" width="463" height="255" style="aspect-ratio: 463 / 255; max-width: min(100%, 88vh * 463 / 255)" src="/images/blogImg/SAZonal_TabulateArea.gif"></p><span id="more"></span>
 <p><strong>TIPS：</strong></p>
 <p>使用此工具的常见错误：</p>
 <p>1.<strong>“一个或多个输入没有关联属性表</strong>” 错误</p>
@@ -150,22 +151,22 @@
 <p>这个工具的亮点在于可以统计区的<strong>总面积（AREA）、总周长（PERIMETER）、厚度（THICKNESS）、质心（CENTROID）</strong>。其他三个比较好理解，我们看下厚度的概念。</p>
 <p>分区厚度分析可计算输入栅格上各个区域中最深或最厚点距其周围像元的距离。</p>
 <p>实际上，厚度就是可在各个区域中（不包括区域外部的任何像元）绘制的最大圆的半径（以像元为单位）。如下图：</p>
-<p><img loading="lazy" src="/images/blogImg/SAZonal_ZonalGeometry.png">  </p>
+<p><img loading="lazy" width="1290" height="376" style="aspect-ratio: 1290 / 376; max-width: min(100%, 88vh * 1290 / 376)" srcset="/images/inline/aef7af9dc28bc2ef0c0e.webp 400w, /images/inline/b7aee0656456b1d5d1e9.webp 680w, /images/inline/76b7d51d4f8b476424b9.webp 1080w, /images/blogImg/SAZonal_ZonalGeometry.png 1290w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SAZonal_ZonalGeometry.png">  </p>
 <h2 id="以表格显示分区几何统计（Zonal-Geometry-as-Table）"><a href="#以表格显示分区几何统计（Zonal-Geometry-as-Table）" class="headerlink" title="以表格显示分区几何统计（Zonal Geometry as Table）"></a><strong>以表格显示分区几何统计（Zonal Geometry as Table）</strong></h2><p>将上述统计结果输出到Table表中。</p>
-<p><img loading="lazy" src="/images/blogImg/SAZonal_ZonalGeometryasTable.png"></p>
+<p><img loading="lazy" width="822" height="170" style="aspect-ratio: 822 / 170; max-width: min(100%, 88vh * 822 / 170)" src="/images/blogImg/SAZonal_ZonalGeometryasTable.png"></p>
 <p>其中，最后三个参数，用于描述各个区域的椭圆近似的形状。定义椭圆形状和大小的参数为长轴、短轴和方向。各椭圆的面积与为其分配的区域的面积相等。</p>
 <p>MAJORAXIS：长轴的长度；MINORAXIS：短轴的长度。以地图单位表示。</p>
 <p>ORIENTATION 值的单位为度，取值范围为 0 至 180。方向定义为 x 轴与椭圆长轴之间的角度。方向的角度值以逆时针方向增加，起始于东方向（右侧水平位置）的 0 值，在长轴垂直时通过 90 位置。如果某个特定区域仅由一个像元组成，或者该区域为单个像元方块，那么会将椭圆（在此情况下为圆）的方向设置为 90 度。</p>
-<p><img loading="lazy" src="/images/blogImg/SAZonal_Orientation.png"></p>
+<p><img loading="lazy" width="356" height="153" style="aspect-ratio: 356 / 153; max-width: min(100%, 88vh * 356 / 153)" src="/images/blogImg/SAZonal_Orientation.png"></p>
 <h1 id="四、确定某输入栅格值在另一区域中的频数分布的工具"><a href="#四、确定某输入栅格值在另一区域中的频数分布的工具" class="headerlink" title="四、确定某输入栅格值在另一区域中的频数分布的工具"></a><strong>四、确定某输入栅格值在另一区域中的频数分布的工具</strong></h1><h2 id="区域直方图（Zonal-Histogram）"><a href="#区域直方图（Zonal-Histogram）" class="headerlink" title="区域直方图（Zonal Histogram）"></a><strong>区域直方图（Zonal Histogram）</strong></h2><p>创建显示各唯一区域值输入中的像元值频数分布的表和直方图（Graph类型）。</p>
 <p>区域字段必须为整型或字符串类型。</p>
-<p><img loading="lazy" src="/images/blogImg/SAZonal_Histograms.png"></p>
-<p><img loading="lazy" src="/images/blogImg/SAZonal_ZonalHistogram.png"></p>
+<p><img loading="lazy" width="454" height="307" style="aspect-ratio: 454 / 307; max-width: min(100%, 88vh * 454 / 307)" src="/images/blogImg/SAZonal_Histograms.png"></p>
+<p><img loading="lazy" width="545" height="281" style="aspect-ratio: 545 / 281; max-width: min(100%, 88vh * 545 / 281)" src="/images/blogImg/SAZonal_ZonalHistogram.png"></p>
 <h1 id="五、作用于区域属性的工具"><a href="#五、作用于区域属性的工具" class="headerlink" title="五、作用于区域属性的工具"></a><strong>五、作用于区域属性的工具</strong></h1><h2 id="分区统计（Zonal-Statistics）"><a href="#分区统计（Zonal-Statistics）" class="headerlink" title="分区统计（Zonal Statistics）"></a><strong>分区统计（Zonal Statistics）</strong></h2><p><strong>以表格显示分区统计（<strong><strong>Zonal Statistics as Table</strong></strong>）</strong></p>
 <p>这两个工具是，计算在另一个数据集的区域内栅格数据值的统计信息。这里的区域定义为输入中具有相同值的所有区。各区无需相连。栅格和要素数据集都可用于区域输入。</p>
 <p>前者生成栅格数据，后者生成统计表。</p>
-<p><img loading="lazy" src="/images/blogImg/SAZonal_ZonalStatistics.png"></p>
-<p><img loading="lazy" src="/images/blogImg/SAZonal_ZonalStatistics2.png"></p>
+<p><img loading="lazy" width="429" height="308" style="aspect-ratio: 429 / 308; max-width: min(100%, 88vh * 429 / 308)" src="/images/blogImg/SAZonal_ZonalStatistics.png"></p>
+<p><img loading="lazy" width="413" height="173" style="aspect-ratio: 413 / 173; max-width: min(100%, 88vh * 413 / 173)" src="/images/blogImg/SAZonal_ZonalStatistics2.png"></p>
 <br>
 
 <p>OK……</p>
@@ -194,7 +195,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -241,8 +262,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/08/24/SAZonal/","identifier":"2012/08/24/SAZonal/","title":"空间分析之区域分析"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

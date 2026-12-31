@@ -61,14 +61,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/MDColorBalance1_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2014/11/17/MDColorBalance1/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -113,15 +107,22 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Color-Balance-Mosaic-Dataset-%E5%B7%A5%E5%85%B7%E7%94%A8%E4%BA%8E%E5%AE%9E%E7%8E%B0%E9%95%B6%E5%B5%8C%E6%95%B0%E6%8D%AE%E9%9B%86%E7%9A%84%E8%89%B2%E5%BD%A9%E5%B9%B3%E8%A1%A1%E3%80%82"><span class="nav-text">Color Balance Mosaic Dataset 工具用于实现镶嵌数据集的色彩平衡。</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Balance-Method"><span class="nav-text">Balance Method</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Target-Raster"><span class="nav-text">Target Raster</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Block-Filed"><span class="nav-text">Block Filed</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Exclude-Area-Raster"><span class="nav-text">**Exclude Area Raster **</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Color-Balance-Mosaic-Dataset-%E5%B7%A5%E5%85%B7%E7%94%A8%E4%BA%8E%E5%AE%9E%E7%8E%B0%E9%95%B6%E5%B5%8C%E6%95%B0%E6%8D%AE%E9%9B%86%E7%9A%84%E8%89%B2%E5%BD%A9%E5%B9%B3%E8%A1%A1%E3%80%82"><span class="nav-text">Color Balance Mosaic Dataset 工具用于实现镶嵌数据集的色彩平衡。</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Balance-Method"><span class="nav-text">Balance Method</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Target-Raster"><span class="nav-text">Target Raster</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Block-Filed"><span class="nav-text">Block Filed</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Exclude-Area-Raster"><span class="nav-text">**Exclude Area Raster **</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>镶嵌数据集的色彩平衡与接缝线  Ⅰ</p>
-<p><img loading="lazy" src="/images/blogImg/MDColorBalance1_Toolset.png"></p>
+<p><img loading="lazy" width="256" height="120" style="aspect-ratio: 256 / 120; max-width: min(100%, 88vh * 256 / 120)" src="/images/blogImg/MDColorBalance1_Toolset.png"></p>
 <br>
 
 <p><strong>色彩平衡</strong></p>
 <p>镶嵌数据集一般由多张影像组成的，各幅影像可能由于各种原因存在色彩差异，例如航摄时的天气、光线等原因。为了让整个镶嵌数据集看起来是无缝的一整张，而不是一片一片的，我们需要做的就是色彩校正，或者叫做色彩平衡（均衡）。也就是实现下面的效果：</p>
-<p><img loading="lazy" src="/images/blogImg/MDColorBalance1_Demo.png"></p>
+<p><img loading="lazy" width="594" height="394" style="aspect-ratio: 594 / 394; max-width: min(100%, 88vh * 594 / 394)" srcset="/images/inline/0b64d3595bd292c85426.webp 400w, /images/blogImg/MDColorBalance1_Demo.png 594w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MDColorBalance1_Demo.png"></p>
 <blockquote>
 <p>做色彩校正之前，需要检查原始数据的所有波段是不是满足下面几个条件：</p>
 <ul>
@@ -171,14 +172,14 @@
 
 
 <p><strong>预处理选项</strong></p>
-<p><img loading="lazy" src="/images/blogImg/MDColorBalance1_PreProcessing.png"></p>
+<p><img loading="lazy" width="269" height="146" style="aspect-ratio: 269 / 146; max-width: min(100%, 88vh * 269 / 146)" src="/images/blogImg/MDColorBalance1_PreProcessing.png"></p>
 <p>在执行栅格数据集色彩平衡之前，工具会先执行预处理选项。</p>
 <h1 id="Exclude-Area-Raster"><a href="#Exclude-Area-Raster" class="headerlink" title="**Exclude Area Raster **"></a>**Exclude Area Raster **</h1><p>用于排除不能或者难于进行色彩校正的区域，例如：水、云和异常区域等。本质上就是创建一个掩膜，从而从镶嵌数据集色彩校正算法中排除一些像素。</p>
 <p>PS： 对镶嵌数据集进行色彩校正时，排除区域并不会经常用到。只有当存在较难校正的区域，且不希望因为这些问题区域产生偏差时，可创建排除区域。另外，像素分布中的极值（极低像素值和极高像素值）区域也可能成为色彩校正的问题区域。</p>
-<p><img loading="lazy" src="/images/blogImg/MDColorBalance1_Exclude.png"></p>
+<p><img loading="lazy" width="507" height="488" style="aspect-ratio: 507 / 488; max-width: min(100%, 88vh * 507 / 488)" srcset="/images/inline/93699790f45dfcf6aaf9.webp 400w, /images/blogImg/MDColorBalance1_Exclude.png 507w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MDColorBalance1_Exclude.png"></p>
 <p>那如何生成这个排除区域栅格呢？</p>
 <p>工具箱中提供 <strong>Generate Exclude Area</strong> 工具，下面就来看看这个工具。</p>
-<p><img loading="lazy" src="/images/blogImg/MDColorBalance1_ExcludeArea.png"></p>
+<p><img loading="lazy" width="399" height="357" style="aspect-ratio: 399 / 357; max-width: min(100%, 88vh * 399 / 357)" src="/images/blogImg/MDColorBalance1_ExcludeArea.png"></p>
 <p>通过输入数据选择 <strong>位深</strong> 和 <strong>生成</strong> 方法：</p>
 <p><strong>Pixel type：</strong></p>
 <p>此参数用于选择输入栅格数据集的像素深度。像素深度非常重要，因为需要对所有 8 位以上的像素深度调整色彩掩膜和直方图值。</p>
@@ -205,7 +206,7 @@
 <p><strong>Gamma</strong></p>
 <p>当选择了标准差拉伸或最小值-最大值拉伸时，可以额外的设置Gamma值。可通过应用 Gamma 拉伸来控制图像的整体亮度。<br>如果 Gamma 系数设置得太低，中间色调将太暗；而如果 Gamma 系数设置得太高，中间色调又会太亮。Gamma 系数不仅会改变图像的亮度，还会改变红绿蓝之间的比率。</p>
 <p>如果对色彩校正的不满意，我们也可以移除效果，镶嵌数据集的右键菜单中，Remove – Color Balancing。</p>
-<p><img loading="lazy" src="/images/blogImg/MDColorBalance1_Remove.png"></p>
+<p><img loading="lazy" width="464" height="269" style="aspect-ratio: 464 / 269; max-width: min(100%, 88vh * 464 / 269)" src="/images/blogImg/MDColorBalance1_Remove.png"></p>
 </div>
   <footer class="post-footer" lang="en">
     
@@ -231,7 +232,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -278,8 +299,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/11/17/MDColorBalance1/","identifier":"2014/11/17/MDColorBalance1/","title":"镶嵌数据集工具小结（七）色彩平衡与接缝线 Ⅰ"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

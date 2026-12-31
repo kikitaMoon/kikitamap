@@ -62,14 +62,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/MDFunctionChain_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2014/12/04/MDFunctionChain/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -116,21 +110,21 @@
   
   <div class="post-body" itemprop="articleBody"><p><strong>镶嵌数据集中的函数</strong></p>
 <p>在下文中会提到的工具有这几个，先摆在这里，有个初步的记忆：</p>
-<p><img loading="lazy" src="/images/blogImg/MDFunctionChain_Toolset.png"></p>
+<p><img loading="lazy" width="289" height="118" style="aspect-ratio: 289 / 118; max-width: min(100%, 88vh * 289 / 118)" src="/images/blogImg/MDFunctionChain_Toolset.png"></p>
 <br>
 
 <p>这个主题中，一起来看一下镶嵌数据集的函数。</p>
 <p><strong>★</strong> 不过首先需要额外了解，在 ArcGIS 中，其实除了镶嵌数据集，普通的栅格数据集也可以使用函数，这并不仅仅是镶嵌数据集的特性。在 Image Analyst 窗口中，我们可以点击 fx 按钮给现有数据配置函数。</p>
 <p>例如，下面给DEM增加个临时的山影效果，而不需要在硬盘上去存储这个结果：</p>
-<p><img loading="lazy" src="/images/blogImg/MDFunctionChain_Hillshade.png"></p>
-<p><img loading="lazy" src="/images/blogImg/MDFunctionChain_ImageAnalysis.jpg"></p>
+<p><img loading="lazy" width="628" height="232" style="aspect-ratio: 628 / 232; max-width: min(100%, 88vh * 628 / 232)" srcset="/images/inline/27d5d15f042cd8181cd4.webp 400w, /images/blogImg/MDFunctionChain_Hillshade.png 628w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MDFunctionChain_Hillshade.png"></p>
+<p><img loading="lazy" width="796" height="712" style="aspect-ratio: 796 / 712; max-width: min(100%, 88vh * 796 / 712)" srcset="/images/inline/182f2bfbf9a66553ec15.webp 400w, /images/blogImg/MDFunctionChain_ImageAnalysis.jpg 796w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MDFunctionChain_ImageAnalysis.jpg"></p>
 <p>在栅格数据上使用函数后，我们就可以直接查看函数作用后的结果栅格图层。在镶嵌数据集中创建的函数可以存储在数据库中，并且可以根据自己的需求，给栅格数据指定多个依次进行的函数，下一步的函数会使用上一步的函数的结果作为输入，称之为 <strong>函数链</strong>（Function Chain），一环扣一环，很形象。</p><span id="more"></span>
 <p>给镶嵌数据集整体进行函数运算好处就是整体连续，如果我们每幅进行各自函数运算然后镶嵌，就会发现数据是不连续的片状。</p>
-<p><img loading="lazy" src="/images/blogImg/MDFunctionChain_Mosaic.png"></p>
+<p><img loading="lazy" width="490" height="155" style="aspect-ratio: 490 / 155; max-width: min(100%, 88vh * 490 / 155)" src="/images/blogImg/MDFunctionChain_Mosaic.png"></p>
 <p>我们在镶嵌数据集的属性窗口中可以看到 Function 选项卡，这就是配置函数链的主要的位置。</p>
-<p><img loading="lazy" src="/images/blogImg/MDFunctionChain_Function.png"></p>
+<p><img loading="lazy" width="529" height="199" style="aspect-ratio: 529 / 199; max-width: min(100%, 88vh * 529 / 199)" src="/images/blogImg/MDFunctionChain_Function.png"></p>
 <p>如果我们在建库的时候选择某种 产品定义（Product Defination），在镶嵌数据集内部镶嵌数据集项目的也会存在函数链。</p>
-<p><img loading="lazy" src="/images/blogImg/MDFunctionChain_Production.png"></p>
+<p><img loading="lazy" width="694" height="635" style="aspect-ratio: 694 / 635; max-width: min(100%, 88vh * 694 / 635)" src="/images/blogImg/MDFunctionChain_Production.png"></p>
 <p>ArcGIS 提供了很多可以用于栅格处理的函数，在 Web Help 文档中有每个函数的详细描述，这里我就不一一整理了。Web Help当工具书用，还是十分便利的，大家自可按需查询，点<a target="_blank" rel="noopener" href="http://resources.arcgis.com/zh-cn/help/main/10.2/index.html#//009t00000044000000"><strong>这里</strong></a>。</p>
 <br>
 
@@ -141,7 +135,7 @@
 <p>前面说过了，我们可以直接在镶嵌数据集上右键，Function 选项卡中增加、删除、修改函数链，我们也可以使用工具 <strong>Edit Raster Function</strong> 。</p>
 <p>如果没有特别的要使用 Model Builder或者脚本等调用这个工具，个人建议可以直接到属性中去修改，操作起来更方便直观。这个工具提供了 <strong>Insert、Replace、Remove</strong>三种修改选项，可以将 <strong>栅格函数模板文件(.rft.xml)</strong> 通过操作应用给镶嵌数据集，这种文件可以在** Function Template Editor **中保存获得。</p>
 <p>举个最简单的例子，前面用了山影函数，现在我需要换成地貌晕染函数，执行下这个工具，导入现有的函数模板替换掉即可。</p>
-<p><img loading="lazy" src="/images/blogImg/MDFunctionChain_ShadedRelief.png"></p>
+<p><img loading="lazy" width="768" height="302" style="aspect-ratio: 768 / 302; max-width: min(100%, 88vh * 768 / 302)" srcset="/images/inline/472cf933cf6e0081c59b.webp 400w, /images/blogImg/MDFunctionChain_ShadedRelief.png 768w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MDFunctionChain_ShadedRelief.png"></p>
 <p>接着第二个相关的工具&nbsp;<strong>Build Mosaic Dataset Item Cache</strong>，这个工具是把 “Cached Raster Function” 函数插入到每个栅格数据函数链的顶部，这样该函数就成为链中最后实现的函数。一般是涉及到运算量较大的处理过程时，这样做可以提高性能。</p>
 <p>在这个工具中，我们可以定义、生成缓存、指定缓存的存储位置。默认情况下，会在镶嵌数据集所处位置旁的文件夹中生成和存储缓存。此文件夹的名称与地理数据库的名称相同，但扩展名为 .cache。但是，如果镶嵌数据集创建于 ArcSDE 地理数据库，则将在该地理数据库中创建缓存。</p>
 <p>如果我们想得到函数链处理之后镶嵌数据集中的各个栅格数据，就可以使用工具 <strong>Export Mosaic Dataset Items</strong>。</p>
@@ -170,7 +164,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -217,8 +231,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/12/04/MDFunctionChain/","identifier":"2014/12/04/MDFunctionChain/","title":"镶嵌数据集工具小结（十）函数链"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

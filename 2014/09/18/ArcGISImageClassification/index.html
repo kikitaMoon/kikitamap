@@ -61,14 +61,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/ArcGISImageClassification_Training.png">
   <link rel="canonical" href="https://kikitamap.com/2014/09/18/ArcGISImageClassification/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -113,7 +107,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%9B%91%E7%9D%A3%E5%88%86%E7%B1%BB"><span class="nav-text">监督分类</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%9D%9E%E7%9B%91%E7%9D%A3%E5%88%86%E7%B1%BB"><span class="nav-text">非监督分类</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%9B%91%E7%9D%A3%E5%88%86%E7%B1%BB"><span class="nav-text">监督分类</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%9D%9E%E7%9B%91%E7%9D%A3%E5%88%86%E7%B1%BB"><span class="nav-text">非监督分类</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>影像分类的目的就为了将图像中的像元划分成不同的类别，过程就是根据像元在不同波段的波普亮度、空间结构特征或者其他信息，按照某种规则或算法实现分类。遥感图像分类处理就是是为了提取遥感图像中的目标信息，遥感图像分类主要用于地物类别的区分。</p>
 <p>影像分类分为监督分类和非监督分类，很多遥感书籍中都有这两种分类方法的比较。这里我结合ArcGIS软件简单整理一下：</p>
@@ -122,23 +123,23 @@
 
 <h1 id="监督分类"><a href="#监督分类" class="headerlink" title="监督分类"></a><strong>监督分类</strong></h1><p>监督分类是使用被确认类别的样本像元去识别其他未知类别像元的过程。其中这些已被确认类别的像元就是训练样本。也就是说，在监督分类中，必须事先提取出代表总体特征的训练数据以及事先知道影像中有几种类别。这样就可以学习这些样本类别的先验知识，然后对整体数据进行分类。</p>
 <p>在 ArcGIS 中，首先使用 Image Classification 工具条中的训练样本管理器，创建训练样本。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISImageClassification_Training.png"></p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISImageClassification_Samples.png"></p>
+<p><img loading="lazy" width="435" height="208" style="aspect-ratio: 435 / 208; max-width: min(100%, 88vh * 435 / 208)" src="/images/blogImg/ArcGISImageClassification_Training.png"></p>
+<p><img loading="lazy" width="455" height="310" style="aspect-ratio: 455 / 310; max-width: min(100%, 88vh * 455 / 310)" srcset="/images/inline/368a148c86c074c685ac.webp 400w, /images/blogImg/ArcGISImageClassification_Samples.png 455w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ArcGISImageClassification_Samples.png"></p>
 <p>在创建样本之后，我们可以评估训练样本，使用直方图、散点图、统计数据。</p>
 <p><strong>（1）直方图</strong></p><span id="more"></span>
 <p>打开直方图，每个波段对应一个直方图。不同类的直方图不应重叠。如果发生重叠，则需要删除或合并其中一些类。</p>
 <p>直方图按钮仅用于整型影像，不适用于浮点型。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISImageClassification_Histogram.png"></p>
+<p><img loading="lazy" width="438" height="300" style="aspect-ratio: 438 / 300; max-width: min(100%, 88vh * 438 / 300)" src="/images/blogImg/ArcGISImageClassification_Histogram.png"></p>
 <p><strong>（2）散点图</strong></p>
 <p>散点图是参加分类的影像数据的波段的两两组合，如果有N个波段，就有1 + 2 + … + (N – 1) 个散点图。</p>
 <p>对于所有波段组合，散点图和统计数据不应彼此重叠。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISImageClassification_Scatterplots.png"></p>
+<p><img loading="lazy" width="456" height="300" style="aspect-ratio: 456 / 300; max-width: min(100%, 88vh * 456 / 300)" src="/images/blogImg/ArcGISImageClassification_Scatterplots.png"></p>
 <p><strong>（3）统计数据</strong></p>
 <p>统计数据包括最小值、最大值、平均值、标准差和协方差矩阵。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISImageClassification_Statistics.png"></p>
+<p><img loading="lazy" width="492" height="343" style="aspect-ratio: 492 / 343; max-width: min(100%, 88vh * 492 / 343)" src="/images/blogImg/ArcGISImageClassification_Statistics.png"></p>
 <p>创建训练样本后，可以使用交互式监督分类工具，探索性的直接查看分类结果。这个工具不需要事先创建特征文件，工具后台使用的是最大似然法分类方法。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISImageClassification_interactive.png"></p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISImageClassification_Result.png"></p>
+<p><img loading="lazy" width="406" height="196" style="aspect-ratio: 406 / 196; max-width: min(100%, 88vh * 406 / 196)" src="/images/blogImg/ArcGISImageClassification_interactive.png"></p>
+<p><img loading="lazy" width="1010" height="569" style="aspect-ratio: 1010 / 569; max-width: min(100%, 88vh * 1010 / 569)" srcset="/images/inline/a1337d380d528db8c2f0.webp 400w, /images/inline/50ddbf0991f682538ed1.webp 680w, /images/blogImg/ArcGISImageClassification_Result.png 1010w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ArcGISImageClassification_Result.png"></p>
 <p>在ArcGIS 中，监督分类的主要GP工具是&nbsp;<strong>最大似然法分类工具（Maximum Likelihood Classification）</strong>。</p>
 <p>（1）需要使用&nbsp;<strong>特征文件（Signature File）</strong>，既可以是通过训练样本制作的，也可以是ISO聚类工具求取，*.gsg文件。</p>
 <p>（2）可以根据需要设置&nbsp;<strong>剔除分数（Reject Fraction&nbsp;）</strong>，例如0.01。这样表示，正确分类的几率不到 1% 的像元就会成为 NoData。</p>
@@ -178,7 +179,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -225,8 +246,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/09/18/ArcGISImageClassification/","identifier":"2014/09/18/ArcGISImageClassification/","title":"ArcGIS中的影像分类"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

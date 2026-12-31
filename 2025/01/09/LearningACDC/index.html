@@ -67,14 +67,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/LearningACDC_DigitalTwin.png">
   <link rel="canonical" href="https://kikitamap.com/2025/01/09/LearningACDC/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -119,7 +113,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#Why-Digital-Cousin%EF%BC%9F"><span class="nav-text">Why Digital Cousin？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ACDC-%E5%8F%8A-AI-%E6%8A%80%E6%9C%AF"><span class="nav-text">ACDC 及 AI 技术</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#1-%E6%8F%90%E5%8F%96"><span class="nav-text">1 提取</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2-%E5%8C%B9%E9%85%8D"><span class="nav-text">2 匹配</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#3-%E7%94%9F%E6%88%90"><span class="nav-text">3 生成</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E9%AA%8C%E4%B8%8E%E7%BB%93%E8%AE%BA"><span class="nav-text">实验与结论</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%AE%9E%E9%AA%8C"><span class="nav-text">实验</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-text">总结</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%82%E8%80%83"><span class="nav-text">参考</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#Why-Digital-Cousin%EF%BC%9F"><span class="nav-text">Why Digital Cousin？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ACDC-%E5%8F%8A-AI-%E6%8A%80%E6%9C%AF"><span class="nav-text">ACDC 及 AI 技术</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#1-%E6%8F%90%E5%8F%96"><span class="nav-text">1 提取</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2-%E5%8C%B9%E9%85%8D"><span class="nav-text">2 匹配</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#3-%E7%94%9F%E6%88%90"><span class="nav-text">3 生成</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E9%AA%8C%E4%B8%8E%E7%BB%93%E8%AE%BA"><span class="nav-text">实验与结论</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%AE%9E%E9%AA%8C"><span class="nav-text">实验</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-text">总结</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%82%E8%80%83"><span class="nav-text">参考</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>前端时间的学习分享契机，遇到了一个有意思主题 “数字表亲（Digital Cousin）”，把幻灯片整理记录一篇学习笔记。<br>论文的全名是<code>Automated Creation of Digital Cousins for Robust Policy Learning</code>，作者是斯坦福大学李飞飞带队的AI研究团队。论文结构清晰、简明扼要，我作为小白读者也可以学到很多知识。</p>
 <p>从我的阅读角度的三个循序渐进的脉络是：</p>
@@ -129,7 +130,7 @@
 <li>针对 Digital Cousin 的机器人策略训练的实验结果和结论</li>
 </ol>
 <h3 id="Why-Digital-Cousin？"><a href="#Why-Digital-Cousin？" class="headerlink" title="Why Digital Cousin？"></a>Why Digital Cousin？</h3><p>数字孪生&#x2F;Digital Twin是个现有概念， Digital Twin 是对真实世界中的物理对象、过程、关系或行为的虚拟表达。Digital Twin 追求的是 1：1 高度仿真还原。</p>
-<p><img loading="lazy" src="/images/blogImg/LearningACDC_DigitalTwin.png"></p>
+<p><img loading="lazy" width="796" height="797" style="aspect-ratio: 796 / 797; max-width: min(100%, 88vh * 796 / 797)" srcset="/images/inline/6e3211b613a9e252f504.webp 400w, /images/inline/1de859bdd9dc880f2a99.webp 680w, /images/blogImg/LearningACDC_DigitalTwin.png 796w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LearningACDC_DigitalTwin.png"></p>
 <p>聚焦到机器人策略学习这个行业，Digital Twin 的应用已经非常深入且普遍了，一些大型的工厂车间、仓储物流厂商已经在用 Digital Twin场景中训练自己的机器人了。</p>
 <p><strong>扩展阅读：</strong></p>
 <p>  举个例子，视频中是亚马逊的仓储物流管理车间，视频左侧是 Digital Twin 机器人策略训练的虚拟场景，右侧是现实世界场景。<br>  由 Digital Twin 仿真环境预训练的机器人手臂，可以在实际场景尽可能地完成各种工作。 可以用于提升流水线上的工作效率，和帮助改善人类员工的工作舒适度。</p>
@@ -141,11 +142,11 @@
 <p>  这两个例子的 Digital Twin 及机器人训练都是在 NVIDIA Ominiverse 云平台中进行训练的。通常这样的商业训练环境非常昂贵，而且由于训练场景精细单一，机器人往往是用来执行专业的单项任务。</p>
 <p>基于 Digital Twin 机器人策略训练的两大痛点：高昂的成本，无法支持跨域的泛化能力。研究团队提出了 Digital Cousin 的概念，并为其量身定制了一套自动化生产流程。 Digital Cousin 是对原始物理场景的一个近似虚拟，不苛求一模一样，但追求相似的 几何结构 和 近似的语义呈现。</p>
 <p>例如下图，Digital Cousin 复述了对原场景的抽象，一个三人布艺沙发，一个单人布艺沙发，前面一个方形小茶几；茶几上发了一个木质盒子和一个球。</p>
-<p><img loading="lazy" src="/images/blogImg/LearningACDC_1.png"></p>
+<p><img loading="lazy" width="3802" height="1112" style="aspect-ratio: 3802 / 1112; max-width: min(100%, 88vh * 3802 / 1112)" srcset="/images/inline/efe1b70eed379df071ee.webp 400w, /images/inline/2f9a7469d22c7868d27b.webp 680w, /images/inline/159d0b7ce9ee7cd60a8e.webp 1080w, /images/inline/13588c2246538b74018a.webp 1360w, /images/inline/c567c5bf3ab09241bfe5.webp 2040w, /images/blogImg/LearningACDC_1.png 3802w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LearningACDC_1.png"></p>
 <p>Digital Twin 可能只有一个正确答案，但是Digital Cousin 就会有无限多个解。 在具体的实验中， Digital Cousin的Candidates 会是通过近似程度定量打分的一个集合。</p>
-<p><img loading="lazy" src="/images/blogImg/LearningACDC_2.png"></p>
+<p><img loading="lazy" width="3916" height="1322" style="aspect-ratio: 3916 / 1322; max-width: min(100%, 88vh * 3916 / 1322)" srcset="/images/inline/d7e50fb8b2145a84e99c.webp 400w, /images/inline/da6cbd37b1896a3e234b.webp 680w, /images/inline/d506682e3582ff34a909.webp 1080w, /images/inline/3441b4224c440f94879c.webp 1360w, /images/inline/a5ecef65c639cfc63e8e.webp 2040w, /images/blogImg/LearningACDC_2.png 3916w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LearningACDC_2.png"></p>
 <h3 id="ACDC-及-AI-技术"><a href="#ACDC-及-AI-技术" class="headerlink" title="ACDC 及 AI 技术"></a>ACDC 及 AI 技术</h3><p>总体上分三步，就是将现实场景的中的一张RGB照片，第一步， 从照片中提取场景信息，第二步，在一个3D模型资源库中匹配符合筛选条件的3D模型，第三步，重组这些找到的单体模型创建数个 Digital Cousin 3D 场景出来。</p>
-<p><img loading="lazy" src="/images/blogImg/LearningACDC_3.png">
+<p><img loading="lazy" width="5162" height="2130" style="aspect-ratio: 5162 / 2130; max-width: min(100%, 88vh * 5162 / 2130)" srcset="/images/inline/c1a1a4b34467542c4c38.webp 400w, /images/inline/24f1948f8e730ece2f05.webp 680w, /images/inline/8ccb9464a9c79f8d6117.webp 1080w, /images/inline/d7d6a4be87415b987bef.webp 1360w, /images/inline/1080f8a1d090ce74a4a8.webp 2040w, /images/blogImg/LearningACDC_3.png 5162w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LearningACDC_3.png">
  </p>
 <h4 id="1-提取"><a href="#1-提取" class="headerlink" title="1 提取"></a>1 提取</h4><p>第一步提取信息，主要为了获取 分割后的场景中对象掩码图片和相关的文本标注，以及深度信息。</p>
 <p>首先将现实场景的照片交给 GPT，结合作者设计的 Prompt 对照片中的部分进行自动标注和文字描述。只有GPT返回的文字描述还远远不够，还需要对图片进一步的加工，对图片进行分割和对象提取，得到图中各个对象的掩码图片。这里使用了 <a target="_blank" rel="noopener" href="https://github.com/IDEA-Research/Grounded-SAM-2">Grounded SAM v2</a> 这个开源AI图像处理框架，它包含了多个图像处理模型，如 Grounding DINO 和 Segment Anything Model 2。这个框架可以基于文字提示词，对图片，甚至可以对视频中的对象进行识别、自动标注、分割和追踪。GPT 的第二轮工作是将Grounded SAM 2 输出的掩码图片和它对应的标签做筛选同步，得到准确的文字描述和单一对象掩码图片。</p>
@@ -153,7 +154,7 @@
 <h4 id="2-匹配"><a href="#2-匹配" class="headerlink" title="2 匹配"></a>2 匹配</h4><p>拿到提取的对象掩码图片和文字描述，就可以到一个现有的 3D模型资源库中去按图索骥。研究团队用了斯坦福大学的 BEHAVIOR-1K 这个3D模型数据集，但实际论文指出ACDC的工作流不限于使用这一个数据集。</p>
 <p>匹配过程主要分两大步， 定性分类和定量筛选：<br>在第一步定性分类过程中使用了 Open AI 的 开源模型 <a target="_blank" rel="noopener" href="https://openai.com/index/clip/">CLIP</a>（Contrastive Language-Image Pretraining）； CLIP 是一个基于大量文字标注图片的预训练模型，它是建立了文字和图片连接的优秀模型。文字标签和对象掩码图片交给CLIP ，输出一波相匹配的模型快照，得到符合类别的3D模型集合。<br>下一步是定量筛选， 再介绍一个图像处理模型，DINO v2 (Distillation with No Labels) 是 Facebook&#x2F;Meta 发布的开源模型，它的特色在自监督训练的图片识别模型，不依赖文字标注。<br>例如筛选单人沙发，可以从图片的近似测量指标方面将最匹配的模型过滤出来。 DINO V2 对图片中模型的朝向也可以感知，因此还可以继续在多个选项中选出方向最优的模型。<br><a target="_blank" rel="noopener" href="https://github.com/facebookresearch/dinov2">DINO v2</a>，除了相似图片对象检索，图像分割等基本功能，它还能实现很多不可思议的工作，例如 Sparse Matching&#x2F;稀疏匹配，深度估算等等。 </p>
 <h4 id="3-生成"><a href="#3-生成" class="headerlink" title="3 生成"></a>3 生成</h4><p>最后一步  结合提取过程生成的 深度估算数据点云，和层层筛选得到的 单个 3D模型， 进行 Digital Cousin 场景的生成。<br>主要实现方法是，将3D模型的中心放置到 点云中对象的几何中心，再去缩放模型比例。并根据模型在照片中和墙壁和地面的邻接关系进行3D模型的摆放。 </p>
-<p><img loading="lazy" src="/images/blogImg/LearningACDC_4.png"></p>
+<p><img loading="lazy" width="3893" height="2112" style="aspect-ratio: 3893 / 2112; max-width: min(100%, 88vh * 3893 / 2112)" srcset="/images/inline/96363e7cbb73f9a23b41.webp 400w, /images/inline/7346dbec375917ee308e.webp 680w, /images/inline/e53105c6662b9f7371dd.webp 1080w, /images/inline/d141e65870c39b3c4896.webp 1360w, /images/inline/46651dda21f692d04c26.webp 2040w, /images/blogImg/LearningACDC_4.png 3893w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LearningACDC_4.png"></p>
 <p>最终，在技术上实现了从单张照片到多个 Digital Cousin 场景的自动化生成。</p>
 <h3 id="实验与结论"><a href="#实验与结论" class="headerlink" title="实验与结论"></a>实验与结论</h3><p>Digital Cousin 场景的生成的性能和质量是否满足机器人策略学习的要求？ 这是需要严格实验检验的，这部分不是 ACDC 生产工艺的内容，但是对这套生产工艺的证明至关重要。 研究团队也做了较大篇幅的实验和测试。</p>
 <p>我们简单看一下，主要围绕这4个关键问题进行实验和采集结果。</p>
@@ -166,10 +167,10 @@
 <h4 id="实验"><a href="#实验" class="headerlink" title="实验"></a>实验</h4><p>针对每个问题都有专项的试验来检验：</p>
 <ul>
 <li><p>第一项实验 Real to Sim 从现实到虚拟，从一张照片得到多个Digital Cousin 场景，这个实验结果直观上可见语义和空间细节都还原的很好，并且生成过程有多项测量参数可以支持评估。回答第一个问题。</p>
-<p><img loading="lazy" src="/images/blogImg/LearningACDC_5.png"></p>
+<p><img loading="lazy" width="4660" height="2021" style="aspect-ratio: 4660 / 2021; max-width: min(100%, 88vh * 4660 / 2021)" srcset="/images/inline/8175f67f03aaea7a7d21.webp 400w, /images/inline/287c19ff385817b204fc.webp 680w, /images/inline/924f3152741900f4f2bc.webp 1080w, /images/inline/873d651672cabd9c1926.webp 1360w, /images/inline/9c8acfa921ddc15b3113.webp 2040w, /images/blogImg/LearningACDC_5.png 4660w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LearningACDC_5.png"></p>
 </li>
 <li><p>第二项实验 Sim to Sim 从虚拟到虚拟，用于回答第2和3问题。 也就是对比在相同初始条件下，Digital Cousin 训练的策略是否比 Digital Twin 相匹配？ 并且进一步对比域外分布情况下，Digital Cousin是不是可以更稳健而胜出？<br>这里有三个现实任务，开柜门，开抽屉，放碗。 横轴是 DINO EmbeddingDistance 表示场景间的差异， 实验目的是测量随着差异的增加，机器人策略的成功比率。通过图表明显可以看到，靠右侧差异较大的场景中，通过Digital Cousin 训练的策略更加稳健，成功率更高。<br>实验中的具体任务结果动图， 柜子形状或比例发生变化的时候，Digital Twin 训练的策略的机械手臂无法打开柜门或抽屉。</p>
-<p><img loading="lazy" src="/images/blogImg/LearningACDC_6.png"></p>
+<p><img loading="lazy" width="4221" height="1880" style="aspect-ratio: 4221 / 1880; max-width: min(100%, 88vh * 4221 / 1880)" srcset="/images/inline/e4252415ed01ea9aaade.webp 400w, /images/inline/c5bf02233e0e91659b5a.webp 680w, /images/inline/7c51b3982370a8e7b59e.webp 1080w, /images/inline/0567aad23e6984ad9ebc.webp 1360w, /images/inline/d10b31d785952daf18ef.webp 2040w, /images/blogImg/LearningACDC_6.png 4221w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LearningACDC_6.png"></p>
 </li>
 <li><p>第三项实验，用于回答第四个问题  基于 Digital Cousin 训练的策略是否能够实现零样本模拟到现实的策略迁移？<br>这个问题至关重要，是理论走向现实的重要检验。 研究团队使用一个真实的 宜家衣柜和它的Digital Twin，生产了一系列 Digtial Cousin 场景，再基础之上分别进行策略训练。 然后让真实的机械手臂去打开现实世界的柜门，Cousin获得了优异的成绩。 </p>
 <video autoplay muted loop controls>
@@ -216,7 +217,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -263,8 +284,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2025/01/09/LearningACDC/","identifier":"2025/01/09/LearningACDC/","title":"自动化创建 Digital Cousin（ACDC）笔记"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

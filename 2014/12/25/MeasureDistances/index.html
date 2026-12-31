@@ -59,14 +59,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/MeasureDistances_EucDis.png">
   <link rel="canonical" href="https://kikitamap.com/2014/12/25/MeasureDistances/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -111,16 +105,23 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E6%AC%A7%E5%BC%8F%E8%B7%9D%E7%A6%BB%EF%BC%88Euclidean-Distance%EF%BC%89"><span class="nav-text">1. 欧式距离（Euclidean Distance）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%9B%BC%E5%93%88%E9%A1%BF%E8%B7%9D%E7%A6%BB%EF%BC%88Manhattan-Distance%EF%BC%89"><span class="nav-text">2. 曼哈顿距离（Manhattan Distance）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E5%88%87%E6%AF%94%E9%9B%AA%E5%A4%AB%E8%B7%9D%E7%A6%BB%EF%BC%88Chebyshev-distance%EF%BC%89"><span class="nav-text">3. 切比雪夫距离（Chebyshev distance）</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E6%AC%A7%E5%BC%8F%E8%B7%9D%E7%A6%BB%EF%BC%88Euclidean-Distance%EF%BC%89"><span class="nav-text">1. 欧式距离（Euclidean Distance）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%9B%BC%E5%93%88%E9%A1%BF%E8%B7%9D%E7%A6%BB%EF%BC%88Manhattan-Distance%EF%BC%89"><span class="nav-text">2. 曼哈顿距离（Manhattan Distance）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E5%88%87%E6%AF%94%E9%9B%AA%E5%A4%AB%E8%B7%9D%E7%A6%BB%EF%BC%88Chebyshev-distance%EF%BC%89"><span class="nav-text">3. 切比雪夫距离（Chebyshev distance）</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>在看空间统计相关的文档资料的时候，看到了几个有关距离丈量方法的术语词汇，诸如：欧式距离、曼哈顿距离、切比雪夫距离…… 老外习惯于使用名字来命名算法，可是对于门外汉们，是一种困惑，今天就整理下，一起温故知新。 </p>
 <br>
 
 <h2 id="1-欧式距离（Euclidean-Distance）"><a href="#1-欧式距离（Euclidean-Distance）" class="headerlink" title="1. 欧式距离（Euclidean Distance）"></a><strong>1. 欧式距离（Euclidean Distance）</strong></h2><p>欧式距离是我们在直角坐标系中最常用的距离量算方法，例如小时候学的“两点之间的最短距离是连接两点的直线距离。”这就是典型的欧式距离量算方法。 </p>
 <p>通常这这个距离的获取是基于我们熟悉的“勾股定理”，解算三角形斜边得到的。 </p>
-<p><img loading="lazy" src="/images/blogImg/MeasureDistances_EucDis.png"> </p>
-<p><img loading="lazy" src="/images/blogImg/MeasureDistances_EucDis2.png"></p>
-<p><img loading="lazy" src="/images/blogImg/MeasureDistances_Formula.png"> </p>
+<p><img loading="lazy" width="530" height="424" style="aspect-ratio: 530 / 424; max-width: min(100%, 88vh * 530 / 424)" srcset="/images/inline/5cbabe8ce202928e3bf4.webp 400w, /images/blogImg/MeasureDistances_EucDis.png 530w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MeasureDistances_EucDis.png"> </p>
+<p><img loading="lazy" width="416" height="378" style="aspect-ratio: 416 / 378; max-width: min(100%, 88vh * 416 / 378)" src="/images/blogImg/MeasureDistances_EucDis2.png"></p>
+<p><img loading="lazy" width="558" height="86" style="aspect-ratio: 558 / 86; max-width: min(100%, 88vh * 558 / 86)" src="/images/blogImg/MeasureDistances_Formula.png"> </p>
 <p>看看维基百科：<a target="_blank" rel="noopener" href="http://en.wikipedia.org/wiki/Euclidean_distance">http://en.wikipedia.org/wiki/Euclidean_distance</a></p>
 <br><span id="more"></span>
 
@@ -133,7 +134,7 @@
 <p>图中绿色的线为欧式距离的丈量长度，红色的线即为曼哈顿距离长度，蓝色和黄色的线是这两点间曼哈顿距离的等价长度。 </p>
 <p>想想我们下象棋的时候，车炮兵之类的，是不是要走曼哈顿距离？ </p>
 <p>如果不会下象棋，没关系，看下面的例子： </p>
-<p><img loading="lazy" src="/images/blogImg/MeasureDistances_ManhattanMap.png"></p>
+<p><img loading="lazy" width="400" height="400" style="aspect-ratio: 400 / 400; max-width: min(100%, 88vh * 400 / 400)" src="/images/blogImg/MeasureDistances_ManhattanMap.png"></p>
 <p>   在美国道路会像这样是很多的规则的网格状，从A到B通常无法去沿直线行走，而是会避开建筑物，走几个街区到达。    </p>
 <p>图中蓝色的线即为曼哈顿距离的典型应用场景。 </p>
 <p><em>看看维基百科：<a target="_blank" rel="noopener" href="http://en.wikipedia.org/wiki/Taxicab_geometry">http://en.wikipedia.org/wiki/Taxicab_geometry</a></em> </p>
@@ -172,7 +173,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -219,8 +240,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/12/25/MeasureDistances/","identifier":"2014/12/25/MeasureDistances/","title":"我们可能会遇到的距离量算方法"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

@@ -56,14 +56,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/ArcGISDesktopVSExcel_Excel.jpg">
   <link rel="canonical" href="https://kikitamap.com/2014/02/11/ArcGISDesktopVSExcel/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -108,12 +102,19 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#ArcGIS-Desktop-%E4%B8%AD%E8%AE%BF%E9%97%AE-Excel-%E6%95%B0%E6%8D%AE"><span class="nav-text">ArcGIS Desktop 中访问 Excel 数据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%B9%E4%BA%8EArcGIS-Desktop-%E5%AF%B9-office-%E7%89%88%E6%9C%AC%E7%9A%84%E6%94%AF%E6%8C%81%E6%83%85%E5%86%B5"><span class="nav-text">对于ArcGIS Desktop 对 office 版本的支持情况</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ArcGIS%E8%AE%BF%E9%97%AEExcel%E8%A1%A8%E6%97%B6%EF%BC%8C%E5%AD%97%E6%AE%B5%E7%B1%BB%E5%9E%8B%E7%9A%84%E7%A1%AE%E5%AE%9A"><span class="nav-text">ArcGIS访问Excel表时，字段类型的确定</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%B6%E4%BB%96%E9%97%AE%E9%A2%98"><span class="nav-text">其他问题</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#ArcGIS-Desktop-%E4%B8%AD%E8%AE%BF%E9%97%AE-Excel-%E6%95%B0%E6%8D%AE"><span class="nav-text">ArcGIS Desktop 中访问 Excel 数据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%B9%E4%BA%8EArcGIS-Desktop-%E5%AF%B9-office-%E7%89%88%E6%9C%AC%E7%9A%84%E6%94%AF%E6%8C%81%E6%83%85%E5%86%B5"><span class="nav-text">对于ArcGIS Desktop 对 office 版本的支持情况</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ArcGIS%E8%AE%BF%E9%97%AEExcel%E8%A1%A8%E6%97%B6%EF%BC%8C%E5%AD%97%E6%AE%B5%E7%B1%BB%E5%9E%8B%E7%9A%84%E7%A1%AE%E5%AE%9A"><span class="nav-text">ArcGIS访问Excel表时，字段类型的确定</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%B6%E4%BB%96%E9%97%AE%E9%A2%98"><span class="nav-text">其他问题</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>微软 OFFICE 产品中，Excel是很强大，并且平民化的表格制作工具。ArcGIS 用户会经常需要在两种软件中做交互，今天就来说一说&nbsp;ArcGIS Desktop 与 Excel。</p>
 <h2 id="ArcGIS-Desktop-中访问-Excel-数据"><a href="#ArcGIS-Desktop-中访问-Excel-数据" class="headerlink" title="ArcGIS Desktop 中访问 Excel 数据"></a>ArcGIS Desktop 中访问 Excel 数据</h2><p>Excel 表可直接在 ArcGIS 中打开，使用方法与其他表格数据源类似。例如，可以向 ArcMap 中添加这种表、在 ArcCatalog 中预览这种表，并可将这种表作为地理处理工具的输入数据。</p>
 <p>通过 ArcGIS 进行访问Excel表时，每个工作表在 ArcGIS 中都是一个单独的表，名称末尾带有美元符号 $ 标识，但是这个$并不是表名的一部分。如果工作表的表名中包含空格，那表名称周围会括有单引号。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISDesktopVSExcel_Excel.jpg"></p>
+<p><img loading="lazy" width="260" height="148" style="aspect-ratio: 260 / 148; max-width: min(100%, 88vh * 260 / 148)" src="/images/blogImg/ArcGISDesktopVSExcel_Excel.jpg"></p>
 <h2 id="对于ArcGIS-Desktop-对-office-版本的支持情况"><a href="#对于ArcGIS-Desktop-对-office-版本的支持情况" class="headerlink" title="对于ArcGIS Desktop 对 office 版本的支持情况"></a>对于ArcGIS Desktop 对 office 版本的支持情况</h2><p>ArcGIS 支持 ：</p>
 <ul>
 <li>Excel 2003 以及更早版本的 .xls 文件；</li>
@@ -123,7 +124,7 @@
 <p>*.xls 文件可以直接在ArcGIS中以只读的形式打开，例如直接在ArcMap中添加数据、在ArcMap中添加XY数据显示为点、在ArcCatalog中进行查看等等。</p><span id="more"></span>
 <p>而 *.xlsx 文件打开时，需要有一个数据驱动。如果我们遇到这个错误：“ <strong>Failed to connect to ddatabase. An underlying database error occured. 没有注册类</strong>”，那就是缺少驱动的结果。</p>
 <p>一般如果我们安装了 MS Office 2010 或者 2013，或者根本就没有安装 Office，这个错误必然会遇到了。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISDesktopVSExcel_Error.jpg"></p>
+<p><img loading="lazy" width="590" height="417" style="aspect-ratio: 590 / 417; max-width: min(100%, 88vh * 590 / 417)" srcset="/images/inline/08f844d05a0e478f950e.webp 400w, /images/blogImg/ArcGISDesktopVSExcel_Error.jpg 590w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ArcGISDesktopVSExcel_Error.jpg"></p>
 <br>
 
 <p>需要安装 &nbsp;2007 Office System 驱动程序（AccessDatabaseEngine.exe），下载英文版点<a target="_blank" rel="noopener" href="http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&amp;id=23734">这里</a>，中文版点<a target="_blank" rel="noopener" href="http://www.microsoft.com/zh-cn/download/details.aspx?id=23734">这里</a>，这个包的官方说明如下：</p>
@@ -165,7 +166,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -212,8 +233,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/02/11/ArcGISDesktopVSExcel/","identifier":"2014/02/11/ArcGISDesktopVSExcel/","title":"ArcGIS Desktop 与 Excel"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

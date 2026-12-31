@@ -62,14 +62,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/RegressionAnalysis_Relations.png">
   <link rel="canonical" href="https://kikitamap.com/2015/03/20/RegressionAnalysis/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -138,7 +132,7 @@
 <p>总之，通过回归分析，我们可以对空间关系进行建模、检查和探究；回归分析还可帮助我们解释所观测到的空间模式背后的诸多因素。</p>
 <p>在所有的回归方法中，OLS 最为著名。而且，它也是所有空间回归分析的正确起点。它可以尝试了解或预测（早逝&#x2F;降雨）的变量或过程提供一个全局模型；而且，它可创建一个回归方程来表示该过程。地理加权回归 (GWR) 是若干空间回归方法中的一种，被越来越多地用于地理及其他学科。通过对数据集中的各要素拟合回归方程，GWR 为您要尝试了解&#x2F;预测的变量或过程提供了一个局部模型。若使用得当，这些方法可提供强大且可靠的统计数据，以对线性关系进行检查和估计。</p>
 <p>例如如下是两个变量之间存在正、负关系以及无关系的情况：</p><span id="more"></span>
-<p><img loading="lazy" src="/images/blogImg/RegressionAnalysis_Relations.png"></p>
+<p><img loading="lazy" width="599" height="184" style="aspect-ratio: 599 / 184; max-width: min(100%, 88vh * 599 / 184)" srcset="/images/inline/84d2b16dec9fe259cb44.webp 400w, /images/blogImg/RegressionAnalysis_Relations.png 599w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RegressionAnalysis_Relations.png"></p>
 <br>
 <br>
 <br>
@@ -152,26 +146,26 @@
 <br>
 
 <p><strong>什么是因变量？</strong></p>
-<p><img loading="lazy" src="/images/blogImg/RegressionAnalysis_Dependent.png"></p>
+<p><img loading="lazy" width="712" height="141" style="aspect-ratio: 712 / 141; max-width: min(100%, 88vh * 712 / 141)" src="/images/blogImg/RegressionAnalysis_Dependent.png"></p>
 <p>等式的左边是 <strong>因变量（Dependent Variable）</strong> ，记为 <strong>Y</strong>，表示我们要研究或者预测的对象。通常我们会先给定一些已知的 Y 值，用于构建回归方程，这些已知的 Y 值称为 <strong>观测值</strong>。</p>
 <br>
 <br>
 
 <p><strong>什么是解释变量？</strong></p>
-<p><img loading="lazy" src="/images/blogImg/RegressionAnalysis_Explanatory.png"></p>
+<p><img loading="lazy" width="690" height="133" style="aspect-ratio: 690 / 133; max-width: min(100%, 88vh * 690 / 133)" srcset="/images/inline/82f476976b0f5bd564d4.webp 400w, /images/blogImg/RegressionAnalysis_Explanatory.png 690w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RegressionAnalysis_Explanatory.png"></p>
 <p>等式的右边的 X ，称为 <strong>自变量</strong> 或 <strong>解释变量（Explanatory Variables）</strong>。因变量是解释变量的函数。到这里，可能有的同学就晕了。<br>同样，举个栗子。我们想研究人们肥胖的诸多原因，想找到肥胖与收入、健康食品摄入、教育水平等等因素是否有关联。在这个例子中，肥胖就是因变量（Y），收入、健康食品摄入、教育水平等这些因素即为解释变量（X）。</p>
 <br>
 <br>
 
 <p><strong>还有重要的回归系数呢！</strong></p>
-<p><img loading="lazy" src="/images/blogImg/RegressionAnalysis_Coefficient.png"></p>
+<p><img loading="lazy" width="692" height="134" style="aspect-ratio: 692 / 134; max-width: min(100%, 88vh * 692 / 134)" srcset="/images/inline/667f33f1d10e4eeb19a8.webp 400w, /images/blogImg/RegressionAnalysis_Coefficient.png 692w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RegressionAnalysis_Coefficient.png"></p>
 <p>在方程中，我们还发现有些 β 值，称为 <strong>回归系数（Coefficient）</strong> 。表示解释变量与因变量之间的关系强度和类型，每个解释变量都有一个对应的回归系数。当关系为正时，关联系数的符号也为正。当关系为负时，关联系数的符号也为负。如果关系很强，则系数也相对较大。如果关系较弱，则关联系数接近于零。</p>
-<p>其中，<img loading="lazy" src="/images/blogImg/RegressionAnalysis_Intercept.png"> 为回归<strong>截距</strong>(Intercept)。 它表示所有自变量（解释变量）均为零时因变量的预期值。</p>
+<p>其中，<img loading="lazy" width="33" height="43" style="aspect-ratio: 33 / 43; max-width: min(100%, 88vh * 33 / 43)" src="/images/blogImg/RegressionAnalysis_Intercept.png"> 为回归<strong>截距</strong>(Intercept)。 它表示所有自变量（解释变量）均为零时因变量的预期值。</p>
 <br>
 <br>
 
 <p><strong>绝对不能忘记的残差！</strong></p>
-<p><img loading="lazy" src="/images/blogImg/RegressionAnalysis_Residual.png"></p>
+<p><img loading="lazy" width="689" height="128" style="aspect-ratio: 689 / 128; max-width: min(100%, 88vh * 689 / 128)" src="/images/blogImg/RegressionAnalysis_Residual.png"></p>
 <p> ε称为 <strong>残差（Residual）</strong>或 <strong>随机误差项</strong>，是因变量不能解释的部分。回归工具可以构造出能够对那些已知的 y 值作出最佳预测的方程。不过，预测值很少会和观测值完全匹配。y 的观测值与预测值之差称为残差。回归方程中的残差可用于确定模型的拟合程度。残差较大表明模型拟合效果较差。</p>
 <br>
 <br>
@@ -206,7 +200,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -253,8 +267,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/03/20/RegressionAnalysis/","identifier":"2015/03/20/RegressionAnalysis/","title":"空间统计（四）回归分析探索"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

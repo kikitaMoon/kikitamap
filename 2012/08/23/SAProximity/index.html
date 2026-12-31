@@ -63,14 +63,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/SAProximity_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2012/08/23/SAProximity/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -115,10 +109,17 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E5%9D%97%E7%BB%9F%E8%AE%A1%EF%BC%88Block-Statistics%EF%BC%89"><span class="nav-text">1. 块统计（Block Statistics）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E6%BB%A4%E6%B3%A2%E5%99%A8%EF%BC%88Filter%EF%BC%89"><span class="nav-text">2. 滤波器（Filter）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E7%84%A6%E7%82%B9%E6%B5%81%EF%BC%88Focal-Flow%EF%BC%89"><span class="nav-text">3. 焦点流（Focal Flow）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-%E7%84%A6%E7%82%B9%E7%BB%9F%E8%AE%A1%EF%BC%88Focal-Statistics%EF%BC%89"><span class="nav-text">4. 焦点统计（Focal Statistics）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-%E7%BA%BF%E7%BB%9F%E8%AE%A1"><span class="nav-text">5. 线统计</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#6-%E7%82%B9%E7%BB%9F%E8%AE%A1"><span class="nav-text">6. 点统计</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E5%9D%97%E7%BB%9F%E8%AE%A1%EF%BC%88Block-Statistics%EF%BC%89"><span class="nav-text">1. 块统计（Block Statistics）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E6%BB%A4%E6%B3%A2%E5%99%A8%EF%BC%88Filter%EF%BC%89"><span class="nav-text">2. 滤波器（Filter）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E7%84%A6%E7%82%B9%E6%B5%81%EF%BC%88Focal-Flow%EF%BC%89"><span class="nav-text">3. 焦点流（Focal Flow）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-%E7%84%A6%E7%82%B9%E7%BB%9F%E8%AE%A1%EF%BC%88Focal-Statistics%EF%BC%89"><span class="nav-text">4. 焦点统计（Focal Statistics）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-%E7%BA%BF%E7%BB%9F%E8%AE%A1"><span class="nav-text">5. 线统计</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#6-%E7%82%B9%E7%BB%9F%E8%AE%A1"><span class="nav-text">6. 点统计</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>ArcGIS 的空间分析扩展中，提供了这样一组邻域分析工具：</p>
-<p><img loading="lazy" src="/images/blogImg/SAProximity_Toolset.png"></p>
+<p><img loading="lazy" width="181" height="142" style="aspect-ratio: 181 / 142; max-width: min(100%, 88vh * 181 / 142)" src="/images/blogImg/SAProximity_Toolset.png"></p>
 <br>
 
 <h1 id="1-块统计（Block-Statistics）"><a href="#1-块统计（Block-Statistics）" class="headerlink" title="1. 块统计（Block Statistics）"></a><strong>1. 块统计（Block Statistics）</strong></h1><p>分块统计，按照指定邻域类型计算区域统计值，输出区域为指定邻域类型的外接矩形。</p>
@@ -146,24 +147,24 @@
 <li><strong>VARIETY</strong>&#x2F;变异度（唯一值的数量）。</li>
 </ul><span id="more"></span>
 <p>例如，输入为圆形邻域，输出为外接矩形的像元范围：</p>
-<p><img loading="lazy" src="/images/blogImg/SAProximity_Radias.png"></p>
+<p><img loading="lazy" width="986" height="270" style="aspect-ratio: 986 / 270; max-width: min(100%, 88vh * 986 / 270)" srcset="/images/inline/0f3dea5efeffc229e52f.webp 400w, /images/inline/6e3d73f82f77e567e0e5.webp 680w, /images/blogImg/SAProximity_Radias.png 986w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SAProximity_Radias.png"></p>
 <h1 id="2-滤波器（Filter）"><a href="#2-滤波器（Filter）" class="headerlink" title="2. 滤波器（Filter）"></a><strong>2. 滤波器（Filter）</strong></h1><p>对栅格执行平滑（低通）滤波器或边缘增强（高通）滤波器。</p>
 <p>滤波器工具既可用于消除不必要的数据，也可用于增强数据中不明显的要素的显示。</p>
 <p>低通滤波（平滑边界）：</p>
-<p><img loading="lazy" src="/images/blogImg/SAProximity_Low.png">   </p>
+<p><img loading="lazy" width="1078" height="538" style="aspect-ratio: 1078 / 538; max-width: min(100%, 88vh * 1078 / 538)" srcset="/images/inline/12619bbbe305c0328638.webp 400w, /images/inline/60d014abffc6423961b3.webp 680w, /images/blogImg/SAProximity_Low.png 1078w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SAProximity_Low.png">   </p>
 <p>高通滤波（边缘增强）：</p>
-<p><img loading="lazy" src="/images/blogImg/SAProximity_High.png">   </p>
+<p><img loading="lazy" width="1168" height="558" style="aspect-ratio: 1168 / 558; max-width: min(100%, 88vh * 1168 / 558)" srcset="/images/inline/236d01c39501ad433e5f.webp 400w, /images/inline/b296b3da1285d722ea88.webp 680w, /images/blogImg/SAProximity_High.png 1168w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SAProximity_High.png">   </p>
 <h1 id="3-焦点流（Focal-Flow）"><a href="#3-焦点流（Focal-Flow）" class="headerlink" title="3. 焦点流（Focal Flow）"></a><strong>3. 焦点流（Focal Flow）</strong></h1><p>焦点流工具使用直接的 3 x 3 邻域来确定一个像元的八个相邻点中哪一个流向此像元。</p>
 <p>焦点流也可以是液体由高到低流动的方向，也可以是定义的任何移动（比如污染物向污染浓度较低的地方流入）。</p>
-<p><img loading="lazy" src="/images/blogImg/SAProximity_FocalFlow1.gif"></p>
+<p><img loading="lazy" width="475" height="144" style="aspect-ratio: 475 / 144; max-width: min(100%, 88vh * 475 / 144)" src="/images/blogImg/SAProximity_FocalFlow1.gif"></p>
 <p>举个例子，各个方向流向像元中心像元的值总和是最终值。</p>
-<p><img loading="lazy" src="/images/blogImg/SAProximity_FocalFlow2.gif"></p>
+<p><img loading="lazy" width="325" height="360" style="aspect-ratio: 325 / 360; max-width: min(100%, 88vh * 325 / 360)" src="/images/blogImg/SAProximity_FocalFlow2.gif"></p>
 <h1 id="4-焦点统计（Focal-Statistics）"><a href="#4-焦点统计（Focal-Statistics）" class="headerlink" title="4. 焦点统计（Focal Statistics）"></a><strong>4. 焦点统计（Focal Statistics）</strong></h1><p>为每个输入像元位置计算其周围指定邻域内的值的统计数据。</p>
 <p>统计类型与邻域形状与块统计是相同的，区别在于，块统计的输出是整个邻域的外接矩形范围，而焦点统计的输出，是邻域内的焦点栅格。如下图：</p>
-<p><img loading="lazy" src="/images/blogImg/SAProximity_FocalStatistics.png"></p>
+<p><img loading="lazy" width="1470" height="512" style="aspect-ratio: 1470 / 512; max-width: min(100%, 88vh * 1470 / 512)" srcset="/images/inline/26e357cb2696269e0532.webp 400w, /images/inline/8599078499e7be34ac38.webp 680w, /images/inline/97e6469d883a7b73406a.webp 1080w, /images/blogImg/SAProximity_FocalStatistics.png 1470w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SAProximity_FocalStatistics.png"></p>
 <h1 id="5-线统计"><a href="#5-线统计" class="headerlink" title="5. 线统计"></a><strong>5. 线统计</strong></h1><p>工具用于为每个输出栅格像元周围的圆形邻域内所有线的指定字段值计算统计量。</p>
 <p>可用的统计量类型有：均值、众数、最大值、中位数、最小值、少数、范围、标准差以及变异度。只有众数、少数和中位数统计量是根据线长度进行加权的。</p>
-<p><img loading="lazy" src="/images/blogImg/SAProximity_LineStatistics.png"></p>
+<p><img loading="lazy" width="848" height="418" style="aspect-ratio: 848 / 418; max-width: min(100%, 88vh * 848 / 418)" src="/images/blogImg/SAProximity_LineStatistics.png"></p>
 <p>还没有想到此工具的应用场景，以后有了再来追加。</p>
 <h1 id="6-点统计"><a href="#6-点统计" class="headerlink" title="6. 点统计"></a><strong>6. 点统计</strong></h1><p>该工具类似于焦点统计工具，不同之处在于它直接对点要素而非栅格进行操作。直接对要素进行操作的其中一个优点在于，即使点距离过近，在转换成栅格时点也不会丢失。</p>
 </div>
@@ -191,7 +192,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -238,8 +259,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/08/23/SAProximity/","identifier":"2012/08/23/SAProximity/","title":"空间分析之邻域分析"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

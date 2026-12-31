@@ -57,14 +57,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/ArcMapFeatureCache_Toolbar.gif">
   <link rel="canonical" href="https://kikitamap.com/2012/02/07/ArcMapFeatureCache/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -112,9 +106,9 @@
   <div class="post-body" itemprop="articleBody"><p><strong>一、介绍</strong></p>
 <p>使用地理数据库中存储的数据时，创建要素缓存可以加快ArcMap的执行速度。要素缓存可以将 ArcMap当前显示的要素临时存储到计算机的内存中。</p>
 <p>Arcmap 中有提供了 Feature Cache 的工具，如下：</p>
-<p><img loading="lazy" src="/images/blogImg/ArcMapFeatureCache_Toolbar.gif"></p>
+<p><img loading="lazy" width="176" height="50" style="aspect-ratio: 176 / 50; max-width: min(100%, 88vh * 176 / 50)" src="/images/blogImg/ArcMapFeatureCache_Toolbar.gif"></p>
 <p>各个工具的作用如下：</p>
-<p><img loading="lazy" src="/images/blogImg/ArcMapFeatureCache_Function.gif"></p>
+<p><img loading="lazy" width="197" height="265" style="aspect-ratio: 197 / 265; max-width: min(100%, 88vh * 197 / 265)" src="/images/blogImg/ArcMapFeatureCache_Function.gif"></p>
 <p>值得注意的是这两个工具：</p>
 <ul>
 <li>第一个，构建要素缓存工具是在当前地图范围内构建缓存。</li>
@@ -125,7 +119,7 @@
 <p>自动缓存通常适用于，不确定缓存边界时，或者需要缓存一系列的地图时。开启自动缓存时，会自动的去缓存超出当前已缓存范围的地图。由于自动缓存可能影响性能（占大量内存），因此应当设置自动缓存最小比例。只有当地图比例大于最小比例时，才自动创建要素缓存。</p><span id="more"></span>
 <p>使用上述工具条的，切换自动缓存按钮开启。</p>
 <p>或者在数据框属性中开启，如下图：</p>
-<p><img loading="lazy" src="/images/blogImg/ArcMapFeatureCache_Enable.gif"></p>
+<p><img loading="lazy" width="478" height="491" style="aspect-ratio: 478 / 491; max-width: min(100%, 88vh * 478 / 491)" src="/images/blogImg/ArcMapFeatureCache_Enable.gif"></p>
 <p><strong>三、性能提升</strong></p>
 <p>对于地理数据库数据，当数据源是 ArcSDE 地理数据库时，要素缓存的优势最为显著。</p>
 <p>使用文件或个人地理数据库的要素缓存能够获得微小的性能提升。</p>
@@ -156,7 +150,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -203,8 +217,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/02/07/ArcMapFeatureCache/","identifier":"2012/02/07/ArcMapFeatureCache/","title":"ArcMap的Feature Cache"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

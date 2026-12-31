@@ -71,14 +71,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/RasterNodata_Raw.png">
   <link rel="canonical" href="https://kikitamap.com/2016/02/02/RasterNodata/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -123,25 +117,32 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-1-%E6%A0%85%E6%A0%BC%E8%AE%A1%E7%AE%97%E5%99%A8"><span class="nav-text">Option 1  栅格计算器</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-2-%E5%BD%B1%E5%83%8F%E5%88%86%E6%9E%90%E7%AA%97%E5%8F%A3"><span class="nav-text">Option 2  影像分析窗口</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-3-%E9%95%B6%E5%B5%8C%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="nav-text">Option 3  镶嵌数据集</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-1-%E6%A0%85%E6%A0%BC%E8%AE%A1%E7%AE%97%E5%99%A8"><span class="nav-text">Option 1  栅格计算器</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-2-%E5%BD%B1%E5%83%8F%E5%88%86%E6%9E%90%E7%AA%97%E5%8F%A3"><span class="nav-text">Option 2  影像分析窗口</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Option-3-%E9%95%B6%E5%B5%8C%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="nav-text">Option 3  镶嵌数据集</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>在使用栅格数据时，黑边和白边问题比较困扰我们，╮(╯-╰)╭ ，丑丑地如下所示：</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Raw.png"></p>
+<p><img loading="lazy" width="569" height="232" style="aspect-ratio: 569 / 232; max-width: min(100%, 88vh * 569 / 232)" srcset="/images/inline/e476199ff27fe3146acd.webp 400w, /images/blogImg/RasterNodata_Raw.png 569w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RasterNodata_Raw.png"></p>
 <p>那如何处理这些问题呢？方法不是唯一的，我把 ArcMap 中最常用的几种方式列举一下，帮你给数据“化妆”，或者更确切的说是“整容”：</p>
 <br>
 
 <br>
 
 <h2 id="Option-1-栅格计算器"><a href="#Option-1-栅格计算器" class="headerlink" title="Option 1  栅格计算器"></a>Option 1  栅格计算器</h2><p>在去黑边之前最先需要了解的是黑边的像元值是什么？ 可以使用 Identify 工具查查看。  例如这份数据是 0。</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Identify.png"></p>
+<p><img loading="lazy" width="630" height="310" style="aspect-ratio: 630 / 310; max-width: min(100%, 88vh * 630 / 310)" srcset="/images/inline/486ede80c3668e90a7b9.webp 400w, /images/blogImg/RasterNodata_Identify.png 630w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RasterNodata_Identify.png"></p>
 <blockquote>
 <p>这时，你也许会想到设置图层背景值的色彩可以吧？</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Symbol.png"></p>
+<p><img loading="lazy" width="875" height="391" style="aspect-ratio: 875 / 391; max-width: min(100%, 88vh * 875 / 391)" srcset="/images/inline/d65a4b6d6a8ec9bdc49b.webp 400w, /images/inline/d221ce94fa9f4c95a725.webp 680w, /images/blogImg/RasterNodata_Symbol.png 875w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RasterNodata_Symbol.png"></p>
 <p>如果仅为了显示使用，是可以解决问题的，但传统意义上的去黑边，我们一般理解成栅格数据的处理，也就是从存储上修改特定值（本例中是 0）值为 Nodata。</p>
 </blockquote>
 <p>单波段数据处理起来常常相对容易些，最常用的工具就是 <strong>栅格计算器&#x2F;Raster Calculator</strong> 了。Raster Calculator 可以通过输入的Python语法的表达式，对当前数据框内的栅格图层进运算。它是个非常实用的栅格数据处理工具，如果你想 Dive In ，点 <a target="_blank" rel="noopener" href="http://desktop.arcgis.com/zh-cn/desktop/latest/tools/spatial-analyst-toolbox/how-raster-calculator-works.htm"><strong>这里</strong></a>了解 Raster Calculator 的工作原理。</p><span id="more"></span>
 <p>例如这个需求中仅需要一个简单表达式，使用到SetNull函数，如下所示：</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Calculator.png"></p>
+<p><img loading="lazy" width="467" height="327" style="aspect-ratio: 467 / 327; max-width: min(100%, 88vh * 467 / 327)" src="/images/blogImg/RasterNodata_Calculator.png"></p>
 <blockquote>
 <p> 其中，表达式是 <strong><code>SetNull(&quot;RasterLayer&quot;  ==  0 , &quot;RasterLayer&quot; )</code></strong></p>
 </blockquote>
@@ -152,25 +153,25 @@
 
 <h2 id="Option-2-影像分析窗口"><a href="#Option-2-影像分析窗口" class="headerlink" title="Option 2  影像分析窗口"></a>Option 2  影像分析窗口</h2><p>多波段数据同样会受到黑边的困扰，而且现实情况往往没有单波段数据那么理想，仅通过一个表达式就可以搞定。例如，我们常用的影像底图数据，通常有三个波段，通过包含RGB三个波段的一组值来表示像元值，例如 (0,255,129)。我一般会根据需要处理的数据量的多少给出不同的处理方法建议：</p>
 <p>同样第一步需要确认黑边值是什么？本例中是 (0,0,0)</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_IdentifyMultiBands.png"></p>
+<p><img loading="lazy" width="685" height="345" style="aspect-ratio: 685 / 345; max-width: min(100%, 88vh * 685 / 345)" srcset="/images/inline/14dffcc1d24ba47108f1.webp 400w, /images/blogImg/RasterNodata_IdentifyMultiBands.png 685w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RasterNodata_IdentifyMultiBands.png"></p>
 <br>
 
 <p>ArcMap的 Windows 菜单中有 Image Analysis 。在 Image Analysis 窗口中的 Processing 部分可以对当前数据框中的图层赋予函数或函数链，从而对栅格数据实时处理。</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Function1.png"></p>
+<p><img loading="lazy" width="224" height="346" style="aspect-ratio: 224 / 346; max-width: min(100%, 88vh * 224 / 346)" src="/images/blogImg/RasterNodata_Function1.png"></p>
 <p>在弹出的窗口中，在 fx行右键插入函数，例如这个需求中会使用到 Mask Function。</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Function2.png"></p>
+<p><img loading="lazy" width="531" height="389" style="aspect-ratio: 531 / 389; max-width: min(100%, 88vh * 531 / 389)" srcset="/images/inline/8df9338d05ab083501b5.webp 400w, /images/blogImg/RasterNodata_Function2.png 531w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RasterNodata_Function2.png"></p>
 <p>设置 Mask Function，(0,0,0) 组合是无效值。为什么选择 All 而不是 Any？ 这个答案很显见，同时都为0的像元值才是无效值，否则不是，例如（1，255，0）是有效的。或者说各个波段的0值是and关系，而不是or。</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Function3.png"></p>
+<p><img loading="lazy" width="507" height="587" style="aspect-ratio: 507 / 587; max-width: min(100%, 88vh * 507 / 587)" src="/images/blogImg/RasterNodata_Function3.png"></p>
 <p>这样带有函数的新栅格图层会自动加入 ArcMap 的 TOC，看起来万事大吉，然而这里需要说明下，这个图层需要Export到硬盘上的某个位置，它目前还是个临时数据，当layer被移除掉，这个结果就不复存在。</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_tempData.png"></p>
+<p><img loading="lazy" width="1295" height="514" style="aspect-ratio: 1295 / 514; max-width: min(100%, 88vh * 1295 / 514)" srcset="/images/inline/fa91976f2f17228a6b22.webp 400w, /images/inline/2778352c92cc112d11f0.webp 680w, /images/inline/369b72b67645458f67e1.webp 1080w, /images/blogImg/RasterNodata_tempData.png 1295w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RasterNodata_tempData.png"></p>
 <p>所以，最后重要的一步，导出数据。</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_ExportData.png"></p>
+<p><img loading="lazy" width="701" height="447" style="aspect-ratio: 701 / 447; max-width: min(100%, 88vh * 701 / 447)" srcset="/images/inline/fbd9c38075298888922b.webp 400w, /images/blogImg/RasterNodata_ExportData.png 701w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RasterNodata_ExportData.png"></p>
 <br>
 
 <p>(￣ˇ￣) <strong>这种方法，还适用于具有多种无效值的情况</strong>。例如，除了(0,0,0) 还包含 (255,255,255) ：</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_MultiInvalidData.png"></p>
+<p><img loading="lazy" width="294" height="225" style="aspect-ratio: 294 / 225; max-width: min(100%, 88vh * 294 / 225)" src="/images/blogImg/RasterNodata_MultiInvalidData.png"></p>
 <p>我们需要做的仅是继续增加栅格函数。在 Function Template Editor 中函数们顺序相接，像个环环相接的链条，所以称为 ”函数链&#x2F; Function Chain“，咦，好像跑题了。请继续看如何设置无效值：</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_MultiInvalidData2.png"></p>
+<p><img loading="lazy" width="492" height="172" style="aspect-ratio: 492 / 172; max-width: min(100%, 88vh * 492 / 172)" src="/images/blogImg/RasterNodata_MultiInvalidData2.png"></p>
 <p>这样就实现了去掉两组无效值。</p>
 <br>
 
@@ -182,13 +183,13 @@
 <blockquote>
 <p>在”之后“之前的预备动作，此文中不赘述，但是你可以看<a href="http://kikitamap.com/2014/10/14/MDCreateMD"><strong>这篇</strong></a>了解这些内容。</p>
 </blockquote>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Mosaic1.png"></p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Mosaic2.png"></p>
+<p><img loading="lazy" width="379" height="264" style="aspect-ratio: 379 / 264; max-width: min(100%, 88vh * 379 / 264)" src="/images/blogImg/RasterNodata_Mosaic1.png"></p>
+<p><img loading="lazy" width="408" height="287" style="aspect-ratio: 408 / 287; max-width: min(100%, 88vh * 408 / 287)" src="/images/blogImg/RasterNodata_Mosaic2.png"></p>
 <p>在镶嵌数据集中可以使用工具 Define Mosaic Dataset Nodata 工具，对数据的无效值进行定义。</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Mosaic3.png"></p>
+<p><img loading="lazy" width="343" height="458" style="aspect-ratio: 343 / 458; max-width: min(100%, 88vh * 343 / 458)" src="/images/blogImg/RasterNodata_Mosaic3.png"></p>
 <p>从而批量去除了无效值。</p>
 <p>镶嵌数据集本身也支持栅格函数，类似影像数据窗口中函数模板的设置，同样可以设置函数链来实现一些复杂的要求。</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Mosaic4.png"></p>
+<p><img loading="lazy" width="542" height="270" style="aspect-ratio: 542 / 270; max-width: min(100%, 88vh * 542 / 270)" src="/images/blogImg/RasterNodata_Mosaic4.png"></p>
 <p>有关镶嵌数据集函数，也可以参考<a href="http://kikitamap.com/2014/12/04/FunctionChain/">这篇</a>。</p>
 <br>
 
@@ -219,7 +220,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -266,8 +287,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2016/02/02/RasterNodata/","identifier":"2016/02/02/RasterNodata/","title":"为影像数据去除无效值"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

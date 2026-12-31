@@ -61,14 +61,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/DEMRendering_DEM.jpg">
   <link rel="canonical" href="https://kikitamap.com/2014/01/23/DEMRendering/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -114,19 +108,19 @@
 
   
   <div class="post-body" itemprop="articleBody"><p>首先要准备基础数据，一张DEM栅格图。</p>
-<p><img loading="lazy" src="/images/blogImg/DEMRendering_DEM.jpg"></p>
+<p><img loading="lazy" width="557" height="543" style="aspect-ratio: 557 / 543; max-width: min(100%, 88vh * 557 / 543)" src="/images/blogImg/DEMRendering_DEM.jpg"></p>
 <p>然后将掩膜水位以下的数据提取出来以备后用。这里我提取了高程1000以下的像元。</p>
-<p><img loading="lazy" src="/images/blogImg/DEMRendering_Extract.jpg"></p>
+<p><img loading="lazy" width="559" height="548" style="aspect-ratio: 559 / 548; max-width: min(100%, 88vh * 559 / 548)" src="/images/blogImg/DEMRendering_Extract.jpg"></p>
 <p>对这个图层设置分类渲染，并设置半透明：</p>
-<p><img loading="lazy" src="/images/blogImg/DEMRendering_Transparent.jpg"></p>
+<p><img loading="lazy" width="871" height="596" style="aspect-ratio: 871 / 596; max-width: min(100%, 88vh * 871 / 596)" srcset="/images/inline/7b09731d5a5a5ea07f00.webp 400w, /images/blogImg/DEMRendering_Transparent.jpg 871w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DEMRendering_Transparent.jpg"></p>
 <p>效果：</p>
-<p><img loading="lazy" src="/images/blogImg/DEMRendering_Effect.jpg"></p>
+<p><img loading="lazy" width="562" height="551" style="aspect-ratio: 562 / 551; max-width: min(100%, 88vh * 562 / 551)" src="/images/blogImg/DEMRendering_Effect.jpg"></p>
 <p>生成DEM山影图，使用空间分析工具箱中的 Hillshade</p>
-<p><img loading="lazy" src="/images/blogImg/DEMRendering_Hillshade.jpg"></p><span id="more"></span>
+<p><img loading="lazy" width="555" height="542" style="aspect-ratio: 555 / 542; max-width: min(100%, 88vh * 555 / 542)" src="/images/blogImg/DEMRendering_Hillshade.jpg"></p><span id="more"></span>
 <p>叠在一起就很漂亮了，可以表示，某个高度下水淹没的情况。</p>
-<p><img loading="lazy" src="/images/blogImg/DEMRendering_FInal.jpg"></p>
+<p><img loading="lazy" width="892" height="870" style="aspect-ratio: 892 / 870; max-width: min(100%, 88vh * 892 / 870)" srcset="/images/inline/2ab0fa83e57ada109b61.webp 400w, /images/blogImg/DEMRendering_FInal.jpg 892w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DEMRendering_FInal.jpg"></p>
 <p>3D效果：</p>
-<p><img loading="lazy" src="/images/blogImg/DEMRendering_3DScene.jpg"></p>
+<p><img loading="lazy" width="1182" height="825" style="aspect-ratio: 1182 / 825; max-width: min(100%, 88vh * 1182 / 825)" srcset="/images/inline/d0d546d3807f4a77760c.webp 400w, /images/inline/6a9a32e8216004cd7ae1.webp 680w, /images/blogImg/DEMRendering_3DScene.jpg 1182w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DEMRendering_3DScene.jpg"></p>
 </div>
   <footer class="post-footer" lang="en">
     
@@ -152,7 +146,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -199,8 +213,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/01/23/DEMRendering/","identifier":"2014/01/23/DEMRendering/","title":"DEM渲染洼地淹没图"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

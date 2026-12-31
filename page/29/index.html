@@ -51,14 +51,8 @@
 <meta property="article:tag" content="spatial inteligence,AI,3D,tech-enhanced geography,geospatial AI">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/page/29/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -112,11 +106,11 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">import sys</span><br><span class="line">print(sys.version)</span><br></pre></td></tr></table></figure>
 
 
-<p><img loading="lazy" src="/images/blogImg/SetupPythonWin_Script.jpg"></p>
+<p><img loading="lazy" width="674" height="68" style="aspect-ratio: 674 / 68; max-width: min(100%, 88vh * 674 / 68)" srcset="/images/inline/a2b6bea71c1008ecf35a.webp 400w, /images/blogImg/SetupPythonWin_Script.jpg 674w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SetupPythonWin_Script.jpg"></p>
 <br>
 
 <p><strong>PythonWin下载</strong></p>
-<p><img loading="lazy" src="/images/blogImg/SetupPythonWin_PythonWin.png"></p>
+<p><img loading="lazy" width="481" height="237" style="aspect-ratio: 481 / 237; max-width: min(100%, 88vh * 481 / 237)" srcset="/images/inline/b7d47564e78bdb42a9b1.webp 400w, /images/blogImg/SetupPythonWin_PythonWin.png 481w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SetupPythonWin_PythonWin.png"></p>
 <p>Python IDE 有很多，采用最常用的 PythonWin。</p>
 <p>PythonWin 下载地址：<a target="_blank" rel="noopener" href="http://sourceforge.net/projects/pywin32/files/pywin32/">http://sourceforge.net/projects/pywin32/files/pywin32/</a></p>
 <p>在链接中选择最新的 PythonWin 可用版本。</p></div>
@@ -145,7 +139,7 @@
 
   <div class="post-body" itemprop="articleBody"><p>投影坐标系在二维平面中进行定义，投影坐标系是基于地理坐标系创建的，也就是在地理坐标系的基础上加上投影算法。</p>
 <p>坐标原点位于网格的中心，（x，y）&#x3D;（0，0）</p>
-<p><img loading="lazy" src="/images/blogImg/MapProjectionType_CS.gif"></p>
+<p><img loading="lazy" width="140" height="146" style="aspect-ratio: 140 / 146; max-width: min(100%, 88vh * 140 / 146)" src="/images/blogImg/MapProjectionType_CS.gif"></p>
 <h1 id="Ⅰ-变形"><a href="#Ⅰ-变形" class="headerlink" title="Ⅰ 变形"></a>Ⅰ 变形</h1><p>地球表面是一个曲面，从曲面至平面的数学换算即为地图投影的过程，不同投影会引起不同类型的变形，例如，导致数据的形状、面积、距离或方向发生变形。 </p>
 <p><strong>等角投影：</strong></p>
 <p>等角投影保留局部形状。要保留描述空间关系的各个角，等角投影必须在地图上显示以 90 度角相交的垂直经纬网线。地图投影通过保持所有角不变来加以实现。缺点是由一些弧线围起来的区域将在此过程中发生巨大变形。地图投影无法保留较大区域的形状。</p>
@@ -178,8 +172,8 @@
   <div class="post-body" itemprop="articleBody"><p>如果现在使用的 ArcGIS 10.2 版本，如果需要向镶嵌数据集中添加 Landset 8 的数据，需要安装一个补丁：<strong>ArcGIS 10.2 for (Desktop, Engine, Server) Landsat 8 Patch</strong>。</p>
 <p><strong>下载地址</strong>：<a target="_blank" rel="noopener" href="http://support.esri.com/en/downloads/patches-servicepacks/view/productid/66/metaid/2012">http://support.esri.com/en/downloads/patches-servicepacks/view/productid/66/metaid/2012</a></p>
 <p>如果使用的是，ArcGIS 10.2.1，无需任何补丁，可以直接向镶嵌数据集中添加 Landset 8 的数据。</p>
-<p><img loading="lazy" src="/images/blogImg/Landset8_ArcGIS_AddRaster.jpg"></p>
-<p><img loading="lazy" src="/images/blogImg/Landset8_ArcGIS_Meta.jpg"></p>
+<p><img loading="lazy" width="803" height="854" style="aspect-ratio: 803 / 854; max-width: min(100%, 88vh * 803 / 854)" srcset="/images/inline/3d68ce806bde3a1a4018.webp 400w, /images/blogImg/Landset8_ArcGIS_AddRaster.jpg 803w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/Landset8_ArcGIS_AddRaster.jpg"></p>
+<p><img loading="lazy" width="1512" height="983" style="aspect-ratio: 1512 / 983; max-width: min(100%, 88vh * 1512 / 983)" srcset="/images/inline/2ef924afcde01a9191b3.webp 400w, /images/inline/08bc832145004a39735f.webp 680w, /images/blogImg/Landset8_ArcGIS_Meta.jpg 1512w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/Landset8_ArcGIS_Meta.jpg"></p>
 <br>
 
 <br>
@@ -312,7 +306,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -359,8 +373,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":false}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   
 

@@ -57,14 +57,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/PackageArcpyEXE_1.png">
   <link rel="canonical" href="https://kikitamap.com/2016/09/29/PackageArcpyEXE/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -109,7 +103,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Step1-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85Py2exe"><span class="nav-text">Step1 下载安装Py2exe</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Step2-%E7%BC%96%E5%86%99%E8%84%9A%E6%9C%AC%E6%96%87%E4%BB%B6%E5%87%86%E5%A4%87%E6%89%93%E5%8C%85"><span class="nav-text">Step2 编写脚本文件准备打包</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Step3-%E6%89%A7%E8%A1%8C%E6%89%93%E5%8C%85"><span class="nav-text">Step3 执行打包</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Step4-%E6%B7%BB%E5%8A%A0PTH%E6%96%87%E4%BB%B6"><span class="nav-text">Step4 添加PTH文件</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%90%8E%E7%BB%AD%E6%80%9D%E8%80%83"><span class="nav-text">后续思考</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Step1-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85Py2exe"><span class="nav-text">Step1 下载安装Py2exe</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Step2-%E7%BC%96%E5%86%99%E8%84%9A%E6%9C%AC%E6%96%87%E4%BB%B6%E5%87%86%E5%A4%87%E6%89%93%E5%8C%85"><span class="nav-text">Step2 编写脚本文件准备打包</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Step3-%E6%89%A7%E8%A1%8C%E6%89%93%E5%8C%85"><span class="nav-text">Step3 执行打包</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Step4-%E6%B7%BB%E5%8A%A0PTH%E6%96%87%E4%BB%B6"><span class="nav-text">Step4 添加PTH文件</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%90%8E%E7%BB%AD%E6%80%9D%E8%80%83"><span class="nav-text">后续思考</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>我们可以在ArcGIS之外调用arcpy站点包运行python独立脚本，从而批量化任务提高工作效率。 如果可以把做好的脚本打包成exe是不是就更方便了呢？想想一键式处理也挺开心的。</p>
 <p>Python打包的问题最早是在 <a target="_blank" rel="noopener" href="http://zhihu.esrichina.com.cn/">ArcGIS知乎</a> 中看到的，有人提问为何打包失败，我还有幸被邀请回答，虽然在这一块我也是小白一枚。 后来，得空时也搜了下相关的资源，虽然大部分人持悲观态度说arcpy不支持打包，但刚好<a target="_blank" rel="noopener" href="https://geonet.esri.com/thread/164101">有个帖子</a>说可以实现，并且宣称 “It can be done easily!”，那我就动手试试吧。</p>
@@ -134,7 +135,7 @@
 
 <p>如果提示python不是有效的应用程序，那么python可以使用python.exe的绝对路径（如：C:\Python27\ArcGISx6410.4\python.exe），或者在 windows的环境变量path中添加python.exe所在的路径。</p>
 <p>OK, 执行bat文件打包吧。</p>
-<p><img loading="lazy" src="/images/blogImg/PackageArcpyEXE_1.png"></p>
+<p><img loading="lazy" width="1043" height="514" style="aspect-ratio: 1043 / 514; max-width: min(100%, 88vh * 1043 / 514)" srcset="/images/inline/d05ac79d207a248a78c8.webp 400w, /images/blogImg/PackageArcpyEXE_1.png 1043w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/PackageArcpyEXE_1.png"></p>
 <br>
 
 <h1 id="Step4-添加PTH文件"><a href="#Step4-添加PTH文件" class="headerlink" title="Step4 添加PTH文件"></a>Step4 添加PTH文件</h1><p>为了使得exe程序可以使用arcpy的资源，需要在发布后的dist目录中增加 site-packages 文件夹，并增加 *.pth 文件，<code>...\dist\site-packages\Desktop10.4_64bit.pth</code>。</p>
@@ -147,7 +148,7 @@
 <br>
 
 <p>最后，执行exe即可，这个示例中仅对两个数据进行投影变换，后面可以做些更复杂的工作。</p>
-<p><img loading="lazy" src="/images/blogImg/PackageArcpyEXE_2.png"></p>
+<p><img loading="lazy" width="778" height="195" style="aspect-ratio: 778 / 195; max-width: min(100%, 88vh * 778 / 195)" src="/images/blogImg/PackageArcpyEXE_2.png"></p>
 <br>
 
 <h1 id="后续思考"><a href="#后续思考" class="headerlink" title="后续思考"></a>后续思考</h1><p>arcpy并不是一个免费的站点包，arcpy作为ArcGIS产品的一部分，完全脱离ArcGIS产品是不行的！ Import arcpy内部其实会默默地检测产品许可的。 如果你没有产品许可，可能会遇到 “RuntimeError：NotInitialized” 这样的初始化失败的错误。</p>
@@ -178,7 +179,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -225,8 +246,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2016/09/29/PackageArcpyEXE/","identifier":"2016/09/29/PackageArcpyEXE/","title":"如何使用py2exe打包arcpy脚本？"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

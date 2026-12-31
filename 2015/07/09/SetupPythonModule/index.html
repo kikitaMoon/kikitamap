@@ -62,14 +62,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/SetupPythonModule_setup.png">
   <link rel="canonical" href="https://kikitamap.com/2015/07/09/SetupPythonModule/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -114,7 +108,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E5%88%9B%E5%BB%BAsetup-py"><span class="nav-text">1.创建setup.py</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E6%89%93%E5%8C%85%E5%8F%91%E5%B8%83"><span class="nav-text">2. 打包发布</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%AE%89%E8%A3%85"><span class="nav-text">3. 安装</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-%E5%AF%BC%E5%85%A5%E6%A8%A1%E5%9D%97"><span class="nav-text">4. 导入模块</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-%E5%8D%87%E7%BA%A7%E6%A8%A1%E5%9D%97"><span class="nav-text">5. 升级模块</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E5%88%9B%E5%BB%BAsetup-py"><span class="nav-text">1.创建setup.py</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E6%89%93%E5%8C%85%E5%8F%91%E5%B8%83"><span class="nav-text">2. 打包发布</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%AE%89%E8%A3%85"><span class="nav-text">3. 安装</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-%E5%AF%BC%E5%85%A5%E6%A8%A1%E5%9D%97"><span class="nav-text">4. 导入模块</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-%E5%8D%87%E7%BA%A7%E6%A8%A1%E5%9D%97"><span class="nav-text">5. 升级模块</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>这一篇说下如何发布和安装python自定义模块，版本：Python 2.7 。</p>
 <br>
@@ -126,20 +127,20 @@
 
 
 <h1 id="2-打包发布"><a href="#2-打包发布" class="headerlink" title="2. 打包发布"></a>2. 打包发布</h1><p>使用Window自带的命令窗口，转到上一步创建的文件夹目录，输入命令，<strong>python setup.py sdist</strong>：</p>
-<p><img loading="lazy" src="/images/blogImg/SetupPythonModule_setup.png"></p>
+<p><img loading="lazy" width="809" height="385" style="aspect-ratio: 809 / 385; max-width: min(100%, 88vh * 809 / 385)" srcset="/images/inline/64abcb392e085e601790.webp 400w, /images/inline/25c489416dd6f34040eb.webp 680w, /images/blogImg/SetupPythonModule_setup.png 809w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SetupPythonModule_setup.png"></p>
 <p>通过上面的状态信息知道，产生了下面的结果：</p><span id="more"></span>
-<p><img loading="lazy" src="/images/blogImg/SetupPythonModule_Folder.png"></p>
+<p><img loading="lazy" width="276" height="198" style="aspect-ratio: 276 / 198; max-width: min(100%, 88vh * 276 / 198)" src="/images/blogImg/SetupPythonModule_Folder.png"></p>
 <br>
 
 
 <h1 id="3-安装"><a href="#3-安装" class="headerlink" title="3. 安装"></a>3. 安装</h1><p>在命令窗口输入命令： <strong>python setup.py install</strong></p>
-<p><img loading="lazy" src="/images/blogImg/SetupPythonModule_Install.png"></p>
+<p><img loading="lazy" width="806" height="236" style="aspect-ratio: 806 / 236; max-width: min(100%, 88vh * 806 / 236)" srcset="/images/inline/e396de4625c3f301b81b.webp 400w, /images/inline/d7181da251ab8927ceea.webp 680w, /images/blogImg/SetupPythonModule_Install.png 806w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SetupPythonModule_Install.png"></p>
 <p>安装命令也会产生额外的目录，build&#x2F;lib 。</p>
-<p><img loading="lazy" src="/images/blogImg/SetupPythonModule_Folder2.png"></p>
+<p><img loading="lazy" width="239" height="257" style="aspect-ratio: 239 / 257; max-width: min(100%, 88vh * 239 / 257)" src="/images/blogImg/SetupPythonModule_Folder2.png"></p>
 <br>
 
 <h1 id="4-导入模块"><a href="#4-导入模块" class="headerlink" title="4. 导入模块"></a>4. 导入模块</h1><p>import nesterprint ，导入这个自定模块，开始使用其中的myprint函数吧。</p>
-<p><img loading="lazy" src="/images/blogImg/SetupPythonModule_Import.png"></p>
+<p><img loading="lazy" width="926" height="355" style="aspect-ratio: 926 / 355; max-width: min(100%, 88vh * 926 / 355)" srcset="/images/inline/a9192165569b8a8a88c7.webp 400w, /images/inline/b6b731661afe13afddc5.webp 680w, /images/blogImg/SetupPythonModule_Import.png 926w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SetupPythonModule_Import.png"></p>
 <blockquote>
 <p>PS:这一篇重在发布安装模块的流程，模块内部脚本没提及，在前一篇的最后Demo中有写，可以参考，但是这真的不是重点。</p>
 </blockquote>
@@ -148,16 +149,16 @@
 
 <h1 id="5-升级模块"><a href="#5-升级模块" class="headerlink" title="5. 升级模块"></a>5. 升级模块</h1><p>如果我们想升级模块，可以不？ 可以！</p>
 <p>更新了nesterprint.py 中的一些代码，改进了功能后，来升级下模块。到 setup.py 文件中修改下版本信息，我就叫他2.0.0 。</p>
-<p><img loading="lazy" src="/images/blogImg/SetupPythonModule_Update.png"></p>
+<p><img loading="lazy" width="482" height="261" style="aspect-ratio: 482 / 261; max-width: min(100%, 88vh * 482 / 261)" srcset="/images/inline/9e351dee0b19a6a065c7.webp 400w, /images/blogImg/SetupPythonModule_Update.png 482w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SetupPythonModule_Update.png"></p>
 <p>用 2， 3 两步一样的方法发布安装就好了。</p>
-<p><img loading="lazy" src="/images/blogImg/SetupPythonModule_Install2.png"></p>
+<p><img loading="lazy" width="808" height="573" style="aspect-ratio: 808 / 573; max-width: min(100%, 88vh * 808 / 573)" src="/images/blogImg/SetupPythonModule_Install2.png"></p>
 <br>
 
 <br>
 
 <p>试验一下：</p>
 <p>nesterprint 的功能已经升级到 2.0 版本了。</p>
-<p><img loading="lazy" src="/images/blogImg/SetupPythonModule_Update2.png"></p>
+<p><img loading="lazy" width="927" height="356" style="aspect-ratio: 927 / 356; max-width: min(100%, 88vh * 927 / 356)" src="/images/blogImg/SetupPythonModule_Update2.png"></p>
 <blockquote>
 <p>what’s new？ 增加了根据列表的深度自动缩进的功能。 </p>
 </blockquote>
@@ -186,7 +187,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -233,8 +254,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/07/09/SetupPythonModule/","identifier":"2015/07/09/SetupPythonModule/","title":"发布和安装python自定义模块"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

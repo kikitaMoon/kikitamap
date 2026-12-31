@@ -58,14 +58,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/TriptoGreece_MyContent.png">
   <link rel="canonical" href="https://kikitamap.com/2015/09/30/TriptoGreece/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -110,7 +104,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%88%91%E7%9A%84%E5%9C%B0%E5%9B%BE%E6%95%85%E4%BA%8B"><span class="nav-text">我的地图故事</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E5%88%B6%E4%BD%9C%E6%95%85%E4%BA%8B%E5%9C%B0%E5%9B%BE"><span class="nav-text">如何制作故事地图 ?</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%88%91%E7%9A%84%E5%9C%B0%E5%9B%BE%E6%95%85%E4%BA%8B"><span class="nav-text">我的地图故事</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E5%88%B6%E4%BD%9C%E6%95%85%E4%BA%8B%E5%9C%B0%E5%9B%BE"><span class="nav-text">如何制作故事地图 ?</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><h3 id="我的地图故事"><a href="#我的地图故事" class="headerlink" title="我的地图故事"></a>我的地图故事</h3><p>Esri 的 <strong><a target="_blank" rel="noopener" href="http://storymaps.arcgis.com/">地图故事</a></strong> 很有意思，用句官媒的广告 “每个人都有要讲述的故事，利用地图的强大功能来讲述您的故事……”。</p>
 <p>国庆假期将至，放点有趣的东西。如果喜欢分享，又想记录自己的过往，动手试试不错哦。</p>
@@ -128,9 +129,9 @@
 <p>比如选择 <strong>Story Map Tour</strong>，这也有 **<a target="_blank" rel="noopener" href="https://www.esri.com/en-us/arcgis/products/arcgis-storymaps/resources">攻略</a>**，点这里。其实不看攻略也没关系。</p>
 <p>在 <strong>Story Map Tour Builder</strong>  中可以选择上传自己的照片，ArcGIS Online 会自动管理。如果照片是带有GPS信息的 Geo-tagged 照片，那太好了，上传之后就自动定位了。</p>
 <p>打开ArcGIS Online 上 <strong>我的组织</strong>，查看 <strong>我的内容</strong>，我们看到这个地图故事的应用一共有这样几个内容：</p>
-<p><img loading="lazy" src="/images/blogImg/TriptoGreece_MyContent.png"></p>
+<p><img loading="lazy" width="1300" height="527" style="aspect-ratio: 1300 / 527; max-width: min(100%, 88vh * 1300 / 527)" srcset="/images/inline/83c36b4a35397ce497c4.webp 400w, /images/inline/a85670b7324ebf7d13ca.webp 680w, /images/inline/91f9935e5e2e6945e910.webp 1080w, /images/blogImg/TriptoGreece_MyContent.png 1300w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/TriptoGreece_MyContent.png"></p>
 <p>照片对应的点信息是通过 Feature Layer 维护的，所以在一开的时候选择上传照片时，要给 Feature Service 起个名字。</p>
-<p><img loading="lazy" src="/images/blogImg/TriptoGreece_FeatureService.png"></p>
+<p><img loading="lazy" width="630" height="537" style="aspect-ratio: 630 / 537; max-width: min(100%, 88vh * 630 / 537)" srcset="/images/inline/33b435935e3a84b3f39a.webp 400w, /images/blogImg/TriptoGreece_FeatureService.png 630w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/TriptoGreece_FeatureService.png"></p>
 </div>
   <footer class="post-footer" lang="en">
     
@@ -156,7 +157,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -203,8 +224,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/09/30/TriptoGreece/","identifier":"2015/09/30/TriptoGreece/","title":"给自己做个地图故事——Trip to Greece"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

@@ -57,14 +57,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/MDCreateMD_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2014/10/14/MDCreateMD/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -112,7 +106,7 @@
   <div class="post-body" itemprop="articleBody"><p>在 ArcGIS 中，镶嵌数据集是用来批量管理、动态镶嵌大量栅格数据的推荐数据模型，在工具箱中有一系列用于操作镶嵌数据集的工具。如果希望了解什么是镶嵌数据集，可以预先看&nbsp;<a target="_blank" rel="noopener" href="http://resources.arcgis.com/zh-cn/help/main/10.2/#/na/009t00000037000000/"><strong>帮助文档</strong></a>。平时接触到的问题可能散落在使用镶嵌数据集的各个环节，最近就以镶嵌数据集工具为索引，顺藤摸瓜。</p>
 <p>镶嵌数据集的工具箱位于： <em><strong>Data Management Tools\ Raster\ Mosaic dataset</strong></em> 目录下，其中绝大部分工具在镶嵌数据集的右键菜单中也可以调用，下面就分类整理小结一下。</p>
 <p><strong>创建&#x2F;删除镶嵌数据集类工具</strong></p>
-<p><img loading="lazy" src="/images/blogImg/MDCreateMD_Toolset.png"></p>
+<p><img loading="lazy" width="323" height="152" style="aspect-ratio: 323 / 152; max-width: min(100%, 88vh * 323 / 152)" src="/images/blogImg/MDCreateMD_Toolset.png"></p>
 <p>首先，我们可以使用 <strong><em>Create Mosaic Dataset</em></strong> 工具创建一个新的镶嵌数据集，这是所有与镶嵌数据集有关的操作的起点。</p>
 <br>
 
@@ -178,7 +172,7 @@
 </ul>
 <p>在地理数据库内外，均可创建&nbsp;Referenced Mosaic Dataset。而不像普通镶嵌数据集仅能在数据库中创建。</p>
 <p>在文件夹下而不是在地理数据库中创建，这种地理数据库的文件扩展名为 .amd，但是不会创建边界。加入ArcMap中，类似下面的样子：</p>
-<p><img loading="lazy" src="/images/blogImg/MDCreateMD_toc.png"></p>
+<p><img loading="lazy" width="253" height="284" style="aspect-ratio: 253 / 284; max-width: min(100%, 88vh * 253 / 284)" src="/images/blogImg/MDCreateMD_toc.png"></p>
 <p>另外，需要了解，我们无法对&nbsp;Referenced Mosaic Dataset&nbsp;构建概视图、计算像素大小范围、在栅格级别添加函数或添加新栅格数据。</p>
 <p>就到这里了，下一篇打算抽时间总结下镶嵌数据集的修改方面知识点。</p>
 </div>
@@ -206,7 +200,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -253,8 +267,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/10/14/MDCreateMD/","identifier":"2014/10/14/MDCreateMD/","title":"镶嵌数据集工具小结（一）创建/删除镶嵌数据集"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

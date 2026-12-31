@@ -51,14 +51,8 @@
 <meta property="article:tag" content="spatial inteligence,AI,3D,tech-enhanced geography,geospatial AI">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/page/19/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -146,7 +140,7 @@
 <br>
 
 <p>ArcGIS Help 中脚本工具的帮助过于枯燥，在这里，我以一个具体的实例来总结构建脚本工具的过程，我要实现的需求是做个快速实现羽化边界效果的小工具，预期得到如下的效果：</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_Result.png"></p>
+<p><img loading="lazy" width="633" height="483" style="aspect-ratio: 633 / 483; max-width: min(100%, 88vh * 633 / 483)" srcset="/images/inline/d2e2669866e0f809f5e4.webp 400w, /images/blogImg/CreatePythonTool2_Result.png 633w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CreatePythonTool2_Result.png"></p>
 <p>上面效果在ArcMap中完全可以手工运行几个工具实现，但是过程稍微繁琐，那么需求来了，如何做个自定的一键生成羽化边界的小工具？</p>
 <br>
 
@@ -183,9 +177,9 @@
 
 <p>在 ArcGIS 中我们可以通过两种方式来创建python工具：</p>
 <p>一种是在标准工具箱下创建 <strong>脚本工具</strong>:</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool1_ScriptTool.png"></p>
+<p><img loading="lazy" width="178" height="37" style="aspect-ratio: 178 / 37; max-width: min(100%, 88vh * 178 / 37)" src="/images/blogImg/CreatePythonTool1_ScriptTool.png"></p>
 <p>一种是创建 <strong>脚本工具箱</strong>：</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool1_PythonToolbox.png"></p>
+<p><img loading="lazy" width="232" height="41" style="aspect-ratio: 232 / 41; max-width: min(100%, 88vh * 232 / 41)" src="/images/blogImg/CreatePythonTool1_PythonToolbox.png"></p>
 <br>
 
 <p>到这里，可能你会有和我一样的疑问，二者有什么<strong>区别</strong>？</p>
@@ -214,13 +208,13 @@
   </div>
 
   <div class="post-body" itemprop="articleBody"><p>比起死板硬朗的矩形渔网，六边形的蜂巢网格越来越受欢迎。推荐个小工具，实现下面的效果：</p>
-<p><img loading="lazy" src="/images/blogImg/Hexagon_Done.png"></p>
+<p><img loading="lazy" width="1437" height="795" style="aspect-ratio: 1437 / 795; max-width: min(100%, 88vh * 1437 / 795)" srcset="/images/inline/bbb73c1def804ca58af1.webp 400w, /images/inline/0d3992fc190f2535ebe8.webp 680w, /images/inline/e2315664935eea3898f7.webp 1080w, /images/blogImg/Hexagon_Done.png 1437w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/Hexagon_Done.png"></p>
 <br>
 
 <br>
 
 <h1 id="1"><a href="#1" class="headerlink" title="1."></a>1.</h1><p>准备自己的兴趣区域和需要统计的要素。例如，下面的美国国境面（浅灰色），机场点数据。</p>
-<p><img loading="lazy" src="/images/blogImg/Hexagon_Airports.png"></p>
+<p><img loading="lazy" width="1339" height="758" style="aspect-ratio: 1339 / 758; max-width: min(100%, 88vh * 1339 / 758)" srcset="/images/inline/26ee5878f58565128f0a.webp 400w, /images/inline/0408036712a11c10d546.webp 680w, /images/inline/1d7847e05a7a06584f77.webp 1080w, /images/blogImg/Hexagon_Airports.png 1339w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/Hexagon_Airports.png"></p>
 <br>
 
 <br>
@@ -250,14 +244,14 @@
   </div>
 
   <div class="post-body" itemprop="articleBody"><p>想要下面这样一副地图，怎么做？</p>
-<p><img loading="lazy" src="/images/blogImg/ChoroplethHillshade_Done.png"></p>
+<p><img loading="lazy" width="1295" height="865" style="aspect-ratio: 1295 / 865; max-width: min(100%, 88vh * 1295 / 865)" srcset="/images/inline/f80bf7dad4f000dca428.webp 400w, /images/inline/a01ddba9639651c02c62.webp 680w, /images/inline/36a37a84af42b9c73771.webp 1080w, /images/blogImg/ChoroplethHillshade_Done.png 1295w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ChoroplethHillshade_Done.png"></p>
 <br>
 
 <br>
 
 
 <h1 id="1"><a href="#1" class="headerlink" title="1."></a>1.</h1><p>准备包含一个数值属性字段的面数据，比如包含人口信息的欧洲大陆数据，使用分级色带渲染。</p>
-<p><img loading="lazy" src="/images/blogImg/ChoroplethHillshade_ColorRamp.png"></p>
+<p><img loading="lazy" width="1198" height="735" style="aspect-ratio: 1198 / 735; max-width: min(100%, 88vh * 1198 / 735)" srcset="/images/inline/03ce3722089ccfbfb826.webp 400w, /images/inline/44aaf6fe22e919ac8462.webp 680w, /images/blogImg/ChoroplethHillshade_ColorRamp.png 1198w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ChoroplethHillshade_ColorRamp.png"></p>
 <br>
 
 <br>
@@ -278,7 +272,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -325,8 +339,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":false}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   
 

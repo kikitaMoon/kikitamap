@@ -59,14 +59,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/CreatePythonTool3_Tool.png">
   <link rel="canonical" href="https://kikitamap.com/2015/09/10/CreatePythonTool3/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -111,7 +105,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AE%A4%E8%AF%86-Python%E5%B7%A5%E5%85%B7%E7%AE%B1"><span class="nav-text">认识 Python工具箱</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8A%A8%E6%89%8B%E5%81%9A%E5%81%9A"><span class="nav-text">动手做做</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%88%9B%E5%BB%BA%E5%B7%A5%E5%85%B7%E7%AE%B1"><span class="nav-text">1 创建工具箱</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%AE%9A%E4%B9%89%E5%B7%A5%E5%85%B7"><span class="nav-text">2 定义工具</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%AE%8C%E5%96%84"><span class="nav-text">3 完善</span></a></li></ol></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AE%A4%E8%AF%86-Python%E5%B7%A5%E5%85%B7%E7%AE%B1"><span class="nav-text">认识 Python工具箱</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8A%A8%E6%89%8B%E5%81%9A%E5%81%9A"><span class="nav-text">动手做做</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%88%9B%E5%BB%BA%E5%B7%A5%E5%85%B7%E7%AE%B1"><span class="nav-text">1 创建工具箱</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%AE%9A%E4%B9%89%E5%B7%A5%E5%85%B7"><span class="nav-text">2 定义工具</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%AE%8C%E5%96%84"><span class="nav-text">3 完善</span></a></li></ol></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>从 ArcGIS 10.1 版本开始，我们可以创建 <strong>python工具箱</strong> 来自定义脚本工具，这种工具箱相比较上一篇提到的标准工具箱。有着独特的优势，具体二者的区别总结过，看<a href="http://kikitamap.com/2015/08/31/CreatePythonTool1/">这一篇</a>。</p>
 <br>
@@ -138,7 +139,7 @@
 <br>
 
 <p>在 ArcGIS Desktop 中已经可以看到这个工具箱的雏形：</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool3_Tool.png"></p>
+<p><img loading="lazy" width="194" height="38" style="aspect-ratio: 194 / 38; max-width: min(100%, 88vh * 194 / 38)" src="/images/blogImg/CreatePythonTool3_Tool.png"></p>
 <br>
 
 <h2 id="2-定义工具"><a href="#2-定义工具" class="headerlink" title="2 定义工具"></a>2 定义工具</h2><p>下面就是完善工具内部的代码。我就以 ClipVectorWorkspace 为例。</p>
@@ -165,16 +166,16 @@
 <br>
 
 <p>到这里，工具的核心部分已经完成，执行下试试。</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool3_Execute.png"></p>
+<p><img loading="lazy" width="1167" height="726" style="aspect-ratio: 1167 / 726; max-width: min(100%, 88vh * 1167 / 726)" srcset="/images/inline/527263bfa96c8081b226.webp 400w, /images/inline/5776a22c10f66184e528.webp 680w, /images/blogImg/CreatePythonTool3_Execute.png 1167w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CreatePythonTool3_Execute.png"></p>
 <br>
 
 <p>OK，应该是预期的结果：</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool3_Result.png"></p>
+<p><img loading="lazy" width="1313" height="571" style="aspect-ratio: 1313 / 571; max-width: min(100%, 88vh * 1313 / 571)" srcset="/images/inline/51f3ca2074b1044c6c02.webp 400w, /images/inline/c557711c738dbf85fc33.webp 680w, /images/inline/0b5091cc6db939c3076a.webp 1080w, /images/blogImg/CreatePythonTool3_Result.png 1313w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CreatePythonTool3_Result.png"></p>
 <br>
 
 <h3 id="3-完善"><a href="#3-完善" class="headerlink" title="3 完善"></a>3 完善</h3><p>我们发现不像标准工具箱中的脚本工具和脚本文件本身是散列存储的，python工具箱以及其中的所有工具的代码都在这一个pyt文件中，维护起来便利了不少。如果想在工具箱中继续添加工具，只要继续增加一个工具类即可。</p>
 <p>经过前两步的过程，工具已经可以拿去使用。如果为了工具更友好，还可以继续调整下代码，以便遇到异常的时候，让用户了解更详细的原因，这里就再往下进行了。工具分享给别人，最后只差要丰富下工具文档了，同样在 Python 工具的 Item Description 中编辑。</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool3_Perfection.png"></p>
+<p><img loading="lazy" width="1023" height="516" style="aspect-ratio: 1023 / 516; max-width: min(100%, 88vh * 1023 / 516)" srcset="/images/inline/ad91b10f954590a09bfb.webp 400w, /images/inline/9cd22a1bb8e2dc2d42dd.webp 680w, /images/blogImg/CreatePythonTool3_Perfection.png 1023w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CreatePythonTool3_Perfection.png"></p>
 </div>
   <footer class="post-footer" lang="en">
     
@@ -200,7 +201,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -247,8 +268,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/09/10/CreatePythonTool3/","identifier":"2015/09/10/CreatePythonTool3/","title":"在ArcGIS中创建Python工具（三）"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   
