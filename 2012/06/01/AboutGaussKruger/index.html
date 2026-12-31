@@ -56,14 +56,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/AboutGaussKruger_Defination.jpg">
   <link rel="canonical" href="https://kikitamap.com/2012/06/01/AboutGaussKruger/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -108,12 +102,19 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%8A%95%E5%BD%B1%E9%9D%A2%E7%9A%84%E5%BD%A2%E6%88%90%EF%BC%9A"><span class="nav-text">投影面的形成：</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9D%90%E6%A0%87%E7%B3%BB%E7%9A%84%E5%AE%9A%E4%B9%89%EF%BC%9A"><span class="nav-text">坐标系的定义：</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%88%86%E5%B8%A6%E6%8A%95%E5%BD%B1%EF%BC%9A"><span class="nav-text">分带投影：</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%8A%95%E5%BD%B1%E9%9D%A2%E7%9A%84%E5%BD%A2%E6%88%90%EF%BC%9A"><span class="nav-text">投影面的形成：</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9D%90%E6%A0%87%E7%B3%BB%E7%9A%84%E5%AE%9A%E4%B9%89%EF%BC%9A"><span class="nav-text">坐标系的定义：</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%88%86%E5%B8%A6%E6%8A%95%E5%BD%B1%EF%BC%9A"><span class="nav-text">分带投影：</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>高斯克吕格平面直角坐标系是投影坐标系的一种，根据我国的地理情况，为建立地形图的测量控制和城市、矿山等区域性的测量控制，早在1952年决定，采用高斯克吕格平面直角坐标系。</p>
 <h1 id="投影面的形成："><a href="#投影面的形成：" class="headerlink" title="投影面的形成："></a><strong>投影面的形成：</strong></h1><p>椭球面是不可展曲面，无论如何选择投影函数，椭球面上的元素，投影到平面上，都会产生变形（角度、长度、面积）。高斯投影是一种等角投影（正形投影），又称为横轴椭圆柱等角投影。想象用一个椭球柱面横套在椭球外面，并与某一条子午线相切，椭球的柱的中心轴通过椭球中心，然后用一定的投影方法将中央子午线两侧各一定经差范围内的地区投影到椭圆柱面上，再将此柱展开即成为投影面。</p>
 <h1 id="坐标系的定义："><a href="#坐标系的定义：" class="headerlink" title="坐标系的定义："></a><strong>坐标系的定义：</strong></h1><p>在投影面上，中央经线和赤道的投影都是直线，并且以中央经线和赤道的交点作为坐标原点，以中央经线的投影为纵坐标，以赤道的投影为横坐标，这就形成了高斯平面直角坐标系。</p>
-<p><img loading="lazy" src="/images/blogImg/AboutGaussKruger_Defination.jpg"></p>
+<p><img loading="lazy" width="380" height="283" style="aspect-ratio: 380 / 283; max-width: min(100%, 88vh * 380 / 283)" src="/images/blogImg/AboutGaussKruger_Defination.jpg"></p>
 <h1 id="分带投影："><a href="#分带投影：" class="headerlink" title="分带投影："></a><strong>分带投影：</strong></h1><p>高斯投影对投影函数的选择条件：</p>
 <p>  1）椭球面上的任意角度投影到平面后保持不变；</p>
 <p>  2）作为平面坐标轴的中央经线，投影后是一条直线，并且是投影点的对称轴；</p><span id="more"></span>
@@ -122,7 +123,7 @@
 <p>通常按经线每隔6°进行分带投影。由0°经线起每隔经差6°自西向东分带，依次编号1、2、3……。6°带的带号N和中央经线L的关系为：L&#x3D;6N-3。</p>
 <p>为了进一步限制变形，可以采用3°投影分带。3°带和6°带的中央经线重合，6°带的中央经线和分带经线均是3°带的中央经线。3°带的带号n和中央经线L的关系为：L&#x3D;3n。</p>
 <p><strong>我国3°带的范围 24<del>45，6°带的范围 13</del>23。</strong></p>
-<p><img loading="lazy" src="/images/blogImg/AboutGaussKruger_Zones.jpg"></p>
+<p><img loading="lazy" width="479" height="203" style="aspect-ratio: 479 / 203; max-width: min(100%, 88vh * 479 / 203)" src="/images/blogImg/AboutGaussKruger_Zones.jpg"></p>
 <p>x值无论在哪一带都是由赤道起算的自然值。</p>
 <p>而由于中央经线以东取正号，以西取负号。实际工作中，为了避免横坐标y出现负值，规定在y值上500km（false easting）。同时，为了区别各带坐标不同，又规定在y值前冠以带号。</p>
 <p>例如：6°带第20带中，y&#x3D;-200.25m，成果表中应写为20499799.75m。</p>
@@ -151,7 +152,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -198,8 +219,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/06/01/AboutGaussKruger/","identifier":"2012/06/01/AboutGaussKruger/","title":"关于高斯克吕格平面直角坐标系"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

@@ -56,14 +56,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/ParallelPython.png">
   <link rel="canonical" href="https://kikitamap.com/2016/04/28/ParallelPython/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -108,13 +102,20 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%9C%80%E6%B1%82"><span class="nav-text">需求</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AE%9E%E7%8E%B0"><span class="nav-text">实现</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%A4%9A%E8%BF%9B%E7%A8%8B"><span class="nav-text">多进程</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E7%82%B9%E6%9C%89%E7%94%A8%E7%9A%84%E6%8F%90%E7%A4%BA%EF%BC%9A"><span class="nav-text">一点有用的提示：</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%9C%80%E6%B1%82"><span class="nav-text">需求</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AE%9E%E7%8E%B0"><span class="nav-text">实现</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%A4%9A%E8%BF%9B%E7%A8%8B"><span class="nav-text">多进程</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E7%82%B9%E6%9C%89%E7%94%A8%E7%9A%84%E6%8F%90%E7%A4%BA%EF%BC%9A"><span class="nav-text">一点有用的提示：</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>Python功能强大而易于学习。对于ArcGIS for Desktop用户来讲，Python是提高工作效率的不二选择。 </p>
 <p><a target="_blank" rel="noopener" href="http://desktop.arcgis.com/zh-cn/arcmap/latest/analyze/arcpy/what-is-arcpy-.htm">Arcpy</a>是esri提供的用于高效数据处理分析、制图等的Python站点包。 利用ArcPy，我们可以在ArcMap的Python窗口交互执行脚本，还可以创建自定义脚本工具或脚本工具箱，还可以在ArcGIS之外运行独立脚本，享受更纯正的python体验。</p>
 <p>这一篇说说如何利用Python批量执行数据处理任务，这个问题也是前段时间遇到的用户的实际问题，比较有价值。</p>
 <h1 id="需求"><a href="#需求" class="headerlink" title="需求"></a>需求</h1><p>还是从实例开始……</p>
-<p><img loading="lazy" src="/images/blogImg/ParallelPython.png"></p>
+<p><img loading="lazy" width="760" height="507" style="aspect-ratio: 760 / 507; max-width: min(100%, 88vh * 760 / 507)" src="/images/blogImg/ParallelPython.png"></p>
 <p>有一个简单但耗体力的裁剪任务，希望通过大量面分割（逐一裁剪）大量的数据，类似Split工具要完成的任务，并且要按照一定的规则命名将分割结果输出到指定的位置，例如要求有指定前缀。</p>
 <h1 id="实现"><a href="#实现" class="headerlink" title="实现"></a>实现</h1><p>例如，一种思路是逐一遍历面要素，然后去裁剪目标数据再输出，这时你可能会遇到下面的小问题：</p>
 <p><strong>我如何通过ArcPy获取要素的几何？</strong></p><span id="more"></span>
@@ -165,7 +166,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -212,8 +233,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2016/04/28/ParallelPython/","identifier":"2016/04/28/ParallelPython/","title":"浅谈使用ArcPy执行大数据量处理任务"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

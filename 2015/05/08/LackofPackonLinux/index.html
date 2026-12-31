@@ -59,14 +59,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/LackofPackonLinux_Xvfb.png">
   <link rel="canonical" href="https://kikitamap.com/2015/05/08/LackofPackonLinux/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -111,11 +105,18 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E4%B8%8B%E8%BD%BDXvfb%E5%8C%85%E5%88%B0%E4%B8%BB%E6%9C%BA"><span class="nav-text">1 . 下载Xvfb包到主机</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E8%BF%90%E8%A1%8C%E5%AE%89%E8%A3%85Xvfb%E5%8C%85"><span class="nav-text">2 .  运行安装Xvfb包</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E6%A3%80%E6%B5%8B"><span class="nav-text">3 . 执行环境检测</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E4%B8%8B%E8%BD%BDXvfb%E5%8C%85%E5%88%B0%E4%B8%BB%E6%9C%BA"><span class="nav-text">1 . 下载Xvfb包到主机</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E8%BF%90%E8%A1%8C%E5%AE%89%E8%A3%85Xvfb%E5%8C%85"><span class="nav-text">2 .  运行安装Xvfb包</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E6%A3%80%E6%B5%8B"><span class="nav-text">3 . 执行环境检测</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>上一篇文中写了在 Linux上安装 ArcGIS Server前的准备工作，最后一步是环境检测，只有所有项都通过才可以安装 ArcGIS Server。</p>
 <p>不幸的是，第一次其实没有通过环境监测，提示系统中缺少了Xvfb包，具体的检测结果如下：</p>
-<p><img loading="lazy" src="/images/blogImg/LackofPackonLinux_Xvfb.png"></p>
+<p><img loading="lazy" width="594" height="576" style="aspect-ratio: 594 / 576; max-width: min(100%, 88vh * 594 / 576)" srcset="/images/inline/249e9ef4833f3f32a22f.webp 400w, /images/blogImg/LackofPackonLinux_Xvfb.png 594w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LackofPackonLinux_Xvfb.png"></p>
 <p>检测报告中提示了解决方法，参考技术文章 <a target="_blank" rel="noopener" href="http://support.esri.com/en/knowledgebase/techarticles/detail/40860">40860</a>：</p>
 <p>但是这篇文章只告诉我们缺包了，需要安装一个Xvfb包，没有说明包的获取与安装过程等，下面我就bala一下喽。</p>
 <br>
@@ -125,19 +126,19 @@
 <blockquote>
 <p><strong>wget <a target="_blank" rel="noopener" href="http://vault.centos.org/6.2/os/x86_64/Packages/xorg-x11-server-Xvfb-1.10.4-6.el6.x86_64.rpm">http://vault.centos.org/6.2/os/x86_64/Packages/xorg-x11-server-Xvfb-1.10.4-6.el6.x86_64.rpm</a></strong></p>
 </blockquote><span id="more"></span>
-<p><img loading="lazy" src="/images/blogImg/LackofPackonLinux_Download.png"></p>
+<p><img loading="lazy" width="960" height="216" style="aspect-ratio: 960 / 216; max-width: min(100%, 88vh * 960 / 216)" srcset="/images/inline/0f3708aecef3013871f2.webp 400w, /images/blogImg/LackofPackonLinux_Download.png 960w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LackofPackonLinux_Download.png"></p>
 <br>
 <br>
 
 <h1 id="2-运行安装Xvfb包"><a href="#2-运行安装Xvfb包" class="headerlink" title="2 .  运行安装Xvfb包"></a>2 .  运行安装Xvfb包</h1><blockquote>
 <p><strong>yum localinstall xorg-x11-server-Xvfb-1.10.4-6.el6.x86_64.rpm</strong></p>
 </blockquote>
-<p><img loading="lazy" src="/images/blogImg/LackofPackonLinux_Install.png"></p>
+<p><img loading="lazy" width="922" height="633" style="aspect-ratio: 922 / 633; max-width: min(100%, 88vh * 922 / 633)" srcset="/images/inline/29d1fe898fe9a174be51.webp 400w, /images/blogImg/LackofPackonLinux_Install.png 922w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LackofPackonLinux_Install.png"></p>
 <br>
 <br>
 
 <h1 id="3-执行环境检测"><a href="#3-执行环境检测" class="headerlink" title="3 . 执行环境检测"></a>3 . 执行环境检测</h1><p>所有检测通过即可安装 ArcGIS Server 程序：</p>
-<p><img loading="lazy" src="/images/blogImg/LackofPackonLinux_Done.png"></p>
+<p><img loading="lazy" width="591" height="380" style="aspect-ratio: 591 / 380; max-width: min(100%, 88vh * 591 / 380)" srcset="/images/inline/67a0917dc858d5ff1b08.webp 400w, /images/blogImg/LackofPackonLinux_Done.png 591w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LackofPackonLinux_Done.png"></p>
 </div>
   <footer class="post-footer" lang="en">
     
@@ -163,7 +164,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -210,8 +231,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/05/08/LackofPackonLinux/","identifier":"2015/05/08/LackofPackonLinux/","title":"解决Linux系统中缺少Xvfb包的问题"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

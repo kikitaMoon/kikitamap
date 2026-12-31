@@ -57,14 +57,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/DeployCityEngineLocalHelp_EnvPara.jpg">
   <link rel="canonical" href="https://kikitamap.com/2013/03/22/DeployCityEngineLocalHelp/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -109,7 +103,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E8%AE%BE%E7%BD%AE%E7%B3%BB%E7%BB%9F%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F"><span class="nav-text">一、设置系统环境变量</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%8D%95%E7%8B%AC%E8%BF%90%E8%A1%8C%E5%B8%AE%E5%8A%A9"><span class="nav-text">二、单独运行帮助</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%9B%B4%E6%94%B9CE%E7%A8%8B%E5%BA%8F%E6%96%87%E4%BB%B6%E5%90%8D"><span class="nav-text">三、更改CE程序文件名</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E8%AE%BE%E7%BD%AE%E7%B3%BB%E7%BB%9F%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F"><span class="nav-text">一、设置系统环境变量</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%8D%95%E7%8B%AC%E8%BF%90%E8%A1%8C%E5%B8%AE%E5%8A%A9"><span class="nav-text">二、单独运行帮助</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%9B%B4%E6%94%B9CE%E7%A8%8B%E5%BA%8F%E6%96%87%E4%BB%B6%E5%90%8D"><span class="nav-text">三、更改CE程序文件名</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>CityEngine软件的自带帮助中有大量的信息可供查找学习，但是自带的 Help Content，正常是在启动CE后，再去打开才可以，这与 eclips 的帮助是一个道理。</p>
 <p>有时仅仅为了看看帮助，而启动着庞大的CE，有点喧宾夺主喽。在老王的帮助指导下，找到了单独运行CE帮助的方法，磨刀不误砍柴工~ 在这里总结下。<br>​	</p>
@@ -124,9 +125,9 @@
 <li><strong>PATH</strong>：**<code>%JAVA_HOME%/bin;%JAVA_HOME%/jre/bin</code>**</li>
 <li><strong>CLASSPATH</strong>：  **<code>.;%JAVA_HOME%/lib/dt.jar;%JAVA_HOME%/lib/tools.jar</code>**（要加.表示当前路径）</li>
 </ul>
-<p>PS：<code>%JAVA_HOME%</code> 就是引用前面指定的<code> JAVA_HOME</code>；<br>​	<br>关于配置环境变量的详情，可参阅：<a target="_blank" rel="noopener" href="http://blog.csdn.net/huanghm88/article/details/3965218">http://blog.csdn.net/huanghm88/article/details/3965218</a><br>​	<br><img loading="lazy" src="/images/blogImg/DeployCityEngineLocalHelp_EnvPara.jpg"></p>
+<p>PS：<code>%JAVA_HOME%</code> 就是引用前面指定的<code> JAVA_HOME</code>；<br>​	<br>关于配置环境变量的详情，可参阅：<a target="_blank" rel="noopener" href="http://blog.csdn.net/huanghm88/article/details/3965218">http://blog.csdn.net/huanghm88/article/details/3965218</a><br>​	<br><img loading="lazy" width="396" height="408" style="aspect-ratio: 396 / 408; max-width: min(100%, 88vh * 396 / 408)" src="/images/blogImg/DeployCityEngineLocalHelp_EnvPara.jpg"></p>
 <p>2.键入命令 java，出现画面，说明环境变量配置成功；</p>
-<p><img loading="lazy" src="/images/blogImg/DeployCityEngineLocalHelp_Java.jpg"></p><span id="more"></span>
+<p><img loading="lazy" width="679" height="844" style="aspect-ratio: 679 / 844; max-width: min(100%, 88vh * 679 / 844)" srcset="/images/inline/939a7a3945a7914846c5.webp 400w, /images/blogImg/DeployCityEngineLocalHelp_Java.jpg 679w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DeployCityEngineLocalHelp_Java.jpg"></p><span id="more"></span>
 <br>
 
 <h1 id="二、单独运行帮助"><a href="#二、单独运行帮助" class="headerlink" title="二、单独运行帮助"></a>二、单独运行帮助</h1><p>制作个启动脚本–bat文件。</p>
@@ -140,7 +141,7 @@
 
 <h1 id="三、更改CE程序文件名"><a href="#三、更改CE程序文件名" class="headerlink" title="三、更改CE程序文件名"></a>三、更改CE程序文件名</h1><p>上面的脚本运行之后，也许会报错，找不到 eclipse.exe。</p>
 <p>可以将CityEngine.exe，做个副本，重命名之，变成一位伪eclipse.exe。</p>
-<p><img loading="lazy" src="/images/blogImg/DeployCityEngineLocalHelp_rename.jpg">	<br>然后运行上一步中的 bat 脚本，单独的CE帮助就跳出来了~</p>
+<p><img loading="lazy" width="594" height="295" style="aspect-ratio: 594 / 295; max-width: min(100%, 88vh * 594 / 295)" src="/images/blogImg/DeployCityEngineLocalHelp_rename.jpg">	<br>然后运行上一步中的 bat 脚本，单独的CE帮助就跳出来了~</p>
 <br>
 
 <p>CE进入esri怀抱已久，相信风格会越来越接近 ArcGIS 核心产品，现有的WebHelp链接如下：</p>
@@ -173,7 +174,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -220,8 +241,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2013/03/22/DeployCityEngineLocalHelp/","identifier":"2013/03/22/DeployCityEngineLocalHelp/","title":"单独打开CityEngine本地帮助"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

@@ -62,14 +62,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/ArcPad10Synchronization1_Extension.png">
   <link rel="canonical" href="https://kikitamap.com/2012/04/09/ArcPad10Synchronization1/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -114,7 +108,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%BF%80%E6%B4%BBArcPad-Data-Manager%E6%89%A9%E5%B1%95"><span class="nav-text">一、激活ArcPad Data Manager扩展</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BA-ArcGIS-Server-%E6%8E%88%E6%9D%83%E6%95%B0%E6%8D%AE"><span class="nav-text">二、为 ArcGIS Server 授权数据</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%BF%80%E6%B4%BBArcPad-Data-Manager%E6%89%A9%E5%B1%95"><span class="nav-text">一、激活ArcPad Data Manager扩展</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BA-ArcGIS-Server-%E6%8E%88%E6%9D%83%E6%95%B0%E6%8D%AE"><span class="nav-text">二、为 ArcGIS Server 授权数据</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>在移动设备上，使用ArcPad可以创建、显示、查询、编辑数据。根据工作流模式的不同，我们可以采取不同的数据组织形式。</p>
 <p>首先，先了解下ArcPad 支持哪些数据格式：</p>
@@ -151,18 +152,18 @@
 <p>​	</p>
 <h1 id="一、激活ArcPad-Data-Manager扩展"><a href="#一、激活ArcPad-Data-Manager扩展" class="headerlink" title="一、激活ArcPad Data Manager扩展"></a>一、激活ArcPad Data Manager扩展</h1><p>必须先了解的是ArcPad Data Manger工具条。这个工具条是在PC上安装ArcPad时，自动安装的一个ArcGIS Desktop的扩展。</p>
 <p>既然是扩展，当然首选需要激活，在ArcMap的菜单栏中，Custom – Extensions – 勾选 “ArcPad Data Manager”，如下图：</p><span id="more"></span>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization1_Extension.png"><br>​	<br>这一扩展包含了ArcPad Data Manager 与 ArcPad Tools两部分，分别位于工具条与ArcToolbox具箱中。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization1_Toolbar.png"><br><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization1_Tools.png"></p>
+<p><img loading="lazy" width="384" height="484" style="aspect-ratio: 384 / 484; max-width: min(100%, 88vh * 384 / 484)" src="/images/blogImg/ArcPad10Synchronization1_Extension.png"><br>​	<br>这一扩展包含了ArcPad Data Manager 与 ArcPad Tools两部分，分别位于工具条与ArcToolbox具箱中。</p>
+<p><img loading="lazy" width="283" height="47" style="aspect-ratio: 283 / 47; max-width: min(100%, 88vh * 283 / 47)" src="/images/blogImg/ArcPad10Synchronization1_Toolbar.png"><br><img loading="lazy" width="261" height="140" style="aspect-ratio: 261 / 140; max-width: min(100%, 88vh * 261 / 140)" src="/images/blogImg/ArcPad10Synchronization1_Tools.png"></p>
 <h1 id="二、为-ArcGIS-Server-授权数据"><a href="#二、为-ArcGIS-Server-授权数据" class="headerlink" title="二、为 ArcGIS Server 授权数据"></a>二、为 ArcGIS Server 授权数据</h1><p>用于授权给ArcGIS Server的数据是有要求的，必须满足以下条件：</p>
 <p>（1）SDE GDB；（2）含有Global ID；（3）注册为版本。</p>
-<p>点击 <img loading="lazy" src="/images/blogImg/ArcPad10Synchronization1_Author.png"> Author Project for ArcGIS Server”，进行数据授权。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization1_Welcome.png"></p>
+<p>点击 <img loading="lazy" width="22" height="22" style="aspect-ratio: 22 / 22; max-width: min(100%, 88vh * 22 / 22)" src="/images/blogImg/ArcPad10Synchronization1_Author.png"> Author Project for ArcGIS Server”，进行数据授权。</p>
+<p><img loading="lazy" width="511" height="360" style="aspect-ratio: 511 / 360; max-width: min(100%, 88vh * 511 / 360)" src="/images/blogImg/ArcPad10Synchronization1_Welcome.png"></p>
 <p>选择需要签出的数据， </p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization1_SelectData.png"></p>
+<p><img loading="lazy" width="511" height="360" style="aspect-ratio: 511 / 360; max-width: min(100%, 88vh * 511 / 360)" src="/images/blogImg/ArcPad10Synchronization1_SelectData.png"></p>
 <p>设置空间参考范围，以及生成ArcPad地图文档的名称， </p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization1_OutOptions.png"></p>
+<p><img loading="lazy" width="511" height="360" style="aspect-ratio: 511 / 360; max-width: min(100%, 88vh * 511 / 360)" src="/images/blogImg/ArcPad10Synchronization1_OutOptions.png"></p>
 <p>设置完成后，会提示正确信息： </p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization1_Saved.png"></p>
+<p><img loading="lazy" width="488" height="192" style="aspect-ratio: 488 / 192; max-width: min(100%, 88vh * 488 / 192)" src="/images/blogImg/ArcPad10Synchronization1_Saved.png"></p>
 <p>至此，ArcPad 数据的准备就完成了。 下一篇文章，会进入 ArcGIS Server with ArcPad Capability 的发布，ArcPad如何加载和使用ArcGIS Server 服务的主题。</p>
 </div>
   <footer class="post-footer" lang="en">
@@ -189,7 +190,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -236,8 +257,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/04/09/ArcPad10Synchronization1/","identifier":"2012/04/09/ArcPad10Synchronization1/","title":"ArcPad 10 使用与同步 ArcGIS Server 的数据全攻略（一）"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

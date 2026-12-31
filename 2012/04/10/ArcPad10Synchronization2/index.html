@@ -62,14 +62,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/ArcPad10Synchronization2_AddService.png">
   <link rel="canonical" href="https://kikitamap.com/2012/04/10/ArcPad10Synchronization2/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -114,7 +108,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%8F%91%E5%B8%83-ArcGIS-Server-%E6%9C%8D%E5%8A%A1"><span class="nav-text">三、发布 ArcGIS Server 服务</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81Arcpad-%E5%8A%A0%E8%BD%BD-ArcGIS-Server-%E6%9C%8D%E5%8A%A1%E5%B9%B6%E4%BD%BF%E7%94%A8%E6%95%B0%E6%8D%AE"><span class="nav-text">四、Arcpad 加载 ArcGIS Server 服务并使用数据</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%8F%91%E5%B8%83-ArcGIS-Server-%E6%9C%8D%E5%8A%A1"><span class="nav-text">三、发布 ArcGIS Server 服务</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81Arcpad-%E5%8A%A0%E8%BD%BD-ArcGIS-Server-%E6%9C%8D%E5%8A%A1%E5%B9%B6%E4%BD%BF%E7%94%A8%E6%95%B0%E6%8D%AE"><span class="nav-text">四、Arcpad 加载 ArcGIS Server 服务并使用数据</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>继续上个话题，数据准备好了，我们就开始发布服务吧~</p>
 <h1 id="三、发布-ArcGIS-Server-服务"><a href="#三、发布-ArcGIS-Server-服务" class="headerlink" title="三、发布 ArcGIS Server 服务"></a><strong>三、发布 ArcGIS Server 服务</strong></h1><p>在进行到这一步的时候，我遇到过很多问题，有配置的问题，有数据的问题，有自己不够仔细的问题。这里总结下注意事项，帮助大家少走弯路。</p>
@@ -123,24 +124,24 @@
 </blockquote>
 <p>好，记住了这些，就开始发布服务吧，步骤和以前发布服务的方法几乎没有差异，GO ON……</p>
 <p>添加服务：</p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization2_AddService.png"></p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization2_ServiceWizard1.png"></p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization2_ServiceWizard2.png"></p>
+<p><img loading="lazy" width="304" height="358" style="aspect-ratio: 304 / 358; max-width: min(100%, 88vh * 304 / 358)" src="/images/blogImg/ArcPad10Synchronization2_AddService.png"></p>
+<p><img loading="lazy" width="612" height="480" style="aspect-ratio: 612 / 480; max-width: min(100%, 88vh * 612 / 480)" src="/images/blogImg/ArcPad10Synchronization2_ServiceWizard1.png"></p>
+<p><img loading="lazy" width="612" height="480" style="aspect-ratio: 612 / 480; max-width: min(100%, 88vh * 612 / 480)" src="/images/blogImg/ArcPad10Synchronization2_ServiceWizard2.png"></p>
 <p>注意这一步要勾选 <strong>ArcPad</strong>，使得发布的 Map Service 可以被ArcPad所支持：</p><span id="more"></span>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization2_ServiceWizard3.png"></p>
+<p><img loading="lazy" width="612" height="480" style="aspect-ratio: 612 / 480; max-width: min(100%, 88vh * 612 / 480)" src="/images/blogImg/ArcPad10Synchronization2_ServiceWizard3.png"></p>
 <p>后面几步可以保持默认……</p>
 <p>最后发布成功。</p>
 <br>
 
 <h1 id="四、Arcpad-加载-ArcGIS-Server-服务并使用数据"><a href="#四、Arcpad-加载-ArcGIS-Server-服务并使用数据" class="headerlink" title="四、Arcpad 加载 ArcGIS Server 服务并使用数据"></a><strong>四、Arcpad 加载 ArcGIS Server 服务并使用数据</strong></h1><p>保证移动设备网络与Server连通，可以使用Wifi、USB等等……</p>
 <p>在移动设备上打开ArcPad：</p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization2_MobileLaunch.jpg"></p>
+<p><img loading="lazy" width="482" height="645" style="aspect-ratio: 482 / 645; max-width: min(100%, 88vh * 482 / 645)" src="/images/blogImg/ArcPad10Synchronization2_MobileLaunch.jpg"></p>
 <p>在添加数据下拉列表中，选择”Add Data from Server“</p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization2_AddDataFromServer.png"></p>
+<p><img loading="lazy" width="482" height="644" style="aspect-ratio: 482 / 644; max-width: min(100%, 88vh * 482 / 644)" src="/images/blogImg/ArcPad10Synchronization2_AddDataFromServer.png"></p>
 <p>类型选择 ArcGIS Server ArcPad Service，地址填写服务器地址，点击刷新按钮可以显示服务列表，注意服务器地址填写完整：</p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization2_ArcPadService.jpg"></p>
+<p><img loading="lazy" width="481" height="642" style="aspect-ratio: 481 / 642; max-width: min(100%, 88vh * 481 / 642)" src="/images/blogImg/ArcPad10Synchronization2_ArcPadService.jpg"></p>
 <p>等待片刻，服务加载成功：</p>
-<p><img loading="lazy" src="/images/blogImg/ArcPad10Synchronization2_ServiceAdded.jpg"></p>
+<p><img loading="lazy" width="487" height="651" style="aspect-ratio: 487 / 651; max-width: min(100%, 88vh * 487 / 651)" src="/images/blogImg/ArcPad10Synchronization2_ServiceAdded.jpg"></p>
 </div>
   <footer class="post-footer" lang="en">
     
@@ -166,7 +167,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -213,8 +234,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/04/10/ArcPad10Synchronization2/","identifier":"2012/04/10/ArcPad10Synchronization2/","title":"ArcPad 10 使用与同步 ArcGIS Server 的数据全攻略（二）"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

@@ -69,14 +69,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/SADistance_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2012/08/10/SADistance/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -121,10 +115,17 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%AC%A7%E6%B0%8F%E8%B7%9D%E7%A6%BB%E5%B7%A5%E5%85%B7"><span class="nav-text">一、欧氏距离工具</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%88%90%E6%9C%AC%E5%8A%A0%E6%9D%83%E8%B7%9D%E7%A6%BB%E5%B7%A5%E5%85%B7"><span class="nav-text">二、成本加权距离工具</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E8%B7%AF%E5%BE%84%E8%B7%9D%E7%A6%BB%E5%B7%A5%E5%85%B7"><span class="nav-text">三、路径距离工具</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81-%E8%8E%B7%E5%BE%97%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84"><span class="nav-text">四、 获得最短路径</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%AC%A7%E6%B0%8F%E8%B7%9D%E7%A6%BB%E5%B7%A5%E5%85%B7"><span class="nav-text">一、欧氏距离工具</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%88%90%E6%9C%AC%E5%8A%A0%E6%9D%83%E8%B7%9D%E7%A6%BB%E5%B7%A5%E5%85%B7"><span class="nav-text">二、成本加权距离工具</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E8%B7%AF%E5%BE%84%E8%B7%9D%E7%A6%BB%E5%B7%A5%E5%85%B7"><span class="nav-text">三、路径距离工具</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81-%E8%8E%B7%E5%BE%97%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84"><span class="nav-text">四、 获得最短路径</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>继续总结下距离分析。如下是ArcGIS 10.x中，距离分析相关的工具：</p>
-<p><img loading="lazy" src="/images/blogImg/SADistance_Toolset.png"></p>
+<p><img loading="lazy" width="256" height="292" style="aspect-ratio: 256 / 292; max-width: min(100%, 88vh * 256 / 292)" src="/images/blogImg/SADistance_Toolset.png"></p>
 <p>ArcGIS中，主要可以通过如下的几种方式进行距离分析：</p>
 <ul>
 <li>1） 欧氏距离分析</li>
@@ -142,7 +143,7 @@
 <p>可以是感兴趣的地物的位置，数据方面，既可以是栅格数据，也可以是矢量数据。但注意：如果数据选用了栅格数据，数据中必须仅包含表示源的像元，其他像元需要是Nodata。如果选用矢量，在执行工具之时，内部会将其先转成栅格。</p>
 <p><strong>2.欧氏距离的算法</strong></p>
 <p>简单理解为：工具会求得每个像元至每个源的距离，然后取得每个像元至每个源的最短距离以输出。其中，欧氏距离是像元中心与源像元的中心的直线距离。</p>
-<p><img loading="lazy" src="/images/blogImg/SADistance_Distance.gif"></p>
+<p><img loading="lazy" width="496" height="233" style="aspect-ratio: 496 / 233; max-width: min(100%, 88vh * 496 / 233)" src="/images/blogImg/SADistance_Distance.gif"></p>
 <p>如果像元与两个或更多源之间的距离相等，则计算都基于像元扫描过程中遇到的第一个源。无法控制该扫描过程。</p>
 <p>帮助中有这样的描述：</p>
 <blockquote>
@@ -150,21 +151,21 @@
 </blockquote>
 <p><strong>3.欧氏距离输出栅格结果</strong></p>
 <p>投影平面上，像元与最近源之间的最短直线距离。如下图：</p>
-<p><img loading="lazy" src="/images/blogImg/SADistance_EucDistance.png"></p>
+<p><img loading="lazy" width="549" height="496" style="aspect-ratio: 549 / 496; max-width: min(100%, 88vh * 549 / 496)" src="/images/blogImg/SADistance_EucDistance.png"></p>
 <p><strong>4.欧氏方向输出栅格结果</strong></p>
 <p>像元与最近源之间的方位角方向（以度为单位）。使用 360 度圆，刻度 360 指北，90指东，从刻度 1 顺时针增加。值 0 供源像元使用。如下图：</p>
-<p><img loading="lazy" src="/images/blogImg/SADistance_EucDirection.png"></p>
+<p><img loading="lazy" width="550" height="497" style="aspect-ratio: 550 / 497; max-width: min(100%, 88vh * 550 / 497)" src="/images/blogImg/SADistance_EucDirection.png"></p>
 <p>5.欧氏分配输出栅格结果</p>
 <p>输出的每个像元都是距其最近源的值。如下图：</p>
-<p><img loading="lazy" src="/images/blogImg/SADistance_EucAllocation.png"></p>
+<p><img loading="lazy" width="511" height="469" style="aspect-ratio: 511 / 469; max-width: min(100%, 88vh * 511 / 469)" src="/images/blogImg/SADistance_EucAllocation.png"></p>
 <h1 id="二、成本加权距离工具"><a href="#二、成本加权距离工具" class="headerlink" title="二、成本加权距离工具"></a><strong>二、成本加权距离工具</strong></h1><p>成本加权距离工具可以看成是对欧氏直线距离的进一步修改，将经过某个像元的距离赋以成本因素。举个简单的例子，翻过一座山到达目的地是最短的直线距离，绕行这座山距离较长，但是更节省时间和体力，那就后者的成本加权距离最短了。</p>
 <p>1）<strong>成本距离（Cost Distance）</strong>：求得每个像元至最近源的成本距离。<br>2）<strong>成本回溯链接（Cost back link）</strong>：求的一个方向栅格，可以从任意像元沿最小成本路径返回最近源。<br>3）<strong>成本分配（Cost Allocation）</strong>：求得每个像元的最近的源。<br>4）<strong>成本路径（Cost Patch）</strong>：求的任意像元到最近源的最小成本路径。</p>
 <p><strong>TIPS：</strong></p>
 <ul>
 <li>成本栅格可以是整形或者浮点型，但是其值中不能含有负值或者0。成本栅格中的Nodata视为障碍。</li>
-<li>成本距离输出栅格数据<br>这里的简单示例中，下面一层黑白渲染的是成本栅格，颜色深的像元代表成本比较高，反之较低。结果如下：<br><img loading="lazy" src="/images/blogImg/SADistance_CostDistance.png"></li>
-<li>成本距离回溯链接<br>要注意的是，它并不会求的要返回哪一个源像元以及如何返回。而是记录从任意像元回溯到最近源的路径上，每个像元向下一个像元指向的方向，这个方向以0-8的代码形式记录。如下图：<br><img loading="lazy" src="/images/blogImg/SADistance_CostBacklink1.png"><br><img loading="lazy" src="/images/blogImg/SADistance_CostBacklink2.png"></li>
-<li>成本距离分配<br>这个类似于前面的欧氏距离分配，得到的是每个像元至最近源的成本距离。<br><img loading="lazy" src="/images/blogImg/SADistance_CostAllocation.png"></li>
+<li>成本距离输出栅格数据<br>这里的简单示例中，下面一层黑白渲染的是成本栅格，颜色深的像元代表成本比较高，反之较低。结果如下：<br><img loading="lazy" width="577" height="500" style="aspect-ratio: 577 / 500; max-width: min(100%, 88vh * 577 / 500)" src="/images/blogImg/SADistance_CostDistance.png"></li>
+<li>成本距离回溯链接<br>要注意的是，它并不会求的要返回哪一个源像元以及如何返回。而是记录从任意像元回溯到最近源的路径上，每个像元向下一个像元指向的方向，这个方向以0-8的代码形式记录。如下图：<br><img loading="lazy" width="229" height="145" style="aspect-ratio: 229 / 145; max-width: min(100%, 88vh * 229 / 145)" src="/images/blogImg/SADistance_CostBacklink1.png"><br><img loading="lazy" width="522" height="468" style="aspect-ratio: 522 / 468; max-width: min(100%, 88vh * 522 / 468)" src="/images/blogImg/SADistance_CostBacklink2.png"></li>
+<li>成本距离分配<br>这个类似于前面的欧氏距离分配，得到的是每个像元至最近源的成本距离。<br><img loading="lazy" width="525" height="464" style="aspect-ratio: 525 / 464; max-width: min(100%, 88vh * 525 / 464)" src="/images/blogImg/SADistance_CostAllocation.png"></li>
 </ul>
 <h1 id="三、路径距离工具"><a href="#三、路径距离工具" class="headerlink" title="三、路径距离工具"></a><strong>三、路径距离工具</strong></h1><p>路径距离工具与成本距离相似，也可以确定从某个源到栅格上各像元位置的最小累积行程成本。但是，路径距离不仅可计算成本表面的累积成本，而且会考虑到行驶的实际曲面距离，和影响到移动总成本的水平和垂直因子。主要包含这几个工具</p>
 <p>1）<strong>路径距离（Path Distance）</strong><br>2）<strong>路径回溯链接（Path back link）</strong><br>3）<strong>路径分配（Path Allocation）</strong></p>
@@ -173,20 +174,20 @@
 <p><a target="_blank" rel="noopener" href="http://resources.arcgis.com/en/help/main/10.1/#/How_the_horizontal_and_vertical_factors_affect_path_distance/009z000000z9000000/">http://resources.arcgis.com/en/help/main/10.1/#/How_the_horizontal_and_vertical_factors_affect_path_distance&#x2F;009z000000z9000000&#x2F;</a></p>
 <h1 id="四、-获得最短路径"><a href="#四、-获得最短路径" class="headerlink" title="四、 获得最短路径"></a><strong>四、 获得最短路径</strong></h1><p>1.成本距离路径</p>
 <p>任意像元到最近源的最小成本路径，需要引用到上面工具中生成的成本距离和成本回溯链接栅格数据。如下图：</p>
-<p><img loading="lazy" src="/images/blogImg/SADistance_ShortestPath.png"></p>
+<p><img loading="lazy" width="364" height="337" style="aspect-ratio: 364 / 337; max-width: min(100%, 88vh * 364 / 337)" src="/images/blogImg/SADistance_ShortestPath.png"></p>
 <p>2.廊道</p>
 <p>另外要说的是廊道分析工具（Corridor）。此工具用于计算两个成本栅格的累积成本栅格结果，为了求得从一个源到另一个源且经过该像元位置的最小成本路径。</p>
 <p>输出栅格不是单个最小成本路径，但会得到源之间累积成本的范围。</p>
 <p>最后我们可以配合其他工具将小于某一阈值的结果提取出来，例如工具Extract by Attribute提取，或者通过Con进行条件赋值等等方法，获取结果。</p>
 <p>如下如所示：</p>
 <p>学校A、B成本距离分析结果：</p>
-<p><img loading="lazy" src="/images/blogImg/SADistance_CostAB.png"></p>
+<p><img loading="lazy" width="553" height="529" style="aspect-ratio: 553 / 529; max-width: min(100%, 88vh * 553 / 529)" src="/images/blogImg/SADistance_CostAB.png"></p>
 <p>学校C、D、E的成本距离分析结果：</p>
-<p><img loading="lazy" src="/images/blogImg/SADistance_CostCDE.png"></p>
+<p><img loading="lazy" width="557" height="527" style="aspect-ratio: 557 / 527; max-width: min(100%, 88vh * 557 / 527)" src="/images/blogImg/SADistance_CostCDE.png"></p>
 <p>有此两个距离成本结果，来分析得到A、B到C、D、E之间的廊道，也就是两组源之间的最小累积成本距离。</p>
-<p><img loading="lazy" src="/images/blogImg/SADistance_Corridor.png"></p>
+<p><img loading="lazy" width="575" height="539" style="aspect-ratio: 575 / 539; max-width: min(100%, 88vh * 575 / 539)" src="/images/blogImg/SADistance_Corridor.png"></p>
 <p>然后结果中我们可以按照一定的阈值来提取结果。例如累积成本在75以下的我才能接受：</p>
-<p><img loading="lazy" src="/images/blogImg/SADistance_Corridor2.png"></p>
+<p><img loading="lazy" width="425" height="389" style="aspect-ratio: 425 / 389; max-width: min(100%, 88vh * 425 / 389)" src="/images/blogImg/SADistance_Corridor2.png"></p>
 <p>至此，空间分析中的距离分析工具总结结束。</p>
 </div>
   <footer class="post-footer" lang="en">
@@ -213,7 +214,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -260,8 +281,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/08/10/SADistance/","identifier":"2012/08/10/SADistance/","title":"空间分析之距离分析"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

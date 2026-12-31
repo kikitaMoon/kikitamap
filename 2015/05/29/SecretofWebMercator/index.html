@@ -59,14 +59,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/SecretofWebMercator_Speriod.png">
   <link rel="canonical" href="https://kikitamap.com/2015/05/29/SecretofWebMercator/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -111,7 +105,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Web-Mercator-%E5%A6%82%E4%BD%95%E5%AE%9A%E4%B9%89%EF%BC%9F"><span class="nav-text">Web Mercator 如何定义？</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1"><span class="nav-text">1</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2"><span class="nav-text">2</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Web-Mercator-%E7%9A%84%E9%98%B4%E6%9A%97%E9%9D%A2"><span class="nav-text">Web Mercator 的阴暗面</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%8D%E5%86%8D%E6%B7%B7%E4%B9%B1%E7%9A%84-ID"><span class="nav-text">不再混乱的 ID</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Web-Mercator-%E5%A6%82%E4%BD%95%E5%AE%9A%E4%B9%89%EF%BC%9F"><span class="nav-text">Web Mercator 如何定义？</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1"><span class="nav-text">1</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2"><span class="nav-text">2</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Web-Mercator-%E7%9A%84%E9%98%B4%E6%9A%97%E9%9D%A2"><span class="nav-text">Web Mercator 的阴暗面</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%8D%E5%86%8D%E6%B7%B7%E4%B9%B1%E7%9A%84-ID"><span class="nav-text">不再混乱的 ID</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>网上已经有好多作者都不吝笔墨，写了好多有关 Web Mercator这个坐标系的前世今生。多搜罗多摄入，我们会得到很多有用的信息。今天讨论到 3758，3857，102100，900913…… 这些ID又一石激起千层浪，看来整理总结下还是有点必要。</p>
 <br>
@@ -135,17 +136,17 @@
 <p>Angular Unit: Degree (0.0174532925199433)<br>Prime Meridian: Greenwich (0.0)<br>Datum: D_WGS_1984<br>  Spheroid: WGS_1984<br>    Semimajor Axis: 6378137.0<br>    Semiminor Axis: 6356752.314245179<br>    Inverse Flattening: 298.257223563</p>
 </blockquote>
 <p>通过参数描述，我们知道 WGS 1984 是一个长半轴(a)为6378137，短半轴（b）为6356752.314245179 的椭球体，扁率(f)为298.257223563，f&#x3D;(a-b)&#x2F;a 。</p>
-<p><img loading="lazy" src="/images/blogImg/SecretofWebMercator_Speriod.png"></p>
+<p><img loading="lazy" width="277" height="277" style="aspect-ratio: 277 / 277; max-width: min(100%, 88vh * 277 / 277)" src="/images/blogImg/SecretofWebMercator_Speriod.png"></p>
 <br>
 
 
 
 <h2 id="2"><a href="#2" class="headerlink" title="2"></a>2</h2><p><strong>Web Mercator 坐标系使用的投影方法不是严格意义的墨卡托投影，而是一个被 EPSG（European Petroleum Survey Group）称为</strong>伪墨卡托<strong>的投影方法，这个伪墨卡托投影方法的大名是 Popular Visualization Pseudo Mercator，PVPM。</strong> 看起来就觉得这个投影方法不是很严谨的样子，大众化的？受欢迎的？可视化伪墨卡托投影……</p>
 <p>因为这个坐标系统是 Google Map 最先使用的，或者更确切地说，是Google 最先发明的。在投影过程中，将表示地球的参考椭球体近似的作为正球体处理（正球体半径 R &#x3D; 椭球体半长轴 a）。这也是为什么在 ArcGIS 中我们经常看到这个坐标系叫 **WGS 1984 Web Mercator (Auxiliary Sphere)**。Auxiliary Sphere 就是在告知你，这个坐标在投影过程中，将椭球体近似为正球体做投影变换，虽然基准面是WGS 1984 椭球面。</p>
-<p><img loading="lazy" src="/images/blogImg/SecretofWebMercator_Geodesic.png"></p>
+<p><img loading="lazy" width="230" height="255" style="aspect-ratio: 230 / 255; max-width: min(100%, 88vh * 230 / 255)" src="/images/blogImg/SecretofWebMercator_Geodesic.png"></p>
 <p>后来，Web Mercator 在 Web 地图领域被广泛使用，这个坐标系就名声大噪。尽管这个坐标系由于精度问题一度不被GIS专业人士接受，但最终 EPSG 还是给了 WKID:3857。</p>
 <p>下面放一张在 EPSG 官网上找到的3857坐标的具体参数介绍，供参考：</p>
-<p><img loading="lazy" src="/images/blogImg/SecretofWebMercator_Name.png"></p>
+<p><img loading="lazy" width="859" height="726" style="aspect-ratio: 859 / 726; max-width: min(100%, 88vh * 859 / 726)" srcset="/images/inline/5af64bc8cc81bf2f6ca2.webp 400w, /images/inline/50ab0ccc982ae077b919.webp 680w, /images/blogImg/SecretofWebMercator_Name.png 859w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SecretofWebMercator_Name.png"></p>
 <br>
 
 <br>
@@ -158,7 +159,7 @@
 <p>拒绝给这个坐标系分配 坐标系ID 的原话是这样的：</p>
 <p><strong>“</strong> The projected coordinate reference system originally lacked an official spatial reference identifier (SRID), and the Geodesy subcommittee of the OGP’s Geomatics committee (also known as EPSG) refused to provide it with one, declaring “We have reviewed the coordinate reference system used by Microsoft, Google, etc. and believe that it is technically flawed. We will not devalue the EPSG dataset by including such inappropriate geodesy and cartography.”  <strong>”</strong></p>
 <p>这不是EPSG 冷酷无情无理取闹，从技术角度看是有原因的。简而言之，主要原因在于基准面被篡改后，本来是等角投影的Mercator坐标变换算法，不再等角了，而是近似等角，也就是出现角度变形。这种变形势必影响了坐标的精度，如下是某位GIS专家给出的概要说明（闪亮的最后一条）：</p>
-<p><img loading="lazy" src="/images/blogImg/SecretofWebMercator_darkside.png"></p>
+<p><img loading="lazy" width="800" height="616" style="aspect-ratio: 800 / 616; max-width: min(100%, 88vh * 800 / 616)" srcset="/images/inline/f4bae25b0c33183e8e6a.webp 400w, /images/blogImg/SecretofWebMercator_darkside.png 800w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SecretofWebMercator_darkside.png"></p>
 <p>如果你想进一步关心细节，想知道这位专家对 Web Mercator 的 dark side 的深入见解，点<a target="_blank" rel="noopener" href="http://hydrometronics.com/downloads/Web%20Mercator%20-%20Non-Conformal,%20Non-Mercator%20%28notes%29.pdf">这里</a>看看。</p>
 <br>
 
@@ -177,7 +178,7 @@
 <p><strong>ESRI:102113</strong>   Esri内部使用ID，与 EPSG:3785 相应。已被弃用。</p>
 <p><strong>ESRI:102100</strong>   Esri内部使用ID，与 EPSG:3857 相应。</p>
 <p>因此，细心地话，会发现在 ArcGIS Server 的REST 服务页面中，Web Mercator 的空间参考会记做： <strong>102100(3857)</strong></p>
-<p><img loading="lazy" src="/images/blogImg/SecretofWebMercator_3857.png"></p>
+<p><img loading="lazy" width="616" height="272" style="aspect-ratio: 616 / 272; max-width: min(100%, 88vh * 616 / 272)" srcset="/images/inline/8be17b833e55869a7aa7.webp 400w, /images/blogImg/SecretofWebMercator_3857.png 616w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SecretofWebMercator_3857.png"></p>
 <br>
 
 <br>
@@ -219,7 +220,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -266,8 +287,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/05/29/SecretofWebMercator/","identifier":"2015/05/29/SecretofWebMercator/","title":"Web Mercator 公开的小秘密"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

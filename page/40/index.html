@@ -51,14 +51,8 @@
 <meta property="article:tag" content="spatial inteligence,AI,3D,tech-enhanced geography,geospatial AI">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/page/40/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -108,7 +102,7 @@
   </div>
 
   <div class="post-body" itemprop="articleBody"><p>继续总结下距离分析。如下是ArcGIS 10.x中，距离分析相关的工具：</p>
-<p><img loading="lazy" src="/images/blogImg/SADistance_Toolset.png"></p>
+<p><img loading="lazy" width="256" height="292" style="aspect-ratio: 256 / 292; max-width: min(100%, 88vh * 256 / 292)" src="/images/blogImg/SADistance_Toolset.png"></p>
 <p>ArcGIS中，主要可以通过如下的几种方式进行距离分析：</p>
 <ul>
 <li>1） 欧氏距离分析</li>
@@ -146,10 +140,10 @@
 
   <div class="post-body" itemprop="articleBody"><h1 id="一、WHY-DENSITY-？"><a href="#一、WHY-DENSITY-？" class="headerlink" title="一、WHY DENSITY ？"></a>一、WHY DENSITY ？</h1><p>通过密度分析，我们可以讲测量的来的点或者线生成连续表面，从而可以找出那些地方点或者线比较集中。也就是，密度分析是根据输入要素数据计算整个区域的数据聚集状况。</p>
 <p>密度分析是通过离散点数据或者线数据进行内插的过程，根据插值原理不同，主要是分为核密度分析和普通的点\线密度分析。核密度分心中，落入搜索区的点具有不同的权重，靠近搜索中心的点或线会被赋予较大的权重，反之，权重较小，它的计算结果分布较平滑。在普通的点\线密度分析中，落在搜索区域内的点或线有相同的权重，先对其求和，再除以搜索区域的大小，从而得到每个点的密度值。</p>
-<p><img loading="lazy" src="/images/blogImg/SADensity_Demo.png"></p>
+<p><img loading="lazy" width="480" height="317" style="aspect-ratio: 480 / 317; max-width: min(100%, 88vh * 480 / 317)" src="/images/blogImg/SADensity_Demo.png"></p>
 <h1 id="二、HOWTO-DENSITY-？"><a href="#二、HOWTO-DENSITY-？" class="headerlink" title="二、HOWTO DENSITY ？"></a><strong>二、HOWTO DENSITY ？</strong></h1><p>ArcGIS 的空间分析工具箱中提供了密度分析工具集中的三个工具：</p>
-<p><img loading="lazy" src="/images/blogImg/SADensity_Tool.png"></p>
-<h2 id="1-Kernel-Density（核密度分析）"><a href="#1-Kernel-Density（核密度分析）" class="headerlink" title="1. Kernel Density（核密度分析）"></a><strong>1. Kernel Density（核密度分析）</strong></h2><p><img loading="lazy" src="/images/blogImg/SADensity_Tool2.png"></p>
+<p><img loading="lazy" width="200" height="141" style="aspect-ratio: 200 / 141; max-width: min(100%, 88vh * 200 / 141)" src="/images/blogImg/SADensity_Tool.png"></p>
+<h2 id="1-Kernel-Density（核密度分析）"><a href="#1-Kernel-Density（核密度分析）" class="headerlink" title="1. Kernel Density（核密度分析）"></a><strong>1. Kernel Density（核密度分析）</strong></h2><p><img loading="lazy" width="747" height="595" style="aspect-ratio: 747 / 595; max-width: min(100%, 88vh * 747 / 595)" src="/images/blogImg/SADensity_Tool2.png"></p>
 <p>输入值可以是点或者线。</p></div>
   <a class="read-more" href="/2012/08/06/SADensity/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
@@ -177,7 +171,7 @@
   <div class="post-body" itemprop="articleBody"><p>高斯克吕格平面直角坐标系是投影坐标系的一种，根据我国的地理情况，为建立地形图的测量控制和城市、矿山等区域性的测量控制，早在1952年决定，采用高斯克吕格平面直角坐标系。</p>
 <h1 id="投影面的形成："><a href="#投影面的形成：" class="headerlink" title="投影面的形成："></a><strong>投影面的形成：</strong></h1><p>椭球面是不可展曲面，无论如何选择投影函数，椭球面上的元素，投影到平面上，都会产生变形（角度、长度、面积）。高斯投影是一种等角投影（正形投影），又称为横轴椭圆柱等角投影。想象用一个椭球柱面横套在椭球外面，并与某一条子午线相切，椭球的柱的中心轴通过椭球中心，然后用一定的投影方法将中央子午线两侧各一定经差范围内的地区投影到椭圆柱面上，再将此柱展开即成为投影面。</p>
 <h1 id="坐标系的定义："><a href="#坐标系的定义：" class="headerlink" title="坐标系的定义："></a><strong>坐标系的定义：</strong></h1><p>在投影面上，中央经线和赤道的投影都是直线，并且以中央经线和赤道的交点作为坐标原点，以中央经线的投影为纵坐标，以赤道的投影为横坐标，这就形成了高斯平面直角坐标系。</p>
-<p><img loading="lazy" src="/images/blogImg/AboutGaussKruger_Defination.jpg"></p>
+<p><img loading="lazy" width="380" height="283" style="aspect-ratio: 380 / 283; max-width: min(100%, 88vh * 380 / 283)" src="/images/blogImg/AboutGaussKruger_Defination.jpg"></p>
 <h1 id="分带投影："><a href="#分带投影：" class="headerlink" title="分带投影："></a><strong>分带投影：</strong></h1><p>高斯投影对投影函数的选择条件：</p>
 <p>  1）椭球面上的任意角度投影到平面后保持不变；</p>
 <p>  2）作为平面坐标轴的中央经线，投影后是一条直线，并且是投影点的对称轴；</p></div>
@@ -304,7 +298,7 @@
 </tr>
 </tbody></table>
 <p>补充，方便直观理解，看看中国境内的重要经纬线：</p>
-<p><img loading="lazy" src="/images/blogImg/ChineseUTMZone_1.gif"><img loading="lazy" src="/images/blogImg/ChineseUTMZone_2.gif"></p>
+<p><img loading="lazy" width="384" height="277" style="aspect-ratio: 384 / 277; max-width: min(100%, 88vh * 384 / 277)" src="/images/blogImg/ChineseUTMZone_1.gif"><img loading="lazy" width="504" height="375" style="aspect-ratio: 504 / 375; max-width: min(100%, 88vh * 504 / 375)" src="/images/blogImg/ChineseUTMZone_2.gif"></p>
 </div>
   
 </article>
@@ -320,7 +314,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -367,8 +381,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":false}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   
 

@@ -70,14 +70,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/CreatePythonTool2_Result.png">
   <link rel="canonical" href="https://kikitamap.com/2015/09/02/CreatePythonTool2/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -122,13 +116,20 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E5%87%86%E5%A4%87Python%E8%84%9A%E6%9C%AC%E6%96%87%E4%BB%B6"><span class="nav-text">1 准备Python脚本文件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E8%84%9A%E6%9C%AC%E5%B7%A5%E5%85%B7%E5%8F%82%E6%95%B0%E9%85%8D%E7%BD%AE"><span class="nav-text">2 脚本工具参数配置</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E6%B6%88%E6%81%AF"><span class="nav-text">3 消息</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E6%98%BE%E7%A4%BA%E7%BB%93%E6%9E%9C%E5%9B%BE%E5%B1%82"><span class="nav-text">4 显示结果图层</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E9%85%8D%E7%BD%AE%E8%B7%AF%E5%BE%84"><span class="nav-text">5 配置路径</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6-%E5%B8%AE%E5%8A%A9%E6%96%87%E6%A1%A3"><span class="nav-text">6 帮助文档</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E5%87%86%E5%A4%87Python%E8%84%9A%E6%9C%AC%E6%96%87%E4%BB%B6"><span class="nav-text">1 准备Python脚本文件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E8%84%9A%E6%9C%AC%E5%B7%A5%E5%85%B7%E5%8F%82%E6%95%B0%E9%85%8D%E7%BD%AE"><span class="nav-text">2 脚本工具参数配置</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E6%B6%88%E6%81%AF"><span class="nav-text">3 消息</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E6%98%BE%E7%A4%BA%E7%BB%93%E6%9E%9C%E5%9B%BE%E5%B1%82"><span class="nav-text">4 显示结果图层</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E9%85%8D%E7%BD%AE%E8%B7%AF%E5%BE%84"><span class="nav-text">5 配置路径</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6-%E5%B8%AE%E5%8A%A9%E6%96%87%E6%A1%A3"><span class="nav-text">6 帮助文档</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>上一篇中我们了解到有两种方式在 ArcGIS 中创建 Python工具，这一篇就来看看如何在标准工具箱中创建脚本工具。</p>
 <br>
 
 <p>ArcGIS Help 中脚本工具的帮助过于枯燥，在这里，我以一个具体的实例来总结构建脚本工具的过程，我要实现的需求是做个快速实现羽化边界效果的小工具，预期得到如下的效果：</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_Result.png"></p>
+<p><img loading="lazy" width="633" height="483" style="aspect-ratio: 633 / 483; max-width: min(100%, 88vh * 633 / 483)" srcset="/images/inline/d2e2669866e0f809f5e4.webp 400w, /images/blogImg/CreatePythonTool2_Result.png 633w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CreatePythonTool2_Result.png"></p>
 <p>上面效果在ArcMap中完全可以手工运行几个工具实现，但是过程稍微繁琐，那么需求来了，如何做个自定的一键生成羽化边界的小工具？</p>
 <br>
 
@@ -141,7 +142,7 @@
 <blockquote>
 <p>脚本中我希望根据指定环间距自动生成一个9环的缓冲面，然后添加一个字段，用于存储给各个缓冲面的透明度百分比。</p>
 <p>看下图就知道我想做什么了：</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_Detail.png"></p>
+<p><img loading="lazy" width="939" height="887" style="aspect-ratio: 939 / 887; max-width: min(100%, 88vh * 939 / 887)" srcset="/images/inline/5ff0d99f5453320ef3f2.webp 400w, /images/inline/c27a24ce64afff9650e1.webp 680w, /images/blogImg/CreatePythonTool2_Detail.png 939w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CreatePythonTool2_Detail.png"></p>
 </blockquote>
 <br>
 
@@ -154,16 +155,16 @@
 
 <h2 id="2-脚本工具参数配置"><a href="#2-脚本工具参数配置" class="headerlink" title="2 脚本工具参数配置"></a>2 脚本工具参数配置</h2><p>有了py文件之后，如何把它塞进工具箱里呢？</p>
 <p>在ArcMap的Catalog窗口中，找一个自己喜欢的任意文件夹，新建一个Toolbox，然后右键  Add –&gt; Script，进入向导，这些操作如果不了解，可以点 <a target="_blank" rel="noopener" href="http://desktop.arcgis.com/zh-cn/desktop/latest/analyze/creating-tools/adding-a-script-tool.htm"><strong>这里</strong></a> 查查帮助，照着做即可，不赘述。</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_Tool.png"></p>
+<p><img loading="lazy" width="210" height="74" style="aspect-ratio: 210 / 74; max-width: min(100%, 88vh * 210 / 74)" src="/images/blogImg/CreatePythonTool2_Tool.png"></p>
 <p>这里我主要说说参数传递。</p>
 <p>我希望做好的工具中，我只去指定三个参数，分别是：输入的兴趣区域面（input Feature ），多环缓冲的环间距（Single Ring width ），输出结果（output Feature ）。预览下工具界面：</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_UsingTool.png"></p>
+<p><img loading="lazy" width="914" height="441" style="aspect-ratio: 914 / 441; max-width: min(100%, 88vh * 914 / 441)" srcset="/images/inline/90db99f543557f1b6187.webp 400w, /images/inline/e9bc408965889752a3cb.webp 680w, /images/blogImg/CreatePythonTool2_UsingTool.png 914w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CreatePythonTool2_UsingTool.png"></p>
 <br>
 
 <p>那么问题又来了，这三个参数如何从工具界面传给真正执行工具的 python 脚本？我们需要对前面的脚本参数定义部分做个修改，使用 arcpy 提供的 **<code>GetParameterAsText()</code>**函数即可在工具界面和脚本之间传递参数。用下面的代码替换前面对这三个参数的替换：</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Script Tool Parameters</span></span><br><span class="line">InputFeature = arcpy.GetParameterAsText(<span class="number">0</span>)</span><br><span class="line">SingleRingWidth = arcpy.GetParameterAsText(<span class="number">1</span>)</span><br><span class="line">OutputFeature = arcpy.GetParameterAsText(<span class="number">2</span>)</span><br></pre></td></tr></table></figure>
 <p>对应的脚本工具参数配置：</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_Paras.png"></p>
+<p><img loading="lazy" width="434" height="326" style="aspect-ratio: 434 / 326; max-width: min(100%, 88vh * 434 / 326)" src="/images/blogImg/CreatePythonTool2_Paras.png"></p>
 <blockquote>
 <p>为工具配置参数的时候，有2个原则需要遵守：</p>
 </blockquote>
@@ -174,11 +175,11 @@
 <br>
 
 <p>修改Python脚本文件后，现在就运行工具，发现可以得到预期的结果：</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_UsingTool2.png"></p>
+<p><img loading="lazy" width="965" height="545" style="aspect-ratio: 965 / 545; max-width: min(100%, 88vh * 965 / 545)" srcset="/images/inline/7579c0737788c8e923de.webp 400w, /images/inline/48a2ab00d0efd1d5bc56.webp 680w, /images/blogImg/CreatePythonTool2_UsingTool2.png 965w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CreatePythonTool2_UsingTool2.png"></p>
 <br>
 
 <p>但是有点不完美，就是在工具的运行过程中，工具给我返回的信息并不充足，我只知道 “Running Script EasyFeathering …”，而不了解工具在做什么，执行到了哪个步骤。这不是好的体验。</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_RunningTool.png"></p>
+<p><img loading="lazy" width="485" height="366" style="aspect-ratio: 485 / 366; max-width: min(100%, 88vh * 485 / 366)" srcset="/images/inline/f3d6881ec282f6fb1746.webp 400w, /images/blogImg/CreatePythonTool2_RunningTool.png 485w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CreatePythonTool2_RunningTool.png"></p>
 <br>
 
 <br>
@@ -190,7 +191,7 @@
 <br>
 
 <p>这样在工具的执行过程中，我就收到了消息：</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_FinishingTool.png"></p>
+<p><img loading="lazy" width="572" height="456" style="aspect-ratio: 572 / 456; max-width: min(100%, 88vh * 572 / 456)" srcset="/images/inline/c0660ec51499631b3fde.webp 400w, /images/blogImg/CreatePythonTool2_FinishingTool.png 572w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CreatePythonTool2_FinishingTool.png"></p>
 <p>到这里，工具的功能部分就完成了。</p>
 <br>
 
@@ -202,24 +203,24 @@
 <ol>
 <li>为输出参数配置模板图层。</li>
 </ol>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_Template.png"></p>
+<p><img loading="lazy" width="441" height="574" style="aspect-ratio: 441 / 574; max-width: min(100%, 88vh * 441 / 574)" src="/images/blogImg/CreatePythonTool2_Template.png"></p>
 <ol start="2">
 <li>在处理设置中，激活设置</li>
 </ol>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_GpSetting.png"></p>
+<p><img loading="lazy" width="425" height="536" style="aspect-ratio: 425 / 536; max-width: min(100%, 88vh * 425 / 536)" src="/images/blogImg/CreatePythonTool2_GpSetting.png"></p>
 <p>这样在运行工具之后，结果即自动添加显示。</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_final.png"></p>
+<p><img loading="lazy" width="598" height="507" style="aspect-ratio: 598 / 507; max-width: min(100%, 88vh * 598 / 507)" srcset="/images/inline/2f219c97baa2e3d6c832.webp 400w, /images/blogImg/CreatePythonTool2_final.png 598w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CreatePythonTool2_final.png"></p>
 <br>
 
 <br>
 
 <h2 id="5-配置路径"><a href="#5-配置路径" class="headerlink" title="5 配置路径"></a>5 配置路径</h2><p>如果是在本机使用脚本工具，一般我们会使用绝对路径，但是如果希望分享自己的工具给别人，就要考虑路径问题，也就是新用户运行脚本工具时，相关的脚本文件和其他用到的资源能否访问到。我的工具按照如下的结构组织：</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_Folder.png"></p>
+<p><img loading="lazy" width="270" height="119" style="aspect-ratio: 270 / 119; max-width: min(100%, 88vh * 270 / 119)" src="/images/blogImg/CreatePythonTool2_Folder.png"></p>
 <br>
 
 <p>在脚本工具的属性中，可以配置存储相对路径引用 py 文件：</p>
 <p>PS：但是不要想太多，这个设置仅仅会将脚本文件所在位置按照相对路径存储，而不会将脚本内部的路径进行转换。</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_Relative.png"></p>
+<p><img loading="lazy" width="431" height="564" style="aspect-ratio: 431 / 564; max-width: min(100%, 88vh * 431 / 564)" src="/images/blogImg/CreatePythonTool2_Relative.png"></p>
 <br>
 
 <p>这个示例中我还需要用到一个图层文件作为模板，如果希望使用相对路径使用，就建议将符号化信息写在脚本内部，而不是在参数窗口中配置。所以，要继续修改下Python脚本文件。</p>
@@ -233,9 +234,9 @@
 
 <h2 id="6-帮助文档"><a href="#6-帮助文档" class="headerlink" title="6 帮助文档"></a>6 帮助文档</h2><p>还可以进一步为工具添加帮助文档，让更多的人了解如何使用这个工具。</p>
 <p>在ArcCatalog 或者ArcMap的Catalog 中，在脚本工具上右键，点击 Item Description 菜单，点击 Edit 就可以对工具的帮助文档进行编辑。</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_helpDoc.png"></p>
+<p><img loading="lazy" width="1019" height="980" style="aspect-ratio: 1019 / 980; max-width: min(100%, 88vh * 1019 / 980)" srcset="/images/inline/4a46d18be0513e9800d0.webp 400w, /images/inline/d2fa17b597d40d28cde2.webp 680w, /images/blogImg/CreatePythonTool2_helpDoc.png 1019w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CreatePythonTool2_helpDoc.png"></p>
 <p>这样当别人打开你的工具时，就看到帮助喽。</p>
-<p><img loading="lazy" src="/images/blogImg/CreatePythonTool2_ToolInterface.png"></p>
+<p><img loading="lazy" width="781" height="558" style="aspect-ratio: 781 / 558; max-width: min(100%, 88vh * 781 / 558)" srcset="/images/inline/4a7d8651ac0d63927dcc.webp 400w, /images/inline/54be004f36f44092eede.webp 680w, /images/blogImg/CreatePythonTool2_ToolInterface.png 781w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CreatePythonTool2_ToolInterface.png"></p>
 <br>
 
 <p>好啦，关于ArcGIS 中使用脚本工具的过程就说到这里。</p>
@@ -264,7 +265,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -311,8 +332,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/09/02/CreatePythonTool2/","identifier":"2015/09/02/CreatePythonTool2/","title":"在ArcGIS中创建Python工具（二）"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

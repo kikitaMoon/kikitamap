@@ -61,14 +61,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/UploadCodetoPyPI_Login.png">
   <link rel="canonical" href="https://kikitamap.com/2015/07/09/UploadCodetoPyPI/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -113,7 +107,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E5%87%86%E5%A4%87%E5%8F%91%E5%B8%83"><span class="nav-text">1  准备发布</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%B3%A8%E5%86%8C%E7%99%BB%E5%BD%95"><span class="nav-text">2 注册登录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E4%B8%8A%E4%BC%A0%E5%8F%91%E5%B8%83"><span class="nav-text">3 上传发布</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E6%9B%B4%E6%96%B0%E6%A8%A1%E5%9D%97"><span class="nav-text">4 更新模块</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E5%87%86%E5%A4%87%E5%8F%91%E5%B8%83"><span class="nav-text">1  准备发布</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%B3%A8%E5%86%8C%E7%99%BB%E5%BD%95"><span class="nav-text">2 注册登录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E4%B8%8A%E4%BC%A0%E5%8F%91%E5%B8%83"><span class="nav-text">3 上传发布</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E6%9B%B4%E6%96%B0%E6%A8%A1%E5%9D%97"><span class="nav-text">4 更新模块</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>我们可以把自己的代码，尤其是期待分享的得意代码，上传分享到第三方Python模块的“集中营” —— **<a target="_blank" rel="noopener" href="https://pypi.python.org/">PyPI</a>**，如果没有账号，可以注册个先。</p>
 <br>
@@ -125,27 +126,27 @@
 <br>
 
 <h2 id="2-注册登录"><a href="#2-注册登录" class="headerlink" title="2 注册登录"></a>2 注册登录</h2><p>使用命令行窗口，跳转到要发布的py所在的文件夹目录，首先进行注册登录，让命令行上传工具知道我的PyPI账户和密码。输入命令：**<code>python setup.py register</code>**，选择 1，输入账户和密码，并且保存登录信息，下次上传可以跳过这个步骤。</p>
-<p><img loading="lazy" src="/images/blogImg/UploadCodetoPyPI_Login.png"></p>
+<p><img loading="lazy" width="791" height="365" style="aspect-ratio: 791 / 365; max-width: min(100%, 88vh * 791 / 365)" src="/images/blogImg/UploadCodetoPyPI_Login.png"></p>
 <br><span id="more"></span>
 
 <h2 id="3-上传发布"><a href="#3-上传发布" class="headerlink" title="3 上传发布"></a>3 上传发布</h2><p>接着在命令行窗口中，输入命令： **<code>python setup.py sdist upload</code>**：</p>
-<p><img loading="lazy" src="/images/blogImg/UploadCodetoPyPI_upload.png"></p>
+<p><img loading="lazy" width="810" height="458" style="aspect-ratio: 810 / 458; max-width: min(100%, 88vh * 810 / 458)" srcset="/images/inline/eed4b564fc662e008ad4.webp 400w, /images/inline/c2887de04e7a350303c0.webp 680w, /images/blogImg/UploadCodetoPyPI_upload.png 810w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/UploadCodetoPyPI_upload.png"></p>
 <p>看到 OK 即上传成功。到 PyPI 自己的账户下看看吧。</p>
-<p><img loading="lazy" src="/images/blogImg/UploadCodetoPyPI_MyProfile.png"></p>
+<p><img loading="lazy" width="952" height="416" style="aspect-ratio: 952 / 416; max-width: min(100%, 88vh * 952 / 416)" srcset="/images/inline/ee56736fb2eb6d76b36a.webp 400w, /images/blogImg/UploadCodetoPyPI_MyProfile.png 952w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/UploadCodetoPyPI_MyProfile.png"></p>
 <p>Bingo ~</p>
 <br>
 
 <h2 id="4-更新模块"><a href="#4-更新模块" class="headerlink" title="4 更新模块"></a>4 更新模块</h2><p>当我们修改了模块中的代码，并想更新 PyPI 上的模块，那就在上传之前更改下 setup.py 的 version 参数，告诉 PyPI 这是个新的版本。</p>
-<p><img loading="lazy" src="/images/blogImg/UploadCodetoPyPI_Update.png"></p>
+<p><img loading="lazy" width="482" height="261" style="aspect-ratio: 482 / 261; max-width: min(100%, 88vh * 482 / 261)" srcset="/images/inline/9e351dee0b19a6a065c7.webp 400w, /images/blogImg/UploadCodetoPyPI_Update.png 482w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/UploadCodetoPyPI_Update.png"></p>
 <p>并使用相同的命令来上传新的发布版本。</p>
-<p><img loading="lazy" src="/images/blogImg/UploadCodetoPyPI_UploadUpdate.png"></p>
+<p><img loading="lazy" width="812" height="455" style="aspect-ratio: 812 / 455; max-width: min(100%, 88vh * 812 / 455)" srcset="/images/inline/e9fab5a5c92cfeb3b925.webp 400w, /images/inline/0b14ae5db49fc34c60d3.webp 680w, /images/blogImg/UploadCodetoPyPI_UploadUpdate.png 812w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/UploadCodetoPyPI_UploadUpdate.png"></p>
 <p>好了，看看 PyPI，两个版本的模块都在，其中旧的版本默认被隐藏。</p>
-<p><img loading="lazy" src="/images/blogImg/UploadCodetoPyPI_Verisons.png"></p>
+<p><img loading="lazy" width="911" height="625" style="aspect-ratio: 911 / 625; max-width: min(100%, 88vh * 911 / 625)" srcset="/images/inline/34de53913bfcc46365b3.webp 400w, /images/blogImg/UploadCodetoPyPI_Verisons.png 911w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/UploadCodetoPyPI_Verisons.png"></p>
 <br>
 
 
 <p>我们可以下载最新版本直接解压安装使用。</p>
-<p><img loading="lazy" src="/images/blogImg/UploadCodetoPyPI_Download.png"></p>
+<p><img loading="lazy" width="836" height="597" style="aspect-ratio: 836 / 597; max-width: min(100%, 88vh * 836 / 597)" srcset="/images/inline/d4d86350c342bbd8ad11.webp 400w, /images/blogImg/UploadCodetoPyPI_Download.png 836w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/UploadCodetoPyPI_Download.png"></p>
 </div>
   <footer class="post-footer" lang="en">
     
@@ -171,7 +172,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -218,8 +239,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/07/09/UploadCodetoPyPI/","identifier":"2015/07/09/UploadCodetoPyPI/","title":"上传代码到PyPI"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

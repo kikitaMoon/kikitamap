@@ -59,14 +59,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/ExportStyletoArcpad_version.png">
   <link rel="canonical" href="https://kikitamap.com/2013/01/15/ExportStyletoArcpad/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -114,19 +108,19 @@
   <div class="post-body" itemprop="articleBody"><ol>
 <li>在安装有ArcGIS Desktop的机器上，安装ArcPad。这里采用了各个产品的最新版本，分别是ArcGIS Desktop 10.1 和 ArcPad 10.0.4。</li>
 </ol>
-<p><img loading="lazy" src="/images/blogImg/ExportStyletoArcpad_version.png"></p>
+<p><img loading="lazy" width="411" height="619" style="aspect-ratio: 411 / 619; max-width: min(100%, 88vh * 411 / 619)" src="/images/blogImg/ExportStyletoArcpad_version.png"></p>
 <ol start="2">
 <li>激活ArcMap中的对应扩展：</li>
 </ol>
-<p><img loading="lazy" src="/images/blogImg/ExportStyletoArcpad_Extension.png"></p>
+<p><img loading="lazy" width="382" height="488" style="aspect-ratio: 382 / 488; max-width: min(100%, 88vh * 382 / 488)" src="/images/blogImg/ExportStyletoArcpad_Extension.png"></p>
 <ol start="3">
 <li>打开ArcPad 工具条，将当前地图的样式导出。</li>
 </ol>
-<p><img loading="lazy" src="/images/blogImg/ExportStyletoArcpad_ExportTool.gif"></p>
+<p><img loading="lazy" width="495" height="311" style="aspect-ratio: 495 / 311; max-width: min(100%, 88vh * 495 / 311)" src="/images/blogImg/ExportStyletoArcpad_ExportTool.gif"></p>
 <p>默认是保存在安装目录下的Style文件夹。将将要生成的aps最好放置到这个位置， <strong>\Users\Public\Documents\ArcPad\Styles</strong> 。</p>
 <p>为什么么呢？后面会说到~</p>
 <p>无论保存在哪，最后会提示保存成功。</p>
-<p><img loading="lazy" src="/images/blogImg/ExportStyletoArcpad_Success.gif"></p><span id="more"></span>
+<p><img loading="lazy" width="407" height="141" style="aspect-ratio: 407 / 141; max-width: min(100%, 88vh * 407 / 141)" src="/images/blogImg/ExportStyletoArcpad_Success.gif"></p><span id="more"></span>
 <ol start="4">
 <li>使用ArcPad样式文件。</li>
 </ol>
@@ -138,7 +132,7 @@
 </li>
 </ul>
 <p>最后，在ArcPad的图层属性中就可以看到ArcMap导出的自定义的Style文件。</p>
-<p><img loading="lazy" src="/images/blogImg/ExportStyletoArcpad_Customized.png"></p>
+<p><img loading="lazy" width="919" height="706" style="aspect-ratio: 919 / 706; max-width: min(100%, 88vh * 919 / 706)" srcset="/images/inline/cd6b93190094e64670b6.webp 400w, /images/blogImg/ExportStyletoArcpad_Customized.png 919w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ExportStyletoArcpad_Customized.png"></p>
 <p>哦啦，就到这里~</p>
 </div>
   <footer class="post-footer" lang="en">
@@ -165,7 +159,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -212,8 +226,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2013/01/15/ExportStyletoArcpad/","identifier":"2013/01/15/ExportStyletoArcpad/","title":"将ArcMap中的符号样式导出的供ArcPad使用"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

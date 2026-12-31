@@ -53,14 +53,8 @@
 <meta property="article:tag" content="Geodata">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/2014/02/11/LASDatasetOverview/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -105,7 +99,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%BA%86%E8%A7%A3%E6%BF%80%E5%85%89%E9%9B%B7%E8%BE%BE"><span class="nav-text">一、了解激光雷达</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%BF%80%E5%85%89%E9%9B%B7%E8%BE%BE%E7%9A%84%E7%B1%BB%E5%9E%8B%EF%BC%9A"><span class="nav-text">二、激光雷达的类型：</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#ii-nbsp-%E9%99%86%E5%9C%B0%E6%BF%80%E5%85%89%E9%9B%B7%E8%BE%BE%EF%BC%88Terrestrial-lidar%EF%BC%89"><span class="nav-text">ii  陆地激光雷达（Terrestrial lidar）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%BF%80%E5%85%89%E9%9B%B7%E8%BE%BE%E7%9A%84%E5%AD%98%E5%82%A8%EF%BC%9A"><span class="nav-text">三、激光雷达的存储：</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%BF%80%E5%85%89%E9%9B%B7%E8%BE%BE%E7%82%B9%E5%88%86%E7%B1%BB%EF%BC%9A"><span class="nav-text">四、激光雷达点分类：</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%BA%86%E8%A7%A3%E6%BF%80%E5%85%89%E9%9B%B7%E8%BE%BE"><span class="nav-text">一、了解激光雷达</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%BF%80%E5%85%89%E9%9B%B7%E8%BE%BE%E7%9A%84%E7%B1%BB%E5%9E%8B%EF%BC%9A"><span class="nav-text">二、激光雷达的类型：</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#ii-nbsp-%E9%99%86%E5%9C%B0%E6%BF%80%E5%85%89%E9%9B%B7%E8%BE%BE%EF%BC%88Terrestrial-lidar%EF%BC%89"><span class="nav-text">ii  陆地激光雷达（Terrestrial lidar）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%BF%80%E5%85%89%E9%9B%B7%E8%BE%BE%E7%9A%84%E5%AD%98%E5%82%A8%EF%BC%9A"><span class="nav-text">三、激光雷达的存储：</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%BF%80%E5%85%89%E9%9B%B7%E8%BE%BE%E7%82%B9%E5%88%86%E7%B1%BB%EF%BC%9A"><span class="nav-text">四、激光雷达点分类：</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><h1 id="一、了解激光雷达"><a href="#一、了解激光雷达" class="headerlink" title="一、了解激光雷达"></a><strong>一、了解激光雷达</strong></h1><p>Lidar(Light Detection And Ranging)：激光探测及测距，是一种光学遥感技术，使用激光对地球表面的密集采样，产生高精度X、Y、Z测量值。</span></p>
 <p>激光雷达系统的主要硬件组成部分包括一组车辆（飞机、直升机、车辆以及三脚架）、激光扫描系统、GPS（全球定位系统）和 INS（惯性导航系统）。INS 系统测量激光雷达系统的滚动角、俯仰角与前进方向。</span></p>
@@ -154,7 +155,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -201,8 +222,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/02/11/LASDatasetOverview/","identifier":"2014/02/11/LASDatasetOverview/","title":"LAS Dataset 概览"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   
 

@@ -62,14 +62,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/AboutClippingRaster_1.jpg">
   <link rel="canonical" href="https://kikitamap.com/2014/07/29/AboutClippingRaster/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -116,9 +110,9 @@
   
   <div class="post-body" itemprop="articleBody"><p>最近凑巧有几个比较多的栅格裁剪问题，整理如下：</p>
 <p>我们只有由于栅格与矢量数据的存储模型不相同，这就导致栅格数据的像元无法与矢量数据的点等同，从而导致裁切后的对齐问题，放大数据我们就能发现，如下图可以说明：（其中黑白色为栅格数据，每个正方形代表一个像元，红色区域为矢量面数据。）</p>
-<p><img loading="lazy" src="/images/blogImg/AboutClippingRaster_1.jpg"></p>
+<p><img loading="lazy" width="525" height="374" style="aspect-ratio: 525 / 374; max-width: min(100%, 88vh * 525 / 374)" srcset="/images/inline/c30da04936ee0d56f240.webp 400w, /images/blogImg/AboutClippingRaster_1.jpg 525w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AboutClippingRaster_1.jpg"></p>
 <p>我们按照默认设置运行 Raster工具箱中的 Clip 工具，看看结果，蓝色的栅格部分：</p>
-<p><img loading="lazy" src="/images/blogImg/AboutClippingRaster_2.jpg"></p>
+<p><img loading="lazy" width="530" height="359" style="aspect-ratio: 530 / 359; max-width: min(100%, 88vh * 530 / 359)" srcset="/images/inline/0d2e1d355f825a8a585d.webp 400w, /images/blogImg/AboutClippingRaster_2.jpg 530w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AboutClippingRaster_2.jpg"></p>
 <p>发现，栅格数据裁剪完，并不是需要的矢量数据范围，而是矢量数据压盖的最小栅格数据范围。</p>
 <p>如果我们需要得到的栅格，是矢量数据的范围，该如何做呢？</p>
 <p><strong>【旧版本】如果正在使用的是10.1以及更早期的版本：</strong></p>
@@ -126,20 +120,20 @@
 <li>首先将作为裁剪范围的矢量面（Feature）转为图形（Graphic），在ArcMap中，在面图层上右键，使用 Convert &nbsp;Features to Graphics… 菜单，如下图：</li>
 </ol>
 <p>（Graphic 被选中状态下，周围是有几个小方块的，与 Feature 被选中的亮蓝色不同哦…）</p><span id="more"></span>
-<p><img loading="lazy" src="/images/blogImg/AboutClippingRaster_Graphic.jpg"></p>
+<p><img loading="lazy" width="689" height="766" style="aspect-ratio: 689 / 766; max-width: min(100%, 88vh * 689 / 766)" srcset="/images/inline/200857bcdf6c533ea91a.webp 400w, /images/blogImg/AboutClippingRaster_Graphic.jpg 689w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AboutClippingRaster_Graphic.jpg"></p>
 <p>2.在 ArcMap 中，使用图层的右键菜单中的Export功能，导出选中Graphic 范围内的数据：</p>
-<p><img loading="lazy" src="/images/blogImg/AboutClippingRaster_Selected.jpg"></p>
+<p><img loading="lazy" width="668" height="576" style="aspect-ratio: 668 / 576; max-width: min(100%, 88vh * 668 / 576)" srcset="/images/inline/7c81eb55d8f8ca075a94.webp 400w, /images/blogImg/AboutClippingRaster_Selected.jpg 668w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AboutClippingRaster_Selected.jpg"></p>
 <p>看看结果，为了清楚，我将Graphic的填充色去掉，栅格数据左边与上边界是与矢量数据一致的，这样就尽最大范围保持了结果栅格与矢量数据范围的最大一致性：</p>
 <p><strong>PS：有人会问，为什么下边和右边边界没有完全贴合？ 需要知晓，栅格数据的行列数是矢量数据长度整除像元大小（导出的像元大小默认与源数据相同，也可以根据需要修改）得出的，而通常有余数的存在，因此没有那么严丝合缝，归根结底还是两种数据的存储模型不同导致的。</strong></p>
-<p><img loading="lazy" src="/images/blogImg/AboutClippingRaster_Format.jpg"></p>
+<p><img loading="lazy" width="526" height="360" style="aspect-ratio: 526 / 360; max-width: min(100%, 88vh * 526 / 360)" srcset="/images/inline/b1a959ddd393d65dd3fd.webp 400w, /images/blogImg/AboutClippingRaster_Format.jpg 526w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AboutClippingRaster_Format.jpg"></p>
 <p><strong>【新版本】如果正在使用的是10.2以及更新期的版本：</strong></p>
 <p>新版本中 Clip 工具提供了额外的参数，可以简单的勾选就完成了上面的需求：</p>
-<p><img loading="lazy" src="/images/blogImg/AboutClippingRaster_Maintain.jpg"></p>
+<p><img loading="lazy" width="882" height="725" style="aspect-ratio: 882 / 725; max-width: min(100%, 88vh * 882 / 725)" srcset="/images/inline/1e8353c735f00565016d.webp 400w, /images/inline/b07707ef6173007f390b.webp 680w, /images/blogImg/AboutClippingRaster_Maintain.jpg 882w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AboutClippingRaster_Maintain.jpg"></p>
 <p><strong>PS：一定要注意右边的帮助哇，为了尽可能满足矢量数据边界范围，行列数是通过计算调整，也就是像元大小相比原始数据会变化，像元值会进行重采样获取。</strong></p>
 <p>看看结果吧，影线区域是矢量，玫红色区域是生成的栅格：</p>
-<p><img loading="lazy" src="/images/blogImg/AboutClippingRaster_Maintain2.jpg"></p>
+<p><img loading="lazy" width="461" height="317" style="aspect-ratio: 461 / 317; max-width: min(100%, 88vh * 461 / 317)" srcset="/images/inline/351a5066b0e7e11fefaa.webp 400w, /images/blogImg/AboutClippingRaster_Maintain2.jpg 461w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AboutClippingRaster_Maintain2.jpg"></p>
 <p>最后来张全家福，对比下，哪种结果是你想要的，决定对应的选择哪种方法 ，（左侧图层顺序，即为右侧图层显示顺序）。</p>
-<p><img loading="lazy" src="/images/blogImg/AboutClippingRaster_All.jpg"></p>
+<p><img loading="lazy" width="818" height="477" style="aspect-ratio: 818 / 477; max-width: min(100%, 88vh * 818 / 477)" srcset="/images/inline/bacf44c66df9952cf0d1.webp 400w, /images/inline/175643cf21643c97a9fc.webp 680w, /images/blogImg/AboutClippingRaster_All.jpg 818w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AboutClippingRaster_All.jpg"></p>
 </div>
   <footer class="post-footer" lang="en">
     
@@ -165,7 +159,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -212,8 +226,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/07/29/AboutClippingRaster/","identifier":"2014/07/29/AboutClippingRaster/","title":"使用矢量面裁剪栅格数据的对齐问题"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

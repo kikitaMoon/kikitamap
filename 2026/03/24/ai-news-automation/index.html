@@ -58,14 +58,8 @@
 <meta property="article:tag" content="Hexo">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/2026/03/24/ai-news-automation/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -110,7 +104,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%A4%94-%E8%BF%99%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-text">🤔 这是什么？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%8F%97%EF%B8%8F-%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="nav-text">🏗️ 整体架构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%93%8B-%E4%BB%BB%E5%8A%A1%E6%8B%86%E8%A7%A3"><span class="nav-text">📋 任务拆解</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E8%AE%A9-AI-%E5%B8%AE%E4%BD%A0%E6%90%9C%E6%96%B0%E9%97%BB"><span class="nav-text">第一步：让 AI 帮你搜新闻</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E5%AE%9A%E6%97%B6%E8%AE%A9-AI-%E5%B9%B2%E6%B4%BB"><span class="nav-text">第二步：定时让 AI 干活</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E6%8A%8A%E6%96%B0%E9%97%BB%E5%8F%98%E6%88%90%E6%96%87%E7%AB%A0"><span class="nav-text">第三步：把新闻变成文章</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E6%8E%A8%E9%80%81%E5%88%B0%E5%8D%9A%E5%AE%A2"><span class="nav-text">第四步：推送到博客</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%92%A1-%E9%81%87%E5%88%B0%E9%97%AE%E9%A2%98%E6%80%8E%E4%B9%88%E5%8A%9E%EF%BC%9F"><span class="nav-text">💡 遇到问题怎么办？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%8E%AF-%E6%9C%80%E5%B0%8F%E5%8F%AF%E8%A1%8C%E6%80%A7%E7%89%88%E6%9C%AC"><span class="nav-text">🎯 最小可行性版本</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%93%8C-%E6%80%BB%E7%BB%93"><span class="nav-text">📌 总结</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%93%8E-%E5%8F%82%E8%80%83"><span class="nav-text">📎 参考</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%A4%94-%E8%BF%99%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-text">🤔 这是什么？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%8F%97%EF%B8%8F-%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="nav-text">🏗️ 整体架构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%93%8B-%E4%BB%BB%E5%8A%A1%E6%8B%86%E8%A7%A3"><span class="nav-text">📋 任务拆解</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E8%AE%A9-AI-%E5%B8%AE%E4%BD%A0%E6%90%9C%E6%96%B0%E9%97%BB"><span class="nav-text">第一步：让 AI 帮你搜新闻</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E5%AE%9A%E6%97%B6%E8%AE%A9-AI-%E5%B9%B2%E6%B4%BB"><span class="nav-text">第二步：定时让 AI 干活</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E6%8A%8A%E6%96%B0%E9%97%BB%E5%8F%98%E6%88%90%E6%96%87%E7%AB%A0"><span class="nav-text">第三步：把新闻变成文章</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E6%8E%A8%E9%80%81%E5%88%B0%E5%8D%9A%E5%AE%A2"><span class="nav-text">第四步：推送到博客</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%92%A1-%E9%81%87%E5%88%B0%E9%97%AE%E9%A2%98%E6%80%8E%E4%B9%88%E5%8A%9E%EF%BC%9F"><span class="nav-text">💡 遇到问题怎么办？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%8E%AF-%E6%9C%80%E5%B0%8F%E5%8F%AF%E8%A1%8C%E6%80%A7%E7%89%88%E6%9C%AC"><span class="nav-text">🎯 最小可行性版本</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%93%8C-%E6%80%BB%E7%BB%93"><span class="nav-text">📌 总结</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%93%8E-%E5%8F%82%E8%80%83"><span class="nav-text">📎 参考</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><blockquote>
 <p>本文介绍如何利用 OpenClaw + Tavily API + Hexo + GitHub 实现 AI 新闻报告的自动化生成与发布。适合希望搭建类似系统但不想写太多代码的朋友参考。</p>
@@ -210,7 +211,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -257,8 +278,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2026/03/24/ai-news-automation/","identifier":"2026/03/24/ai-news-automation/","title":"AI News 自动化报告工作流 - 从搜索到发布的完整方案"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   
 

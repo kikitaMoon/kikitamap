@@ -51,14 +51,8 @@
 <meta property="article:tag" content="spatial inteligence,AI,3D,tech-enhanced geography,geospatial AI">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/page/28/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -110,12 +104,12 @@
   <div class="post-body" itemprop="articleBody"><p>写这篇之前，整理过空间分析中的距离分析工具箱，今天继续深入的说说路径距离分析。</p>
 <p>开始路径距离分析之前，先回忆下最基本的欧式距离分析和成本距离分析。欧氏距离分析遵循的就是我们小学都知道的“两点之间直线最短”的原则，两点之间的最短路径就是两点之间的线段的距离。但是实际情况并不是很完美，有时我们无法完全沿直线前往某个位置，例如遇到河流、陡坡、悬崖等障碍。这时，我们就应该考虑使用成本距离工具获得更现实的结果。</p>
 <p>如下图，举个简单的例子说明成本距离分析和欧式距离分析。按照欧式距离在问号位置求得的应该是绿色的路径，表示最近源，但是考虑到成本，黄色的曲线确是成本最低的最优路径。并且“曲线救国”比盲目直行，成本更低。</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst1_Path.png"></p>
+<p><img loading="lazy" width="494" height="474" style="aspect-ratio: 494 / 474; max-width: min(100%, 88vh * 494 / 474)" srcset="/images/inline/1f0cc0b40639be19219c.webp 400w, /images/blogImg/DiveinPathDistanceAnalyst1_Path.png 494w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DiveinPathDistanceAnalyst1_Path.png"></p>
 <p>回顾就到这里，继续看更加复杂的路径距离分析：</p>
 <p>路径距离工具与成本距离相似，两者都用于确定从源到栅格上各像元位置的最小累积行进成本。但是，路径距离不仅可计算成本表面的累积成本，而且可以考虑到从一个位置到另一个位置的总移动成本的水平和垂直因子补偿。这些工具生成的累积成本表面可用于扩散建模、流向运动和最低成本路径分析。路径距离工具既考虑水平和垂直成本要素，又考虑真实表面距离。</p>
 <p>举个简单的例子，了解路径距离分析，假设我们开车从位置A到位置B，路况复杂，还有点起风，这时风向和风速就成了水平影响因子，道路的起伏程度就行了垂直因子。如下图，说明这个问题：</p>
 <p>水平影响因子：</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst1_Horizontal.png"></p>
+<p><img loading="lazy" width="421" height="241" style="aspect-ratio: 421 / 241; max-width: min(100%, 88vh * 421 / 241)" src="/images/blogImg/DiveinPathDistanceAnalyst1_Horizontal.png"></p>
 <p>垂直影响因子：</p></div>
   <a class="read-more" href="/2014/09/15/DiveinPathDistanceAnalyst1/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
@@ -143,11 +137,11 @@
   <div class="post-body" itemprop="articleBody"><p>Zone 与 Region 在字面上都是区域的意思，但是在做分析与统计的时候二者却是有区别的。</p>
 <p><strong>什么是Zone？</strong></p>
 <p>简而言之，具有相同值的像元就属于一个Zone。也就是，Zone由栅格中所有具有相同值的像元组成，分区可以由相邻像元和&#x2F;或不相连像元组成。如下图一目了然：</p>
-<p><img loading="lazy" src="/images/blogImg/RasterZoneRegion_Zone.gif"></p>
+<p><img loading="lazy" width="380" height="197" style="aspect-ratio: 380 / 197; max-width: min(100%, 88vh * 380 / 197)" src="/images/blogImg/RasterZoneRegion_Zone.gif"></p>
 <p><strong>什么是Region？</strong></p>
 <p>一个Zone内的每组相连像元都可视为一个Region。ArcGIS 中提供了从 Zone 获得 Region 的工具 Group Region。</p>
-<p><img loading="lazy" src="/images/blogImg/RasterZoneRegion_Region.png"></p>
-<p><img loading="lazy" src="/images/blogImg/RasterZoneRegion_GroupRegion.png"></p>
+<p><img loading="lazy" width="444" height="163" style="aspect-ratio: 444 / 163; max-width: min(100%, 88vh * 444 / 163)" src="/images/blogImg/RasterZoneRegion_Region.png"></p>
+<p><img loading="lazy" width="698" height="231" style="aspect-ratio: 698 / 231; max-width: min(100%, 88vh * 698 / 231)" srcset="/images/inline/8570012986f6e89c52e1.webp 400w, /images/blogImg/RasterZoneRegion_GroupRegion.png 698w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RasterZoneRegion_GroupRegion.png"></p>
 <p><strong>工具的工作顺序：</strong> 扫描的第一个区域接收值 1，第二个区域接收值 2，依此类推，直到所有区域都已赋值。扫描将按从左至右、从上至下的顺序进行。赋给输出区域的值，取决于系统在扫描过程中是在什么时候遇到它们的。</p>
 <p><strong>与原始Zone的关系：</strong> 默认，生成的数据的属性表中会有 LINK 字段，记录Region从Zone的来源：</p></div>
   <a class="read-more" href="/2014/09/01/RasterZoneRegion/#more" rel="contents" lang="en">Read more &raquo;</a>
@@ -214,9 +208,9 @@
 
   <div class="post-body" itemprop="articleBody"><p>最近凑巧有几个比较多的栅格裁剪问题，整理如下：</p>
 <p>我们只有由于栅格与矢量数据的存储模型不相同，这就导致栅格数据的像元无法与矢量数据的点等同，从而导致裁切后的对齐问题，放大数据我们就能发现，如下图可以说明：（其中黑白色为栅格数据，每个正方形代表一个像元，红色区域为矢量面数据。）</p>
-<p><img loading="lazy" src="/images/blogImg/AboutClippingRaster_1.jpg"></p>
+<p><img loading="lazy" width="525" height="374" style="aspect-ratio: 525 / 374; max-width: min(100%, 88vh * 525 / 374)" srcset="/images/inline/c30da04936ee0d56f240.webp 400w, /images/blogImg/AboutClippingRaster_1.jpg 525w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AboutClippingRaster_1.jpg"></p>
 <p>我们按照默认设置运行 Raster工具箱中的 Clip 工具，看看结果，蓝色的栅格部分：</p>
-<p><img loading="lazy" src="/images/blogImg/AboutClippingRaster_2.jpg"></p>
+<p><img loading="lazy" width="530" height="359" style="aspect-ratio: 530 / 359; max-width: min(100%, 88vh * 530 / 359)" srcset="/images/inline/0d2e1d355f825a8a585d.webp 400w, /images/blogImg/AboutClippingRaster_2.jpg 530w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AboutClippingRaster_2.jpg"></p>
 <p>发现，栅格数据裁剪完，并不是需要的矢量数据范围，而是矢量数据压盖的最小栅格数据范围。</p>
 <p>如果我们需要得到的栅格，是矢量数据的范围，该如何做呢？</p>
 <p><strong>【旧版本】如果正在使用的是10.1以及更早期的版本：</strong></p>
@@ -250,13 +244,13 @@
   <div class="post-body" itemprop="articleBody"><p>今天和大家说一下后台地理处理（GP），说到后台，自然会想到前台。</p>
 <p>其实在 ArcGIS Desktop 9.X 以及更早的年代，ArcToolbox 中的工具运行的模式只有前台模式，也就是大家熟悉的情景：运行某个工具，然后工具运行窗口挡在 ArcMap的前面，窗口中的Log不停的滚动，直至工具运行完毕，ArcMap 才能使用。 并且，由于 ArcMap 和 ArcCatalog 是 32 的程序，单进程使用的系统资源是有限的。</p>
 <p>为了解决这些问题，后台地理处理就产生了，从 ArcGIS 10.0 之后的版本，后台地理处理一直存在着。如果我们现在使用的操作系统是64bit的，那还可以安装后台地理处理64位程序包，在安装光盘中可以找到 ArcGIS for Desktop Background Geoprocessing （64bit）。</p>
-<p><img loading="lazy" src="/images/blogImg/BackgroundGeoprocessing_Setup.jpg"></p>
+<p><img loading="lazy" width="998" height="453" style="aspect-ratio: 998 / 453; max-width: min(100%, 88vh * 998 / 453)" srcset="/images/inline/db2ab0a69eda38e84bc5.webp 400w, /images/inline/65b911c256e8054c8e58.webp 680w, /images/blogImg/BackgroundGeoprocessing_Setup.jpg 998w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/BackgroundGeoprocessing_Setup.jpg"></p>
 <br>
 
 <p><strong>为什么安装&nbsp;ArcGIS for Desktop Background Geoprocessing（64 位）？</strong></p>
 <p>因为，后台执行一个工具时，在后台会启动一个新的进程，我们可以理解成开了一个新的 ArcMap，只是没有界面的ArcMap。安装 ArcGIS for Desktop—Background Geoprocessing（64 位）之后，就替代了原先的常规 32 位后台处理。在 RAM 容量较大的系统中，使用 64 位后台处理，有助于处理在 32 位环境中无法处理的大数据。由于所有执行工作都在原生 64 位空间中完成，因此可使用更多系统资源。</p>
 <p>由于新开进程，所以，在打开 ArcMap 之后的第一次执行后台GP，会发现很慢有延迟，之后的几次会很快出现进度条和消息。实际上，后台处理会启动两个进程，两个 RuntimeLocalServer.exe 进程。在工具执行期间不要随便结束这两个进程，否则可能会导致结果异常。</p>
-<p><img loading="lazy" src="/images/blogImg/BackgroundGeoprocessing_exe.jpg"></p>
+<p><img loading="lazy" width="825" height="461" style="aspect-ratio: 825 / 461; max-width: min(100%, 88vh * 825 / 461)" srcset="/images/inline/e48f2402df3842a32b30.webp 400w, /images/inline/3425600882ea81b70382.webp 680w, /images/blogImg/BackgroundGeoprocessing_exe.jpg 825w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/BackgroundGeoprocessing_exe.jpg"></p>
 <br></div>
   <a class="read-more" href="/2014/06/25/BackgroundGeoprocessing/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
@@ -272,7 +266,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -319,8 +333,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":false}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   
 

@@ -59,14 +59,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/ChoroplethHillshade_Done.png">
   <link rel="canonical" href="https://kikitamap.com/2015/08/07/ChoroplethHillshade/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -111,31 +105,38 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1"><span class="nav-text">1.</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2"><span class="nav-text">2.</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3"><span class="nav-text">3.</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1"><span class="nav-text">1.</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2"><span class="nav-text">2.</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3"><span class="nav-text">3.</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>想要下面这样一副地图，怎么做？</p>
-<p><img loading="lazy" src="/images/blogImg/ChoroplethHillshade_Done.png"></p>
+<p><img loading="lazy" width="1295" height="865" style="aspect-ratio: 1295 / 865; max-width: min(100%, 88vh * 1295 / 865)" srcset="/images/inline/f80bf7dad4f000dca428.webp 400w, /images/inline/a01ddba9639651c02c62.webp 680w, /images/inline/36a37a84af42b9c73771.webp 1080w, /images/blogImg/ChoroplethHillshade_Done.png 1295w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ChoroplethHillshade_Done.png"></p>
 <br>
 
 <br>
 
 
 <h1 id="1"><a href="#1" class="headerlink" title="1."></a>1.</h1><p>准备包含一个数值属性字段的面数据，比如包含人口信息的欧洲大陆数据，使用分级色带渲染。</p>
-<p><img loading="lazy" src="/images/blogImg/ChoroplethHillshade_ColorRamp.png"></p>
+<p><img loading="lazy" width="1198" height="735" style="aspect-ratio: 1198 / 735; max-width: min(100%, 88vh * 1198 / 735)" srcset="/images/inline/03ce3722089ccfbfb826.webp 400w, /images/inline/44aaf6fe22e919ac8462.webp 680w, /images/blogImg/ChoroplethHillshade_ColorRamp.png 1198w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ChoroplethHillshade_ColorRamp.png"></p>
 <br>
 
 <br>
 
 
 <h1 id="2"><a href="#2" class="headerlink" title="2."></a>2.</h1><span id="more"></span><p>使用 Choropleth Hillshade 工具制造“浮雕”栅格。感谢作者jwasil的分享，这个工具可以在Github上自取：<a target="_blank" rel="noopener" href="https://github.com/jwasil/choropleth-hillshade"><strong>点这里</strong></a>。</p>
-<p><img loading="lazy" src="/images/blogImg/ChoroplethHillshade_Tool.png"></p>
+<p><img loading="lazy" width="690" height="401" style="aspect-ratio: 690 / 401; max-width: min(100%, 88vh * 690 / 401)" srcset="/images/inline/6ea7073b5321c7f42380.webp 400w, /images/blogImg/ChoroplethHillshade_Tool.png 690w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ChoroplethHillshade_Tool.png"></p>
 <br>
 
 <br>
 
 
 <h1 id="3"><a href="#3" class="headerlink" title="3."></a>3.</h1><p>给矢量面图层设置30%的透明，完成。</p>
-<p><img loading="lazy" src="/images/blogImg/ChoroplethHillshade_Transparency.png"></p>
+<p><img loading="lazy" width="1477" height="988" style="aspect-ratio: 1477 / 988; max-width: min(100%, 88vh * 1477 / 988)" srcset="/images/inline/b04170da3ca5a6b53548.webp 400w, /images/inline/1315e00f4c83351b9c40.webp 680w, /images/inline/c929daa0f3e0e5423fdc.webp 1080w, /images/blogImg/ChoroplethHillshade_Transparency.png 1477w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ChoroplethHillshade_Transparency.png"></p>
 <br>
 <br>
 
@@ -166,7 +167,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -213,8 +234,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/08/07/ChoroplethHillshade/","identifier":"2015/08/07/ChoroplethHillshade/","title":"凹凸有致的地图——浮雕风"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

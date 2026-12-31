@@ -72,14 +72,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/3D3DFeatures_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2012/11/18/3D3DFeatures/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -124,11 +118,18 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-Add-Z-information-%EF%BC%88%E6%B7%BB%E5%8A%A0-Z-%E4%BF%A1%E6%81%AF%EF%BC%89"><span class="nav-text">1. Add Z information （添加 Z 信息）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-Buffer-3D%EF%BC%883D-%E7%BC%93%E5%86%B2%E5%8C%BA%EF%BC%89"><span class="nav-text">2. Buffer 3D（3D 缓冲区）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-nbsp-Difference-3D%EF%BC%883D-%E5%B7%AE%E5%BC%82%EF%BC%89"><span class="nav-text">3. Difference 3D（3D 差异）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-Enclose-Multipatch-%EF%BC%88%E5%B0%81%E9%97%AD%E5%A4%9A%E9%9D%A2%E4%BD%93%EF%BC%89"><span class="nav-text">4. Enclose Multipatch （封闭多面体）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-nbsp-Feature-To-3D-By-Attribute%EF%BC%88%E9%80%9A%E8%BF%87%E5%B1%9E%E6%80%A7%E4%BB%8E%E8%A6%81%E7%B4%A0%E8%BD%AC%E6%8D%A2%E5%88%B0-3D%EF%BC%89"><span class="nav-text">5. Feature To 3D By Attribute（通过属性从要素转换到 3D）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#6-Inside-3D%EF%BC%883D-%E5%86%85%E9%83%A8%EF%BC%89"><span class="nav-text">6. Inside 3D（3D 内部）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#7-Intersect-3D%EF%BC%883D-%E7%9B%B8%E4%BA%A4%EF%BC%89"><span class="nav-text">7. Intersect 3D（3D 相交）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#8-nbsp-Intersect-3D-Line-With-Multipatch%EF%BC%883D-%E7%BA%BF%E4%B8%8E%E5%A4%9A%E9%9D%A2%E4%BD%93%E7%9B%B8%E4%BA%A4%EF%BC%89"><span class="nav-text">8. Intersect 3D Line With Multipatch（3D 线与多面体相交）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#9-nbsp-Is-Closed-3D%EF%BC%88%E6%98%AF%E5%90%A6%E4%B8%BA%E9%97%AD%E5%90%88-3D%EF%BC%89"><span class="nav-text">9. Is Closed 3D（是否为闭合 3D）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#10-Near-3D%EF%BC%883D-%E9%82%BB%E8%BF%91%EF%BC%89"><span class="nav-text">10. Near 3D（3D 邻近）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#11-Union-3D%EF%BC%883D-%E8%81%94%E5%90%88%EF%BC%89"><span class="nav-text">11. Union 3D（3D 联合）</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-Add-Z-information-%EF%BC%88%E6%B7%BB%E5%8A%A0-Z-%E4%BF%A1%E6%81%AF%EF%BC%89"><span class="nav-text">1. Add Z information （添加 Z 信息）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-Buffer-3D%EF%BC%883D-%E7%BC%93%E5%86%B2%E5%8C%BA%EF%BC%89"><span class="nav-text">2. Buffer 3D（3D 缓冲区）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-nbsp-Difference-3D%EF%BC%883D-%E5%B7%AE%E5%BC%82%EF%BC%89"><span class="nav-text">3. Difference 3D（3D 差异）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-Enclose-Multipatch-%EF%BC%88%E5%B0%81%E9%97%AD%E5%A4%9A%E9%9D%A2%E4%BD%93%EF%BC%89"><span class="nav-text">4. Enclose Multipatch （封闭多面体）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-nbsp-Feature-To-3D-By-Attribute%EF%BC%88%E9%80%9A%E8%BF%87%E5%B1%9E%E6%80%A7%E4%BB%8E%E8%A6%81%E7%B4%A0%E8%BD%AC%E6%8D%A2%E5%88%B0-3D%EF%BC%89"><span class="nav-text">5. Feature To 3D By Attribute（通过属性从要素转换到 3D）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#6-Inside-3D%EF%BC%883D-%E5%86%85%E9%83%A8%EF%BC%89"><span class="nav-text">6. Inside 3D（3D 内部）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#7-Intersect-3D%EF%BC%883D-%E7%9B%B8%E4%BA%A4%EF%BC%89"><span class="nav-text">7. Intersect 3D（3D 相交）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#8-nbsp-Intersect-3D-Line-With-Multipatch%EF%BC%883D-%E7%BA%BF%E4%B8%8E%E5%A4%9A%E9%9D%A2%E4%BD%93%E7%9B%B8%E4%BA%A4%EF%BC%89"><span class="nav-text">8. Intersect 3D Line With Multipatch（3D 线与多面体相交）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#9-nbsp-Is-Closed-3D%EF%BC%88%E6%98%AF%E5%90%A6%E4%B8%BA%E9%97%AD%E5%90%88-3D%EF%BC%89"><span class="nav-text">9. Is Closed 3D（是否为闭合 3D）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#10-Near-3D%EF%BC%883D-%E9%82%BB%E8%BF%91%EF%BC%89"><span class="nav-text">10. Near 3D（3D 邻近）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#11-Union-3D%EF%BC%883D-%E8%81%94%E5%90%88%EF%BC%89"><span class="nav-text">11. Union 3D（3D 联合）</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>整理有关 ArcGIS 10.1 3D分析工具箱中，3D Feature 工具箱中，各个工具的功能及注意事项。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Toolset.png"></p>
-<h1 id="1-Add-Z-information-（添加-Z-信息）"><a href="#1-Add-Z-information-（添加-Z-信息）" class="headerlink" title="1. Add Z information （添加 Z 信息）"></a><strong>1. Add Z information （添加 Z 信息）</strong></h1><p><img loading="lazy" src="/images/blogImg/3D3DFeatures_AddZInfo.png"></p>
+<p><img loading="lazy" width="267" height="244" style="aspect-ratio: 267 / 244; max-width: min(100%, 88vh * 267 / 244)" src="/images/blogImg/3D3DFeatures_Toolset.png"></p>
+<h1 id="1-Add-Z-information-（添加-Z-信息）"><a href="#1-Add-Z-information-（添加-Z-信息）" class="headerlink" title="1. Add Z information （添加 Z 信息）"></a><strong>1. Add Z information （添加 Z 信息）</strong></h1><p><img loading="lazy" width="553" height="432" style="aspect-ratio: 553 / 432; max-width: min(100%, 88vh * 553 / 432)" src="/images/blogImg/3D3DFeatures_AddZInfo.png"></p>
 <p><strong>各种几何类型的Z信息：</strong></p>
 <ul>
 <li><p><strong>Points</strong> - Z 值</p>
@@ -157,39 +158,39 @@
 <p>NO_FILTER —不使用任何噪点过滤器。这是默认设置。</p>
 <p>AREA &lt;…&gt; —对多面体要素类中的部分要素应用面积过滤器。面积 值为 0.001 表示系统将忽略多面体中面积小于 0.001 的部分。</p>
 <p>LENGTH &lt;…&gt; — 对线要素类或面要素类中的部分要素应用长度过滤器。长度值为 0.001 时表示系统将忽略长度小于 0.001 的那部分要素。</p>
-<h1 id="2-Buffer-3D（3D-缓冲区）"><a href="#2-Buffer-3D（3D-缓冲区）" class="headerlink" title="2. Buffer 3D（3D 缓冲区）"></a><strong>2. Buffer 3D（3D 缓冲区）</strong></h1><p><img loading="lazy" src="/images/blogImg/3D3DFeatures_buffer3D.png"></p>
+<h1 id="2-Buffer-3D（3D-缓冲区）"><a href="#2-Buffer-3D（3D-缓冲区）" class="headerlink" title="2. Buffer 3D（3D 缓冲区）"></a><strong>2. Buffer 3D（3D 缓冲区）</strong></h1><p><img loading="lazy" width="559" height="496" style="aspect-ratio: 559 / 496; max-width: min(100%, 88vh * 559 / 496)" src="/images/blogImg/3D3DFeatures_buffer3D.png"></p>
 <p>在点或线要素周围创建 3D 缓冲区。点输入将会生成<strong>球体</strong>，线输入将会生成<strong>圆柱</strong>要素。结果为Multipatch要素。</p>
 <p>提高缓冲<strong>质量</strong>会生成更平滑的 3D 要素，但处理时间将会更长。</p>
 <p>考虑指定一个<strong>简化值</strong>以提高复杂线要素（例如带有大量折点的曲线）的性能。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Buffer3D2.png"></p>
-<h1 id="3-nbsp-Difference-3D（3D-差异）"><a href="#3-nbsp-Difference-3D（3D-差异）" class="headerlink" title="3.&nbsp;Difference 3D（3D 差异）"></a><strong>3.&nbsp;Difference 3D（3D 差异）</strong></h1><p><img loading="lazy" src="/images/blogImg/3D3DFeatures_diff3D.png"></p>
+<p><img loading="lazy" width="659" height="262" style="aspect-ratio: 659 / 262; max-width: min(100%, 88vh * 659 / 262)" src="/images/blogImg/3D3DFeatures_Buffer3D2.png"></p>
+<h1 id="3-nbsp-Difference-3D（3D-差异）"><a href="#3-nbsp-Difference-3D（3D-差异）" class="headerlink" title="3.&nbsp;Difference 3D（3D 差异）"></a><strong>3.&nbsp;Difference 3D（3D 差异）</strong></h1><p><img loading="lazy" width="443" height="185" style="aspect-ratio: 443 / 185; max-width: min(100%, 88vh * 443 / 185)" src="/images/blogImg/3D3DFeatures_diff3D.png"></p>
 <p>类似于2D中 Erase 工具。</p>
 <p>输入面必须是闭合的Multipatch，生成的结果不包含任何属性信息。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Diff3DTool.png"></p>
+<p><img loading="lazy" width="460" height="309" style="aspect-ratio: 460 / 309; max-width: min(100%, 88vh * 460 / 309)" src="/images/blogImg/3D3DFeatures_Diff3DTool.png"></p>
 <p>参数 Output Table，勾选后，生成这样三列：</p>
 <blockquote>
 <p>Output_ID - 输出要素类的唯一 ID。<br>Minuend_ID - 主多面体的唯一 ID。<br>Subtrahend - 已从主多面体中减去的多面体要素的唯一 ID。</p>
 </blockquote>
 <h1 id="4-Enclose-Multipatch-（封闭多面体）"><a href="#4-Enclose-Multipatch-（封闭多面体）" class="headerlink" title="4. Enclose Multipatch （封闭多面体）"></a><strong>4. Enclose Multipatch （封闭多面体）</strong></h1><p>创建闭合多面体要素。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Enclose.png"></p>
+<p><img loading="lazy" width="415" height="254" style="aspect-ratio: 415 / 254; max-width: min(100%, 88vh * 415 / 254)" src="/images/blogImg/3D3DFeatures_Enclose.png"></p>
 <p>Grid Size：用于构造闭合多面体要素的精度。此值使用输入要素的空间参考的线性单位定义。</p>
 <h1 id="5-nbsp-Feature-To-3D-By-Attribute（通过属性从要素转换到-3D）"><a href="#5-nbsp-Feature-To-3D-By-Attribute（通过属性从要素转换到-3D）" class="headerlink" title="5.&nbsp;Feature To 3D By Attribute（通过属性从要素转换到 3D）"></a><strong>5.&nbsp;Feature To 3D By Attribute（通过属性从要素转换到 3D）</strong></h1><p>从输入要素的属性中获得的Z值创建 3D 要素。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Featureto3DAttr.png"></p>
+<p><img loading="lazy" width="430" height="308" style="aspect-ratio: 430 / 308; max-width: min(100%, 88vh * 430 / 308)" src="/images/blogImg/3D3DFeatures_Featureto3DAttr.png"></p>
 <p>此工具支持点、多点、线和面几何。</p>
 <p>各要素的高程都从在指定的字段中获得。</p>
 <p>对于线要素还可提供第二个高度字段。每条线的起点使用第一个高度，终点使用第二个高度。中间所有折点的高度都将根据两个端点连线的坡度进行内插。</p>
 <h1 id="6-Inside-3D（3D-内部）"><a href="#6-Inside-3D（3D-内部）" class="headerlink" title="6. Inside 3D（3D 内部）"></a><strong>6. Inside 3D（3D 内部）</strong></h1><p>用于识别3D 要素是否包含在闭合的多面体中。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Inside3D.png"></p>
+<p><img loading="lazy" width="448" height="308" style="aspect-ratio: 448 / 308; max-width: min(100%, 88vh * 448 / 308)" src="/images/blogImg/3D3DFeatures_Inside3D.png"></p>
 <p>Input Feature 可以是：point、polyline、polygon、multipatch feature class；</p>
 <p>输出的表中包含：</p>
 <blockquote>
 <p><strong>Target_ID</strong> - 输入要素的唯一 ID。<br><strong>Status</strong> - 要素完全还是部分落入多面体内。</p>
 </blockquote>
 <p>如果勾选了 Complex Output Table ，生成的表中会多出来：<strong>Container_ID</strong> - 多面体的唯一 ID。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Complex.png"></p>
+<p><img loading="lazy" width="427" height="118" style="aspect-ratio: 427 / 118; max-width: min(100%, 88vh * 427 / 118)" src="/images/blogImg/3D3DFeatures_Complex.png"></p>
 <h1 id="7-Intersect-3D（3D-相交）"><a href="#7-Intersect-3D（3D-相交）" class="headerlink" title="7. Intersect 3D（3D 相交）"></a><strong>7. Intersect 3D（3D 相交）</strong></h1><p>计算闭合多面体要素的交集。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Intersect3D.png"></p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Intersect3DTool.png"></p>
+<p><img loading="lazy" width="412" height="185" style="aspect-ratio: 412 / 185; max-width: min(100%, 88vh * 412 / 185)" src="/images/blogImg/3D3DFeatures_Intersect3D.png"></p>
+<p><img loading="lazy" width="448" height="308" style="aspect-ratio: 448 / 308; max-width: min(100%, 88vh * 448 / 308)" src="/images/blogImg/3D3DFeatures_Intersect3DTool.png"></p>
 <p><strong>注意：</strong></p>
 <p>如果只提供了一个输入要素类，将会计算该多面体数据集中各要素的相交情况；</p>
 <p>如果提供了两个要素，将会确定这两个数据集的要素的相交部分，同时忽略那些只存在于一个输入中相交情形。</p>
@@ -202,18 +203,18 @@
 <li><p>POLYLINE — 创建表示输入要素之间共享边的折线。</p>
 </li>
 </ul>
-<h1 id="8-nbsp-Intersect-3D-Line-With-Multipatch（3D-线与多面体相交）"><a href="#8-nbsp-Intersect-3D-Line-With-Multipatch（3D-线与多面体相交）" class="headerlink" title="8.&nbsp;Intersect 3D Line With Multipatch（3D 线与多面体相交）"></a><strong>8.&nbsp;Intersect 3D Line With Multipatch（3D 线与多面体相交）</strong></h1><p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Intersect3DLine.png"></p>
+<h1 id="8-nbsp-Intersect-3D-Line-With-Multipatch（3D-线与多面体相交）"><a href="#8-nbsp-Intersect-3D-Line-With-Multipatch（3D-线与多面体相交）" class="headerlink" title="8.&nbsp;Intersect 3D Line With Multipatch（3D 线与多面体相交）"></a><strong>8.&nbsp;Intersect 3D Line With Multipatch（3D 线与多面体相交）</strong></h1><p><img loading="lazy" width="450" height="357" style="aspect-ratio: 450 / 357; max-width: min(100%, 88vh * 450 / 357)" src="/images/blogImg/3D3DFeatures_Intersect3DLine.png"></p>
 <p>确定并返回线与多面体要素之间几何交集的数量。可选择性地将表示交集的点要素和表示在此类点分开的输入线的线要素写入输出要素类中。</p>
 <p>交点计数将在消息窗口中作为整数结果返回，并可在模型和脚本中用于建立后续操作的前提条件。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Intersect3DLineMessage.png"></p>
+<p><img loading="lazy" width="574" height="226" style="aspect-ratio: 574 / 226; max-width: min(100%, 88vh * 574 / 226)" src="/images/blogImg/3D3DFeatures_Intersect3DLineMessage.png"></p>
 <h1 id="9-nbsp-Is-Closed-3D（是否为闭合-3D）"><a href="#9-nbsp-Is-Closed-3D（是否为闭合-3D）" class="headerlink" title="9.&nbsp;Is Closed 3D（是否为闭合 3D）"></a><strong>9.&nbsp;Is Closed 3D（是否为闭合 3D）</strong></h1><p>评估多面体要素是否是完全封闭的。</p>
 <p>将 IsClose 字段添加到现有Multipatch要素的属性表中。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_IsClosed.png"></p>
+<p><img loading="lazy" width="646" height="159" style="aspect-ratio: 646 / 159; max-width: min(100%, 88vh * 646 / 159)" src="/images/blogImg/3D3DFeatures_IsClosed.png"></p>
 <h1 id="10-Near-3D（3D-邻近）"><a href="#10-Near-3D（3D-邻近）" class="headerlink" title="10. Near 3D（3D 邻近）"></a><strong>10. Near 3D（3D 邻近）</strong></h1><p>计算每个输入要素到一个或多个邻近要素类中的最近要素的三维距离。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Near3D.png"></p>
+<p><img loading="lazy" width="535" height="515" style="aspect-ratio: 535 / 515; max-width: min(100%, 88vh * 535 / 515)" src="/images/blogImg/3D3DFeatures_Near3D.png"></p>
 <p>在原输入数据的属性表中增加N多最邻近点的信息。</p>
 <h1 id="11-Union-3D（3D-联合）"><a href="#11-Union-3D（3D-联合）" class="headerlink" title="11. Union 3D（3D 联合）"></a><strong>11. Union 3D（3D 联合）</strong></h1><p>基于输入要素类对闭合的重叠多面体要素进行合并。</p>
-<p><img loading="lazy" src="/images/blogImg/3D3DFeatures_Union3D.png"></p>
+<p><img loading="lazy" width="472" height="178" style="aspect-ratio: 472 / 178; max-width: min(100%, 88vh * 472 / 178)" src="/images/blogImg/3D3DFeatures_Union3D.png"></p>
 <p>如果两个或多个多面体要素仅共享一条边或一个折点，则会发出一个警告，说明生成的要素不是简单要素，因此无法创建。</p>
 <p>如果组中包含的多面体没有共享的体积或空间，则会返回相同的消息。</p>
 </div>
@@ -241,7 +242,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -288,8 +309,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/11/18/3D3DFeatures/","identifier":"2012/11/18/3D3DFeatures/","title":"3D分析之3D要素工具箱"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

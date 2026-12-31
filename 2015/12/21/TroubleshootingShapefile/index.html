@@ -61,14 +61,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/TroubleshootingShapefile_cpgfile.png">
   <link rel="canonical" href="https://kikitamap.com/2015/12/21/TroubleshootingShapefile/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -113,7 +107,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%88%91%E7%9A%84shapefile%E5%9C%A8ArcGIS-10-3%E4%B8%AD%E6%89%93%E5%BC%80%E4%B9%B1%E7%A0%81%EF%BC%9F"><span class="nav-text">为什么我的shapefile在ArcGIS 10.3中打开乱码？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0"><span class="nav-text">原因</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95"><span class="nav-text">解决方法</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88ArcGIS-10-3%E5%AF%BC%E5%87%BA-Shapefile%E7%9A%84%E5%AD%97%E6%AE%B5%E5%90%8D%E4%BC%9A%E8%A2%AB%E6%88%AA%E6%96%AD%E6%88%903%E4%B8%AA%E6%B1%89%E5%AD%97%EF%BC%9F%E4%BD%8E%E7%89%88%E6%9C%AC%E4%B8%AD%E4%B8%8D%E6%98%AF%E8%87%B3%E5%B0%91%E5%8F%AF%E4%BB%A5%E5%AD%98%E5%82%A84%E4%B8%AA%E6%B1%89%E5%AD%97%E5%90%97%EF%BC%9F"><span class="nav-text">为什么ArcGIS 10.3导出 Shapefile的字段名会被截断成3个汉字？低版本中不是至少可以存储4个汉字吗？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0-1"><span class="nav-text">原因</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95-1"><span class="nav-text">解决方法</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Perfect-Solution"><span class="nav-text">Perfect Solution</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Workaround"><span class="nav-text">Workaround</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%88%91%E5%A6%82%E4%BD%95%E6%A3%80%E6%B5%8B%E5%BD%93%E5%89%8Dshapefile%E4%BD%BF%E7%94%A8%E4%BA%86%E4%BB%80%E4%B9%88%E7%BC%96%E7%A0%81%E7%B1%BB%E5%9E%8B%EF%BC%9F"><span class="nav-text">我如何检测当前shapefile使用了什么编码类型？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#python%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B"><span class="nav-text">python代码示例</span></a></li></ol></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%88%91%E7%9A%84shapefile%E5%9C%A8ArcGIS-10-3%E4%B8%AD%E6%89%93%E5%BC%80%E4%B9%B1%E7%A0%81%EF%BC%9F"><span class="nav-text">为什么我的shapefile在ArcGIS 10.3中打开乱码？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0"><span class="nav-text">原因</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95"><span class="nav-text">解决方法</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88ArcGIS-10-3%E5%AF%BC%E5%87%BA-Shapefile%E7%9A%84%E5%AD%97%E6%AE%B5%E5%90%8D%E4%BC%9A%E8%A2%AB%E6%88%AA%E6%96%AD%E6%88%903%E4%B8%AA%E6%B1%89%E5%AD%97%EF%BC%9F%E4%BD%8E%E7%89%88%E6%9C%AC%E4%B8%AD%E4%B8%8D%E6%98%AF%E8%87%B3%E5%B0%91%E5%8F%AF%E4%BB%A5%E5%AD%98%E5%82%A84%E4%B8%AA%E6%B1%89%E5%AD%97%E5%90%97%EF%BC%9F"><span class="nav-text">为什么ArcGIS 10.3导出 Shapefile的字段名会被截断成3个汉字？低版本中不是至少可以存储4个汉字吗？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0-1"><span class="nav-text">原因</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95-1"><span class="nav-text">解决方法</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Perfect-Solution"><span class="nav-text">Perfect Solution</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Workaround"><span class="nav-text">Workaround</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%88%91%E5%A6%82%E4%BD%95%E6%A3%80%E6%B5%8B%E5%BD%93%E5%89%8Dshapefile%E4%BD%BF%E7%94%A8%E4%BA%86%E4%BB%80%E4%B9%88%E7%BC%96%E7%A0%81%E7%B1%BB%E5%9E%8B%EF%BC%9F"><span class="nav-text">我如何检测当前shapefile使用了什么编码类型？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#python%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B"><span class="nav-text">python代码示例</span></a></li></ol></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>Shapefile是上个世纪90年代的数据格式，但是由于它开放易用至今仍然倍受欢迎，最近与shapefile编码相关的问题此起彼伏连绵不绝，整理下几个高频问题共享之。</p>
 <br>
@@ -127,10 +128,10 @@
 <br><span id="more"></span>
 
 <h3 id="解决方法"><a href="#解决方法" class="headerlink" title="解决方法"></a><em>解决方法</em></h3><p>在shapefile子文件旁边创建个记事本，修改为同名的CPG文件，文本内容<strong>oem</strong>或者<strong>936</strong>。</p>
-<p><img loading="lazy" src="/images/blogImg/TroubleshootingShapefile_cpgfile.png"></p>
-<p> <img loading="lazy" src="/images/blogImg/TroubleshootingShapefile_cpgContent.png"></p>
+<p><img loading="lazy" width="324" height="184" style="aspect-ratio: 324 / 184; max-width: min(100%, 88vh * 324 / 184)" src="/images/blogImg/TroubleshootingShapefile_cpgfile.png"></p>
+<p> <img loading="lazy" width="318" height="177" style="aspect-ratio: 318 / 177; max-width: min(100%, 88vh * 318 / 177)" src="/images/blogImg/TroubleshootingShapefile_cpgContent.png"></p>
 <p>这样 ArcGIS 10.2.1 、10.2.10.3.x 在读取的时候，就知道你的数据是这种编码类型存储的，从而按照正确的方式读取。</p>
-<p><img loading="lazy" src="/images/blogImg/TroubleshootingShapefile_Demo.png"></p>
+<p><img loading="lazy" width="1226" height="334" style="aspect-ratio: 1226 / 334; max-width: min(100%, 88vh * 1226 / 334)" srcset="/images/inline/561b4876a9e5128f5872.webp 400w, /images/blogImg/TroubleshootingShapefile_Demo.png 1226w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/TroubleshootingShapefile_Demo.png"></p>
 <br>
 
 <br>
@@ -143,9 +144,9 @@
 <p><strong>ArcGIS 10.2 以及更早的版本</strong>，ArcGIS写shapefile的时候，遇到中文<strong>默认</strong>使用Windows当前语言 <a target="_blank" rel="noopener" href="https://zh.wikipedia.org/wiki/%E5%AD%97%E7%AC%A6%E7%BC%96%E7%A0%81"><strong>字符集编码</strong></a>（也称 <a target="_blank" rel="noopener" href="https://zh.wikipedia.org/wiki/%E4%BB%A3%E7%A0%81%E9%A1%B5"><strong>代码页&#x2F;CodePage&#x2F;OEM CodePage</strong></a>），例如中文一般使用的是 **<a target="_blank" rel="noopener" href="https://zh.wikipedia.org/wiki/%E4%BB%A3%E7%A2%BC%E9%A0%81936">CodePage 936（GBK）</a>**。</p>
 <p><strong>ArcGIS 10.2.1 以及之后的版本</strong>，ArcGIS写shapefile的时候，<strong>默认</strong>使用的是 <a target="_blank" rel="noopener" href="https://zh.wikipedia.org/wiki/UTF-8"><strong>UTF-8</strong></a> 编码类型。</p>
 <p>这两种编码类型存储汉字所使用的字节数是不相同的，上面的关键字中我也给出了 wiki 的链接，有兴趣点进去看看详情。简言之，shapefile自身的限制是字段为9个字节，CP936编码下汉字通常为双字节存储，因此可以存储 9&#x2F;2&#x3D;4 个汉字；UTF-8 编码下汉字至少需要3个字节存储，因此最多只能存储 9&#x2F;3&#x3D;3 个汉字了。</p>
-<p><img loading="lazy" src="/images/blogImg/TroubleshootingShapefile_ChineseCharlen.png"></p>
+<p><img loading="lazy" width="1106" height="231" style="aspect-ratio: 1106 / 231; max-width: min(100%, 88vh * 1106 / 231)" src="/images/blogImg/TroubleshootingShapefile_ChineseCharlen.png"></p>
 <p>举个例子，在Python命令行中，我们求一下 Unicode字符串的长度就可以真相大白。</p>
-<p><img loading="lazy" src="/images/blogImg/TroubleshootingShapefile_ChinesePython.png"></p>
+<p><img loading="lazy" width="328" height="152" style="aspect-ratio: 328 / 152; max-width: min(100%, 88vh * 328 / 152)" src="/images/blogImg/TroubleshootingShapefile_ChinesePython.png"></p>
 <br>
 
 <h3 id="解决方法-1"><a href="#解决方法-1" class="headerlink" title="解决方法"></a><em>解决方法</em></h3><h4 id="Perfect-Solution"><a href="#Perfect-Solution" class="headerlink" title="Perfect Solution"></a><em>Perfect Solution</em></h4><p>使用地理数据库，放弃shapefile，避免各种截断问题，这也是存储地理数据的康庄大道。</p>
@@ -157,7 +158,7 @@
 <li>打开注册表，定位到 ‘<strong>My Computer\HKEY_CURRENT_USER\Software\ESRI\Desktop 10.x</strong>‘ </li>
 <li>创建项 ‘<strong>Common</strong>‘， 接着在其下创建  ‘<strong>CodePage</strong>‘ 项， 添加 ‘<strong>字符串</strong>’，名称： <strong>dbfDefault</strong>，健值：<strong>oem（或者 936）</strong>。</li>
 </ol>
-<p> <img loading="lazy" src="/images/blogImg/TroubleshootingShapefile_Regedit.png"></p>
+<p> <img loading="lazy" width="1006" height="385" style="aspect-ratio: 1006 / 385; max-width: min(100%, 88vh * 1006 / 385)" srcset="/images/inline/16e974237cf10fd2d9e9.webp 400w, /images/blogImg/TroubleshootingShapefile_Regedit.png 1006w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/TroubleshootingShapefile_Regedit.png"></p>
 <p>这样ArcGIS Desktop <strong>读、写</strong> shapefile的默认方式就将是Windows当前语言 <strong>OEM CodePage 936</strong>。</p>
 <br>
 
@@ -176,7 +177,7 @@
 
 
 <p>例如，得到这样的打印结果：   <strong><code>(77, &#39;0x4d&#39;)</code></strong>  通过这样的 ID 到 <a target="_blank" rel="noopener" href="http://shapelib.maptools.org/codepage.html">编码表</a> 中查到就是 CodelPage 936。</p>
-<p><img loading="lazy" src="/images/blogImg/TroubleshootingShapefile_codetable.png"></p>
+<p><img loading="lazy" width="487" height="37" style="aspect-ratio: 487 / 37; max-width: min(100%, 88vh * 487 / 37)" src="/images/blogImg/TroubleshootingShapefile_codetable.png"></p>
 <p>当然如果有你更好的方法，博主求分享，可以直接在评论区里贴出来，共同讨论。</p>
 <br>
 
@@ -208,7 +209,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -255,8 +276,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/12/21/TroubleshootingShapefile/","identifier":"2015/12/21/TroubleshootingShapefile/","title":"Troubleshooting：Shapefile 乱码与字符截断问题"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

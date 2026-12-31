@@ -70,14 +70,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/LinuxArcGISServerDeployment_Putty.png">
   <link rel="canonical" href="https://kikitamap.com/2015/05/08/LinuxArcGISServerDeployment/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -127,40 +121,40 @@
 </blockquote>
 <p>因为是在网络虚拟机中安装部署，首先需要一个远程Linux的客户端，这里使用 putty，可以在官方的 <a target="_blank" rel="noopener" href="http://www.putty.org/">www.putty.org</a> 下载，但是貌似网站被墙了，我也放了一份在<a target="_blank" rel="noopener" href="http://download.csdn.net/detail/kikitamoon/8675531">我的资源</a>中。</p>
 <p><strong>1） 运行 putty.exe ,登陆linux服务器</strong>：</p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_Putty.png"></p>
+<p><img loading="lazy" width="493" height="439" style="aspect-ratio: 493 / 439; max-width: min(100%, 88vh * 493 / 439)" srcset="/images/inline/137c4f8a2ac0009910e3.webp 400w, /images/blogImg/LinuxArcGISServerDeployment_Putty.png 493w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LinuxArcGISServerDeployment_Putty.png"></p>
 <p><strong>2） 输入用户名密码，登入服务器：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_Login.png"></p>
+<p><img loading="lazy" width="470" height="50" style="aspect-ratio: 470 / 50; max-width: min(100%, 88vh * 470 / 50)" src="/images/blogImg/LinuxArcGISServerDeployment_Login.png"></p>
 <p><strong>3） 查询主机的 IP 地址：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_IP.png"></p>
+<p><img loading="lazy" width="643" height="296" style="aspect-ratio: 643 / 296; max-width: min(100%, 88vh * 643 / 296)" srcset="/images/inline/28d45f157613acfbf23b.webp 400w, /images/blogImg/LinuxArcGISServerDeployment_IP.png 643w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LinuxArcGISServerDeployment_IP.png"></p>
 <p><strong>4） 查询 hostname：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_hostname.png"></p><span id="more"></span>
+<p><img loading="lazy" width="361" height="51" style="aspect-ratio: 361 / 51; max-width: min(100%, 88vh * 361 / 51)" src="/images/blogImg/LinuxArcGISServerDeployment_hostname.png"></p><span id="more"></span>
 <p><strong>5） 编辑hosts文件，映射IP地址和主机名：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_Mapping.png"></p>
+<p><img loading="lazy" width="401" height="64" style="aspect-ratio: 401 / 64; max-width: min(100%, 88vh * 401 / 64)" src="/images/blogImg/LinuxArcGISServerDeployment_Mapping.png"></p>
 <p><strong>6） 创建 ArcGIS Server 账户：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_CreatAcount.png"></p>
+<p><img loading="lazy" width="328" height="38" style="aspect-ratio: 328 / 38; max-width: min(100%, 88vh * 328 / 38)" src="/images/blogImg/LinuxArcGISServerDeployment_CreatAcount.png"></p>
 <blockquote>
 <p>备注：<br>&#x2F;etc&#x2F;group 中存储了用户组信息，格式如下：<br>用户组名:组密码:GID:组内帐号（多个帐号用逗号分隔）<br>&#x2F;etc&#x2F;passwd 中存储了用户账户信息，格式如下：<br>用户名:密码:UID:GID:用户信息:HOME目录路径:用户shell<br>其中UID为0则是用户root，1～499为系统用户，500以上为普通用户</p>
 </blockquote>
 <p><strong>7） 为ArcGIS Server 账户设置密码：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_Password.png"></p>
+<p><img loading="lazy" width="450" height="99" style="aspect-ratio: 450 / 99; max-width: min(100%, 88vh * 450 / 99)" src="/images/blogImg/LinuxArcGISServerDeployment_Password.png"></p>
 <p><strong>8）在home目录下创建ArcGISServer目录，授权 ArcGIS Server账户对文件夹的权限：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_chmod.png"></p>
+<p><img loading="lazy" width="464" height="39" style="aspect-ratio: 464 / 39; max-width: min(100%, 88vh * 464 / 39)" src="/images/blogImg/LinuxArcGISServerDeployment_chmod.png"></p>
 <p><strong>9）文件句柄和进程的硬限制要求</strong></p>
 <p>要增加软限制和硬限制，需要使用超级用户访问权限编辑 &#x2F;etc&#x2F;security&#x2F;limits.conf 文件。例如，添加以下四行：</p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_Limits.png"></p>
+<p><img loading="lazy" width="513" height="192" style="aspect-ratio: 513 / 192; max-width: min(100%, 88vh * 513 / 192)" srcset="/images/inline/100bcbb97f2443e5d390.webp 400w, /images/blogImg/LinuxArcGISServerDeployment_Limits.png 513w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LinuxArcGISServerDeployment_Limits.png"></p>
 <p><strong>10） 将安装程序上传到Linux主机</strong></p>
 <p>Linux主机是个网络虚拟机，也没有光驱，就用上传安装包（iso镜像）的方式安装了。一般在各种linux的发行版中，默认带有的ftp软件是vsftp。</p>
 <p>检查vsftpd软件是否安装， # <strong>rpm -qa|grep vsftp</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_vsftp.png"></p>
+<p><img loading="lazy" width="312" height="34" style="aspect-ratio: 312 / 34; max-width: min(100%, 88vh * 312 / 34)" src="/images/blogImg/LinuxArcGISServerDeployment_vsftp.png"></p>
 <p>启动 vsftp 服务，# <strong>service vsftpd start</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_ServiceStart.png"></p>
+<p><img loading="lazy" width="550" height="36" style="aspect-ratio: 550 / 36; max-width: min(100%, 88vh * 550 / 36)" src="/images/blogImg/LinuxArcGISServerDeployment_ServiceStart.png"></p>
 <p>其它命令：<br>      停止ftp：service vsftpd stop<br>      重启ftp：service vsftpd restart</p>
 <p>软后用ftp客户端连接服务器即可，这里我用了以前一直用的 FileZilla.</p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_FileZilla.png"></p>
+<p><img loading="lazy" width="1101" height="859" style="aspect-ratio: 1101 / 859; max-width: min(100%, 88vh * 1101 / 859)" srcset="/images/inline/d5acf2ff9af5102bc5bc.webp 400w, /images/inline/160d70c21270dac23c6f.webp 680w, /images/blogImg/LinuxArcGISServerDeployment_FileZilla.png 1101w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LinuxArcGISServerDeployment_FileZilla.png"></p>
 <p><strong>11） 挂载 ISO映像</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_mount.png"><br>PS：第一次mount没写完整的路径信息，文件没找到，请忽略，看最后一行。</p>
+<p><img loading="lazy" width="828" height="64" style="aspect-ratio: 828 / 64; max-width: min(100%, 88vh * 828 / 64)" srcset="/images/inline/8b0806430a61945e9343.webp 400w, /images/inline/a00bf83108177bad79db.webp 680w, /images/blogImg/LinuxArcGISServerDeployment_mount.png 828w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LinuxArcGISServerDeployment_mount.png"><br>PS：第一次mount没写完整的路径信息，文件没找到，请忽略，看最后一行。</p>
 <p><strong>12）执行安装前的环境检测</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_check.png"></p>
+<p><img loading="lazy" width="629" height="348" style="aspect-ratio: 629 / 348; max-width: min(100%, 88vh * 629 / 348)" srcset="/images/inline/c015386e1afae41daa56.webp 400w, /images/blogImg/LinuxArcGISServerDeployment_check.png 629w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LinuxArcGISServerDeployment_check.png"></p>
 <p>各项检测通过，可以安装 ArcGIS Server 了。</p>
 </div>
   <footer class="post-footer" lang="en">
@@ -187,7 +181,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -234,8 +248,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/05/08/LinuxArcGISServerDeployment/","identifier":"2015/05/08/LinuxArcGISServerDeployment/","title":"Linux 下安装 ArcGIS Server 前的准备工作备忘录"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

@@ -51,14 +51,8 @@
 <meta property="article:tag" content="spatial inteligence,AI,3D,tech-enhanced geography,geospatial AI">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/page/24/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -110,11 +104,11 @@
   <div class="post-body" itemprop="articleBody"><p>开始下面正文之前，先说一个旧闻，ArcGIS Desktop 10.1 SP1 之后的版本中， 出现了一个不明觉厉的 <a target="_blank" rel="noopener" href="http://resources.arcgis.com/en/help/main/10.1/index.html#/What_s_new_in_ArcGIS_10_1_service_packs/016w0000005q000000/"><strong>新特性</strong></a> —— <strong>并行处理（Parallel Processing）</strong>。 </p>
 <p>现在机器硬件越来越优，多核CPU的机器比比皆是，ArcGIS Desktop 32位单进程的模式不能充分的利用这些硬件资源，不能满足大数据量的处理要求。因此，Esri 改进了 ArcToolbox 中的部分工具，赋予了这部分工具并行处理的能力，确切地说是一小部分工具。 </p>
 <p>看到这里，问题可能来了，哪些工具支持并行处理呢？遗憾的是官方没有给出这个清单，这一点体验上确实不是很佳。但是我们还是有办法把它们找出来的，当我们在使用某个工具的时候，可以打开工具的帮助，在环境变量题目下找找有没有叫做 <strong>并行处理因子（Parallel Processing Factor）</strong>的项目。 </p>
-<p><img loading="lazy" src="/images/blogImg/ParallelProcessing_Toolhelp.png">   </p>
-<p><img loading="lazy" src="/images/blogImg/ParallelProcessing_Factor.png"> </p>
+<p><img loading="lazy" width="604" height="323" style="aspect-ratio: 604 / 323; max-width: min(100%, 88vh * 604 / 323)" src="/images/blogImg/ParallelProcessing_Toolhelp.png">   </p>
+<p><img loading="lazy" width="956" height="518" style="aspect-ratio: 956 / 518; max-width: min(100%, 88vh * 956 / 518)" srcset="/images/inline/1ec0683101db358a503a.webp 400w, /images/blogImg/ParallelProcessing_Factor.png 956w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ParallelProcessing_Factor.png"> </p>
 <p><strong>也就是说，对于所有工具，只有其文档中环境变量下标明的环境变量参数才有效，而不是全部环境变量参数都有效！</strong> </p>
 <p>下面我们来看看这个参数是如何设置和影响工具运行的。做一个简单的小测试，先找到一个支持并行处理的工具，例如 ** Build Pyramids And Statistics** 工具，用其为数据量较大的镶嵌数据集的项目创建金字塔和统计值。在默认设置下，只要工具支持并行处理，工具会自动创建多个进程（<strong>ArcSOCP.exe</strong>）来执行任务。如下图所示： </p>
-<p><img loading="lazy" src="/images/blogImg/ParallelProcessing_taskManager.png"> </p>
+<p><img loading="lazy" width="1146" height="611" style="aspect-ratio: 1146 / 611; max-width: min(100%, 88vh * 1146 / 611)" srcset="/images/inline/4d946f1888f624db06be.webp 400w, /images/blogImg/ParallelProcessing_taskManager.png 1146w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ParallelProcessing_taskManager.png"> </p>
 <p>在工具支持并行处理的情况下，设置并行处理因子（Parallel Processing Factor）这个参数又能做什么呢？ </p>
 <p>这个因子的数值，会决定工具运行使用的进程数量。一般，各工具在各个支持的环境中都有进程数量的内置默认值。我们可根据自己的数据情况、执行任务的类型和机器的可用资源对其进行更改。 </p></div>
   <a class="read-more" href="/2015/01/12/ParallelProcessing/#more" rel="contents" lang="en">Read more &raquo;</a>
@@ -175,9 +169,9 @@
 
 <h2 id="1-欧式距离（Euclidean-Distance）"><a href="#1-欧式距离（Euclidean-Distance）" class="headerlink" title="1. 欧式距离（Euclidean Distance）"></a><strong>1. 欧式距离（Euclidean Distance）</strong></h2><p>欧式距离是我们在直角坐标系中最常用的距离量算方法，例如小时候学的“两点之间的最短距离是连接两点的直线距离。”这就是典型的欧式距离量算方法。 </p>
 <p>通常这这个距离的获取是基于我们熟悉的“勾股定理”，解算三角形斜边得到的。 </p>
-<p><img loading="lazy" src="/images/blogImg/MeasureDistances_EucDis.png"> </p>
-<p><img loading="lazy" src="/images/blogImg/MeasureDistances_EucDis2.png"></p>
-<p><img loading="lazy" src="/images/blogImg/MeasureDistances_Formula.png"> </p>
+<p><img loading="lazy" width="530" height="424" style="aspect-ratio: 530 / 424; max-width: min(100%, 88vh * 530 / 424)" srcset="/images/inline/5cbabe8ce202928e3bf4.webp 400w, /images/blogImg/MeasureDistances_EucDis.png 530w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MeasureDistances_EucDis.png"> </p>
+<p><img loading="lazy" width="416" height="378" style="aspect-ratio: 416 / 378; max-width: min(100%, 88vh * 416 / 378)" src="/images/blogImg/MeasureDistances_EucDis2.png"></p>
+<p><img loading="lazy" width="558" height="86" style="aspect-ratio: 558 / 86; max-width: min(100%, 88vh * 558 / 86)" src="/images/blogImg/MeasureDistances_Formula.png"> </p>
 <p>看看维基百科：<a target="_blank" rel="noopener" href="http://en.wikipedia.org/wiki/Euclidean_distance">http://en.wikipedia.org/wiki/Euclidean_distance</a></p>
 <br></div>
   <a class="read-more" href="/2014/12/25/MeasureDistances/#more" rel="contents" lang="en">Read more &raquo;</a>
@@ -204,15 +198,15 @@
   </div>
 
   <div class="post-body" itemprop="articleBody"><p>这是这个专题的最后一篇，将剩下的几个工具放在一起说一说。下面的这些工具在镶嵌数据集正常运行时常常会被忽略，但是一旦出现异常或者故障，这些工具就有了用武之地。 </p>
-<p><img loading="lazy" src="/images/blogImg/MDAnalyzeRepairMD_Toolset.png"> </p>
+<p><img loading="lazy" width="259" height="174" style="aspect-ratio: 259 / 174; max-width: min(100%, 88vh * 259 / 174)" src="/images/blogImg/MDAnalyzeRepairMD_Toolset.png"> </p>
 <br>
 
 <h1 id="分析镶嵌数据集"><a href="#分析镶嵌数据集" class="headerlink" title="分析镶嵌数据集"></a>分析镶嵌数据集</h1><p>当我们发现镶嵌数据集不能按照预期运行，或者性能比较差的的时候，可以使用工具 <strong>Analyze Mosaic Dataset</strong> 来分析检查存在的问题。这个工具可以发现常见问题、发出警告消息，并且给出些解决方法或者建议等。另外，当在 ArcMap 中镶嵌数据集图层的右键菜单也可以调用这个工具。 </p>
-<p><img loading="lazy" src="/images/blogImg/MDAnalyzeRepairMD_Analyze.png"> </p>
+<p><img loading="lazy" width="568" height="275" style="aspect-ratio: 568 / 275; max-width: min(100%, 88vh * 568 / 275)" srcset="/images/inline/0b189176fdd9a34fad1b.webp 400w, /images/blogImg/MDAnalyzeRepairMD_Analyze.png 568w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MDAnalyzeRepairMD_Analyze.png"> </p>
 <br>
 
 <p>分析之后，在 Prepare 窗口中列出检查到的 Error，Warning，Message等，在列表的每一行上右键，都会打开相应的解决方法或者建议。 </p>
-<p><img loading="lazy" src="/images/blogImg/MDAnalyzeRepairMD_Prepare.png"> </p>
+<p><img loading="lazy" width="1037" height="255" style="aspect-ratio: 1037 / 255; max-width: min(100%, 88vh * 1037 / 255)" src="/images/blogImg/MDAnalyzeRepairMD_Prepare.png"> </p>
 <p>使用分析镶嵌数据集工具，我们可以分析的对象有： </p></div>
   <a class="read-more" href="/2014/12/09/MDAnalyzeRepairMD/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
@@ -239,14 +233,14 @@
 
   <div class="post-body" itemprop="articleBody"><p><strong>镶嵌数据集中的函数</strong></p>
 <p>在下文中会提到的工具有这几个，先摆在这里，有个初步的记忆：</p>
-<p><img loading="lazy" src="/images/blogImg/MDFunctionChain_Toolset.png"></p>
+<p><img loading="lazy" width="289" height="118" style="aspect-ratio: 289 / 118; max-width: min(100%, 88vh * 289 / 118)" src="/images/blogImg/MDFunctionChain_Toolset.png"></p>
 <br>
 
 <p>这个主题中，一起来看一下镶嵌数据集的函数。</p>
 <p><strong>★</strong> 不过首先需要额外了解，在 ArcGIS 中，其实除了镶嵌数据集，普通的栅格数据集也可以使用函数，这并不仅仅是镶嵌数据集的特性。在 Image Analyst 窗口中，我们可以点击 fx 按钮给现有数据配置函数。</p>
 <p>例如，下面给DEM增加个临时的山影效果，而不需要在硬盘上去存储这个结果：</p>
-<p><img loading="lazy" src="/images/blogImg/MDFunctionChain_Hillshade.png"></p>
-<p><img loading="lazy" src="/images/blogImg/MDFunctionChain_ImageAnalysis.jpg"></p>
+<p><img loading="lazy" width="628" height="232" style="aspect-ratio: 628 / 232; max-width: min(100%, 88vh * 628 / 232)" srcset="/images/inline/27d5d15f042cd8181cd4.webp 400w, /images/blogImg/MDFunctionChain_Hillshade.png 628w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MDFunctionChain_Hillshade.png"></p>
+<p><img loading="lazy" width="796" height="712" style="aspect-ratio: 796 / 712; max-width: min(100%, 88vh * 796 / 712)" srcset="/images/inline/182f2bfbf9a66553ec15.webp 400w, /images/blogImg/MDFunctionChain_ImageAnalysis.jpg 796w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MDFunctionChain_ImageAnalysis.jpg"></p>
 <p>在栅格数据上使用函数后，我们就可以直接查看函数作用后的结果栅格图层。在镶嵌数据集中创建的函数可以存储在数据库中，并且可以根据自己的需求，给栅格数据指定多个依次进行的函数，下一步的函数会使用上一步的函数的结果作为输入，称之为 <strong>函数链</strong>（Function Chain），一环扣一环，很形象。</p></div>
   <a class="read-more" href="/2014/12/04/MDFunctionChain/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
@@ -262,7 +256,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -309,8 +323,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":false}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   
 

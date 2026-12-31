@@ -59,14 +59,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/HowPointtoRasterWorks_Tool.gif">
   <link rel="canonical" href="https://kikitamap.com/2012/02/08/HowPointtoRasterWorks/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -112,22 +106,22 @@
 
   
   <div class="post-body" itemprop="articleBody"><p>点在栅格中，表示为一个像元。通常，如果有两个或更多个点落入某像元范围内，ArcGIS 在为像元赋值时会随机选择这些点中的一个点。但在使用“Point to Raster”工具时，可选择像元值分配类型（频率最高、求和、平均值、标准差、最大值、最小值、范围、数目）。具有值的像元数有可能少于要转换的点数。</p>
-<p><img loading="lazy" src="/images/blogImg/HowPointtoRasterWorks_Tool.gif"></p>
+<p><img loading="lazy" width="817" height="583" style="aspect-ratio: 817 / 583; max-width: min(100%, 88vh * 817 / 583)" src="/images/blogImg/HowPointtoRasterWorks_Tool.gif"></p>
 <p><strong>工具说明：</strong></p>
 <p>A．可以将包含点或多点要素的任意要素类（地理数据库、shapefile 或 coverage）转换为栅格数据集。</p>
 <p>B．输入字段类型决定输出栅格的类型。如果字段是整型，则输出栅格也是整型；如果字段是浮点型，则输出栅格也是浮点型。</p>
 <p>C．如果输入字段包含字符串值，则输出栅格将包含一个整数值字段和一个字符串字段。</p>
 <p>D．Priority Field仅与像元分配类型的 MOST_FREQUENT 选项一起使用。如果一个像元中存在多个点，优先级高的值被采用，如果优先级相同的，属性值出现频率最高的被采用，如果优先级和出现频率全都相同，采取FID最小的。如下图情况所示：</p>
-<p><img loading="lazy" src="/images/blogImg/HowPointtoRasterWorks_RasterValue.gif"></p>
+<p><img loading="lazy" width="741" height="404" style="aspect-ratio: 741 / 404; max-width: min(100%, 88vh * 741 / 404)" src="/images/blogImg/HowPointtoRasterWorks_RasterValue.gif"></p>
 <p>若要素位于单元边界，则遵循<strong>边界规则</strong>。</p>
 <ul>
 <li>下图举例说明了要素恰巧落在单元边界上时适用的规则。</li>
 <li>如果要素落在单元边界上，则使用它上面的单元；如果它上面没有单元，则使用下面的单元。 </li>
 <li>如果左侧有一个单元，则使用此单元；如果没有，则使用右侧的单元。</li>
 </ul><span id="more"></span>
-<p><img loading="lazy" src="/images/blogImg/HowPointtoRasterWorks_Boundary.gif"></p>
+<p><img loading="lazy" width="200" height="199" style="aspect-ratio: 200 / 199; max-width: min(100%, 88vh * 200 / 199)" src="/images/blogImg/HowPointtoRasterWorks_Boundary.gif"></p>
 <p>与之相应的，还有一个Raster to Point 工具。</p>
-<p><img loading="lazy" src="/images/blogImg/HowPointtoRasterWorks_Raster2Point.gif"></p>
+<p><img loading="lazy" width="398" height="265" style="aspect-ratio: 398 / 265; max-width: min(100%, 88vh * 398 / 265)" src="/images/blogImg/HowPointtoRasterWorks_Raster2Point.gif"></p>
 <p><strong>工具说明：</strong></p>
 <p>A. 允许输入整形或者浮点型的栅格数据；输入栅格的栅格单元大小可以任意，并且可以属于任何有效的栅格数据集。</p>
 <p>B. 针对输入栅格数据集的每个栅格单元，都会在输出要素类中创建一个点。这些点将定位于它们所代表的栅格单元的中心。NoData 栅格单元不会转换为点。</p>
@@ -157,7 +151,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -204,8 +218,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2012/02/08/HowPointtoRasterWorks/","identifier":"2012/02/08/HowPointtoRasterWorks/","title":"Point to Raster 工作原理"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

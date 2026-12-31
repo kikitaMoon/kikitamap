@@ -56,14 +56,8 @@
 <meta property="article:tag" content="CGA">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/2018/04/10/pythonInCE/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -108,7 +102,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Example-1-%E9%80%89%E6%8B%A9%E9%83%A8%E5%88%86%E5%AF%B9%E8%B1%A1"><span class="nav-text">Example 1  选择部分对象</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Example-2-%E4%BF%AE%E6%94%B9%E5%AF%B9%E8%B1%A1%E5%B1%9E%E6%80%A7"><span class="nav-text">Example 2  修改对象属性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Example-3-%E5%8A%A8%E6%80%81%E6%A8%A1%E6%8B%9F%E5%BB%BA%E7%AD%91%E7%89%A9%E7%94%9F%E9%95%BF"><span class="nav-text">Example 3 动态模拟建筑物生长</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Example-4-%E9%99%88%E5%88%97%E8%B5%84%E6%BA%90%E5%BA%93"><span class="nav-text">Example 4 陈列资源库</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Example-5-%E6%89%A9%E5%B1%95CityEngine%E5%8A%9F%E8%83%BD"><span class="nav-text">Example 5 扩展CityEngine功能</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Example-1-%E9%80%89%E6%8B%A9%E9%83%A8%E5%88%86%E5%AF%B9%E8%B1%A1"><span class="nav-text">Example 1  选择部分对象</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Example-2-%E4%BF%AE%E6%94%B9%E5%AF%B9%E8%B1%A1%E5%B1%9E%E6%80%A7"><span class="nav-text">Example 2  修改对象属性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Example-3-%E5%8A%A8%E6%80%81%E6%A8%A1%E6%8B%9F%E5%BB%BA%E7%AD%91%E7%89%A9%E7%94%9F%E9%95%BF"><span class="nav-text">Example 3 动态模拟建筑物生长</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Example-4-%E9%99%88%E5%88%97%E8%B5%84%E6%BA%90%E5%BA%93"><span class="nav-text">Example 4 陈列资源库</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Example-5-%E6%89%A9%E5%B1%95CityEngine%E5%8A%9F%E8%83%BD"><span class="nav-text">Example 5 扩展CityEngine功能</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>​        CityEngine的同义词几乎就是“规则建模”，规则指的是CGA脚本。说到脚本，很多用户又会联想到 Python， 衍生出来的问题就是，“CityEngine中是用python脚本建模吗？”  答案是No。</p>
 <p>​         CityEngine中确实也引入了python，只不过使用python的姿势不是建模，而是自动化。通过python脚本，可以增强CityEngine的建模功能，自动化驱动脚本建模工作流，提高建模效率。我们既可以在控制台交互式执行python命令，也可以在python editor 中书写python执行文件，甚至可以将一些自定义功能扩展到CityEngine中。如下是CityEngine官方教程中的几个示例代码：</p>
@@ -157,7 +158,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -204,8 +225,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2018/04/10/pythonInCE/","identifier":"2018/04/10/pythonInCE/","title":"在 CityEngine 中使用 Python"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   
 

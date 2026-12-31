@@ -66,14 +66,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/AnalysisPatternsB_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2015/03/05/AnalysisPatternsB/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -118,13 +112,20 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Average-Nearest-Neighbor"><span class="nav-text">Average Nearest Neighbor</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Spatial-Autocorrelation"><span class="nav-text">Spatial Autocorrelation</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Incremental-Spatial-Autocorrelation"><span class="nav-text">Incremental Spatial Autocorrelation</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#High-Low-Clustering-Getis-Ord-General-G"><span class="nav-text">High&#x2F;Low Clustering (Getis-Ord General G)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Multi-Distance-Spatial-Cluster-Analysis-Ripley%E2%80%99s-K-Function"><span class="nav-text">Multi-Distance Spatial Cluster Analysis (Ripley’s K Function)</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Average-Nearest-Neighbor"><span class="nav-text">Average Nearest Neighbor</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Spatial-Autocorrelation"><span class="nav-text">Spatial Autocorrelation</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Incremental-Spatial-Autocorrelation"><span class="nav-text">Incremental Spatial Autocorrelation</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#High-Low-Clustering-Getis-Ord-General-G"><span class="nav-text">High&#x2F;Low Clustering (Getis-Ord General G)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Multi-Distance-Spatial-Cluster-Analysis-Ripley%E2%80%99s-K-Function"><span class="nav-text">Multi-Distance Spatial Cluster Analysis (Ripley’s K Function)</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p><em>Updated: 2017-10-11</em><br><em>修改了文中表意含糊的语句，增加了更多解释性描述。</em></p>
 <br>
 
 <p>这一篇具体看分析模式工具集中的具体工具，整理这一篇的目的，不是要读者了解每个工具的背后使用了多么高级的算法，运用了多么庞大的公式，而是一起了解这些工具究竟可以为我们研究什么样的空间数据分布模式，当需要探索数据的空间性质时，知道应该如何去应用这些分析工具。</p>
-<p><img loading="lazy" src="/images/blogImg/AnalysisPatternsB_Toolset.png"></p>
+<p><img loading="lazy" width="461" height="124" style="aspect-ratio: 461 / 124; max-width: min(100%, 88vh * 461 / 124)" srcset="/images/inline/7003b3a5fcaea5fdef7e.webp 400w, /images/blogImg/AnalysisPatternsB_Toolset.png 461w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AnalysisPatternsB_Toolset.png"></p>
 <br>
 
 <h2 id="Average-Nearest-Neighbor"><a href="#Average-Nearest-Neighbor" class="headerlink" title="Average Nearest Neighbor"></a>Average Nearest Neighbor</h2><p>平均最近邻工具，计算每个要素中心与其最邻近要素中心的距离，然后求取所有最近邻距离的平均值，然后用这个观测平均值与随机分布的期望平均值进行比较，从而可以反应数据的空间分布是聚合的还是分散的。 </p>
@@ -137,9 +138,9 @@
 <li>p值 &#x2F; p-value</li>
 </ul>
 <p>其中，最近邻指数是观测平均值与期望平均值的比率，最近邻如果最近邻比率小于1，则表现的模式为聚类。如果指数大于1，则表现的模式趋向于扩散。</p><span id="more"></span>
-<p><img loading="lazy" src="/images/blogImg/AnalysisPatternsB_AverageNearest.png" alt="最近邻比率"></p>
+<p><img loading="lazy" width="886" height="169" style="aspect-ratio: 886 / 169; max-width: min(100%, 88vh * 886 / 169)" srcset="/images/inline/3a029bcac82dfdcb7ff2.webp 400w, /images/inline/e88295278f67f373e807.webp 680w, /images/blogImg/AnalysisPatternsB_AverageNearest.png 886w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AnalysisPatternsB_AverageNearest.png" alt="最近邻比率"></p>
 <p>在HTML报告文件中可以更显见的了解数据的趋势：</p>
-<p><img loading="lazy" src="/images/blogImg/AnalysisPatternsB_AverageNearestSummary.png" alt="报告"></p>
+<p><img loading="lazy" width="626" height="864" style="aspect-ratio: 626 / 864; max-width: min(100%, 88vh * 626 / 864)" srcset="/images/inline/3bbf65eb2760cf0b1c5d.webp 400w, /images/blogImg/AnalysisPatternsB_AverageNearestSummary.png 626w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AnalysisPatternsB_AverageNearestSummary.png" alt="报告"></p>
 <blockquote>
 <p>可能的应用：</p>
 </blockquote>
@@ -159,7 +160,7 @@
 <li>z得分 &#x2F; z-score</li>
 <li>p值 &#x2F; p-value</li>
 </ul>
-<p><img loading="lazy" src="/images/blogImg/AnalysisPatternsB_SpatialAutocorrelationReport.png"></p>
+<p><img loading="lazy" width="606" height="812" style="aspect-ratio: 606 / 812; max-width: min(100%, 88vh * 606 / 812)" srcset="/images/inline/4a5eb1b232c86052b483.webp 400w, /images/blogImg/AnalysisPatternsB_SpatialAutocorrelationReport.png 606w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AnalysisPatternsB_SpatialAutocorrelationReport.png"></p>
 <p><strong>Moran’s I 指数</strong>：</p>
 <p>Global Moran‘s I 工具计算所评估属性的<strong>均值&#x2F;Mean</strong>和<strong>方差&#x2F;Variance</strong>。然后，将每个要素值减去均值，从而得到与均值的<strong>偏差&#x2F;Deviation</strong>。 将所有相邻要素（例如位于指定距离范围内的要素）的偏差值相乘，从而得到<strong>叉积&#x2F;Cross Production</strong>。Global Moran’s I 统计量的分子是这些叉积的和。</p>
 <p>如果数据在空间上趋于聚类，则Moran’s I指数为正值；如果空间上高值排斥其他高值而分散存在，则Moran’s I 指数为负值；如果叉积的正负值趋于平衡，则指数趋于0。</p>
@@ -179,20 +180,20 @@
 <br>
 
 <h2 id="Incremental-Spatial-Autocorrelation"><a href="#Incremental-Spatial-Autocorrelation" class="headerlink" title="Incremental Spatial Autocorrelation"></a>Incremental Spatial Autocorrelation</h2><p>增量自相关工具会去测量一系列的空间自相关，并且可以创建Z得分折线图。Z得分反映空间聚类的程度，峰值Z得分表示聚类最明显的距离。<br>这些峰值能做什么呢？我们可以将这些峰值作为其他工具（例如热点分析，将来会说到）的必要参数，例如距离范围，距离半径等等。</p>
-<p><img loading="lazy" src="/images/blogImg/AnalysisPatternsB_Incremental.png"></p>
+<p><img loading="lazy" width="503" height="315" style="aspect-ratio: 503 / 315; max-width: min(100%, 88vh * 503 / 315)" srcset="/images/inline/282a76d7464fcf5ee8c0.webp 400w, /images/blogImg/AnalysisPatternsB_Incremental.png 503w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AnalysisPatternsB_Incremental.png"></p>
 <p>以下面的数据为例：</p>
 <p>我欲研究下面几个城市的人口分布情况：</p>
-<p><img loading="lazy" src="/images/blogImg/AnalysisPatternsB_SamplePoints.png"></p>
-<p><img loading="lazy" src="/images/blogImg/AnalysisPatternsB_SamplePoint2.png"></p>
+<p><img loading="lazy" width="394" height="366" style="aspect-ratio: 394 / 366; max-width: min(100%, 88vh * 394 / 366)" src="/images/blogImg/AnalysisPatternsB_SamplePoints.png"></p>
+<p><img loading="lazy" width="669" height="482" style="aspect-ratio: 669 / 482; max-width: min(100%, 88vh * 669 / 482)" srcset="/images/inline/cb8f66dacfbc5ae702fa.webp 400w, /images/blogImg/AnalysisPatternsB_SamplePoint2.png 669w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AnalysisPatternsB_SamplePoint2.png"></p>
 <p><img loading="lazy" src="http://img.blog.csdn.net/20150305091915238"></p>
 <p>第一个峰值位于大约 250000 处。当显示多个具有统计显著性的峰值时（例如，本示例数据中有两个峰值），聚类在这些距离处均很明显。选择与感兴趣的分析比例对应的峰值距离，我们通常选择第一个具有统计显著性的峰值。</p>
 <br>
 
 <h2 id="High-Low-Clustering-Getis-Ord-General-G"><a href="#High-Low-Clustering-Getis-Ord-General-G" class="headerlink" title="High&#x2F;Low Clustering (Getis-Ord General G)"></a>High&#x2F;Low Clustering (Getis-Ord General G)</h2><p>高&#x2F;低聚类 (General G) 统计的零假设规定被研究的要素值不存在空间聚类。当返回的 p 值较小且在统计学上显著，则可以拒绝零假设。如果零假设被拒绝，则 z 得分的符号将变得十分重要。如果 z 得分值为正数，则观测的 General G 指数会比期望的 General G 指数要大一些，表明属性的高值将在研究区域中聚类。如果 z 得分值为负数，则观测的 General G 指数会比期望的 General G 指数要小一些，表明属性的低值将在研究区域中聚类。</p>
 <p>当存在完全均匀分布的值并且要查找高值的异常空间峰值时，首选高&#x2F;低聚类(Getis-Ord General G)工具。遗憾的是，高值和低值同时聚类时，它们倾向于彼此相互抵消。如果在高值和低值同时聚类时测量空间聚类，则使用空间自相关工具。</p>
-<p><img loading="lazy" src="/images/blogImg/AnalysisPatternsB_HighLow.png"></p>
+<p><img loading="lazy" width="514" height="146" style="aspect-ratio: 514 / 146; max-width: min(100%, 88vh * 514 / 146)" src="/images/blogImg/AnalysisPatternsB_HighLow.png"></p>
 <p>“高&#x2F;低聚类”工具可返回五个值：General G 观测值、General G 期望值、方差、z 得分以及 p 值。</p>
-<p><img loading="lazy" src="/images/blogImg/AnalysisPatternsB_HighLowReport.png"></p>
+<p><img loading="lazy" width="612" height="622" style="aspect-ratio: 612 / 622; max-width: min(100%, 88vh * 612 / 622)" srcset="/images/inline/97753d9b9e1ea77cf7f3.webp 400w, /images/blogImg/AnalysisPatternsB_HighLowReport.png 612w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/AnalysisPatternsB_HighLowReport.png"></p>
 <blockquote>
 <p>可能的应用：</p>
 </blockquote>
@@ -205,7 +206,7 @@
 
 <h2 id="Multi-Distance-Spatial-Cluster-Analysis-Ripley’s-K-Function"><a href="#Multi-Distance-Spatial-Cluster-Analysis-Ripley’s-K-Function" class="headerlink" title="Multi-Distance Spatial Cluster Analysis (Ripley’s K Function)"></a>Multi-Distance Spatial Cluster Analysis (Ripley’s K Function)</h2><p>基于 Ripley’s K 函数的多距离空间聚类分析工具是另外一种分析事件点数据的空间模式的方法。Ripley’s K 函数可表明要素质心的空间聚集或空间扩散在邻域大小发生变化时是如何变化的。</p>
 <p>如果有兴趣研究要素的聚类&#x2F;扩散如何相对于不同距离（不同的分析规模）进行变化，可以使用此工具。</p>
-<p><img loading="lazy" src="/images/blogImg/AnalysisPatternsB_MultiDistance.png"></p>
+<p><img loading="lazy" width="348" height="241" style="aspect-ratio: 348 / 241; max-width: min(100%, 88vh * 348 / 241)" src="/images/blogImg/AnalysisPatternsB_MultiDistance.png"></p>
 </div>
   <footer class="post-footer" lang="en">
     
@@ -231,7 +232,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -278,8 +299,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2015/03/05/AnalysisPatternsB/","identifier":"2015/03/05/AnalysisPatternsB/","title":"空间统计（二）分析模式 B"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

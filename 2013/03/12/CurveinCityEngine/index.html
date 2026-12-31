@@ -61,14 +61,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/CurveinCityEngine_Demo.jpg">
   <link rel="canonical" href="https://kikitamap.com/2013/03/12/CurveinCityEngine/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -113,28 +107,35 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E5%87%86%E5%A4%87%E5%B8%A6%E5%BC%A7%E7%9A%84%E6%95%B0%E6%8D%AE"><span class="nav-text">1. 准备带弧的数据</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E5%BC%A7%E8%BD%AC%E6%8A%98%E7%BA%BF"><span class="nav-text">2. 弧转折线</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%AF%BC%E5%85%A5CE%EF%BC%8C%E8%BF%9B%E4%B8%80%E6%AD%A5%E5%8A%A0%E5%B7%A5"><span class="nav-text">3.导入CE，进一步加工</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E5%87%86%E5%A4%87%E5%B8%A6%E5%BC%A7%E7%9A%84%E6%95%B0%E6%8D%AE"><span class="nav-text">1. 准备带弧的数据</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E5%BC%A7%E8%BD%AC%E6%8A%98%E7%BA%BF"><span class="nav-text">2. 弧转折线</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%AF%BC%E5%85%A5CE%EF%BC%8C%E8%BF%9B%E4%B8%80%E6%AD%A5%E5%8A%A0%E5%B7%A5"><span class="nav-text">3.导入CE，进一步加工</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>CityEngine中不支持弧段的存储，各种面都是折线面，也就是ArcGIS中的Polygon。</p>
 <p>当遇到圆柱体的建筑物或实体时，如何为其建模呢？</p>
-<p><img loading="lazy" src="/images/blogImg/CurveinCityEngine_Demo.jpg"></p>
-<p><img loading="lazy" src="/images/blogImg/CurveinCityEngine_Demo2.jpg"></p>
+<p><img loading="lazy" width="300" height="225" style="aspect-ratio: 300 / 225; max-width: min(100%, 88vh * 300 / 225)" src="/images/blogImg/CurveinCityEngine_Demo.jpg"></p>
+<p><img loading="lazy" width="560" height="399" style="aspect-ratio: 560 / 399; max-width: min(100%, 88vh * 560 / 399)" src="/images/blogImg/CurveinCityEngine_Demo2.jpg"></p>
 <p>考虑到ArcGIS与CityEngine的数据是可以互操作的，那就在ArcGIS中来构建圆形或者弧段，然后将之处理成近似弧段的多边形，然后导入CityEngine来作为模型的底面基础。按照这个思路，来动手做一下。</p>
 <br>
 
 <h1 id="1-准备带弧的数据"><a href="#1-准备带弧的数据" class="headerlink" title="1. 准备带弧的数据"></a>1. 准备带弧的数据</h1><p>在ArcGIS Desktop 中准备数据，创建 File GDB，用于存储弧段。可以从空白开始，也可以在现有数据中编辑。</p>
 <p>创建圆、椭圆、贝塞尔曲线、圆弧构成的面等等：</p>
-<p><img loading="lazy" src="/images/blogImg/CurveinCityEngine_Curve.png"></p><span id="more"></span>
+<p><img loading="lazy" width="980" height="870" style="aspect-ratio: 980 / 870; max-width: min(100%, 88vh * 980 / 870)" srcset="/images/inline/ffc51fb7d6f66d364916.webp 400w, /images/inline/a6d04749236ea9539a57.webp 680w, /images/blogImg/CurveinCityEngine_Curve.png 980w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CurveinCityEngine_Curve.png"></p><span id="more"></span>
 <p>以上图形都处于节点编辑状态，从节点数目我们可以发现，都是以复杂对象存储的。然而这些是CE不能读取的，那么下一步就是转折线了。</p>
 <br>
 
 <h1 id="2-弧转折线"><a href="#2-弧转折线" class="headerlink" title="2. 弧转折线"></a>2. 弧转折线</h1><p>使用 ArcToolbox中的工具 Densify 工具来对弧段加密，从而将高级的函数要素对象转为简单的点线面几何。</p>
-<p><img loading="lazy" src="/images/blogImg/CurveinCityEngine_Density.png"><br>​	<br>根据需要设置间距或者偏移等参数，从而控制加密点的生成位置，这里的需要主要是指将来模型的详细程度。</p>
+<p><img loading="lazy" width="392" height="377" style="aspect-ratio: 392 / 377; max-width: min(100%, 88vh * 392 / 377)" src="/images/blogImg/CurveinCityEngine_Density.png"><br>​	<br>根据需要设置间距或者偏移等参数，从而控制加密点的生成位置，这里的需要主要是指将来模型的详细程度。</p>
 <p>如果需要比较逼真，距离可以相对小一些，这样的节点会更密集些，但是在CE中建模时可能会更耗时，更加占用资源；</p>
 <p>如果相对可以粗略些，距离可以设置大些，这样的节点会稀疏些，建立模型会更加快速，但是边界相对不会很平滑。</p>
-<p><img loading="lazy" src="/images/blogImg/CurveinCityEngine_DensifyResult.png"></p>
+<p><img loading="lazy" width="1198" height="302" style="aspect-ratio: 1198 / 302; max-width: min(100%, 88vh * 1198 / 302)" src="/images/blogImg/CurveinCityEngine_DensifyResult.png"></p>
 <h1 id="3-导入CE，进一步加工"><a href="#3-导入CE，进一步加工" class="headerlink" title="3.导入CE，进一步加工"></a>3.导入CE，进一步加工</h1><p>经过简单的拉拔，可以做出简单的类似弧段建筑物。</p>
-<p><img loading="lazy" src="/images/blogImg/CurveinCityEngine_Model.png"></p>
+<p><img loading="lazy" width="1024" height="704" style="aspect-ratio: 1024 / 704; max-width: min(100%, 88vh * 1024 / 704)" srcset="/images/inline/40367dbc4259283db0f9.webp 400w, /images/inline/f14871399c86a6b1c970.webp 680w, /images/blogImg/CurveinCityEngine_Model.png 1024w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/CurveinCityEngine_Model.png"></p>
 <p>到这里，这些类弧段的楼房骨架就有了。</p>
 </div>
   <footer class="post-footer" lang="en">
@@ -161,7 +162,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -208,8 +229,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2013/03/12/CurveinCityEngine/","identifier":"2013/03/12/CurveinCityEngine/","title":"在CityEngine中的圆柱体建模"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

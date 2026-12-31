@@ -51,14 +51,8 @@
 <meta property="article:tag" content="spatial inteligence,AI,3D,tech-enhanced geography,geospatial AI">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/page/22/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -112,13 +106,13 @@
 </blockquote>
 <p>因为是在网络虚拟机中安装部署，首先需要一个远程Linux的客户端，这里使用 putty，可以在官方的 <a target="_blank" rel="noopener" href="http://www.putty.org/">www.putty.org</a> 下载，但是貌似网站被墙了，我也放了一份在<a target="_blank" rel="noopener" href="http://download.csdn.net/detail/kikitamoon/8675531">我的资源</a>中。</p>
 <p><strong>1） 运行 putty.exe ,登陆linux服务器</strong>：</p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_Putty.png"></p>
+<p><img loading="lazy" width="493" height="439" style="aspect-ratio: 493 / 439; max-width: min(100%, 88vh * 493 / 439)" srcset="/images/inline/137c4f8a2ac0009910e3.webp 400w, /images/blogImg/LinuxArcGISServerDeployment_Putty.png 493w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LinuxArcGISServerDeployment_Putty.png"></p>
 <p><strong>2） 输入用户名密码，登入服务器：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_Login.png"></p>
+<p><img loading="lazy" width="470" height="50" style="aspect-ratio: 470 / 50; max-width: min(100%, 88vh * 470 / 50)" src="/images/blogImg/LinuxArcGISServerDeployment_Login.png"></p>
 <p><strong>3） 查询主机的 IP 地址：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_IP.png"></p>
+<p><img loading="lazy" width="643" height="296" style="aspect-ratio: 643 / 296; max-width: min(100%, 88vh * 643 / 296)" srcset="/images/inline/28d45f157613acfbf23b.webp 400w, /images/blogImg/LinuxArcGISServerDeployment_IP.png 643w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LinuxArcGISServerDeployment_IP.png"></p>
 <p><strong>4） 查询 hostname：</strong></p>
-<p><img loading="lazy" src="/images/blogImg/LinuxArcGISServerDeployment_hostname.png"></p></div>
+<p><img loading="lazy" width="361" height="51" style="aspect-ratio: 361 / 51; max-width: min(100%, 88vh * 361 / 51)" src="/images/blogImg/LinuxArcGISServerDeployment_hostname.png"></p></div>
   <a class="read-more" href="/2015/05/08/LinuxArcGISServerDeployment/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
 
@@ -159,7 +153,7 @@
 
 
 <p>一般在 ASCII 栅格的文件头中我们会看到这几行：</p>
-<p><img loading="lazy" src="/images/blogImg/MappingASCIIRaster_TXT.png"></p>
+<p><img loading="lazy" width="974" height="410" style="aspect-ratio: 974 / 410; max-width: min(100%, 88vh * 974 / 410)" srcset="/images/inline/fdc29a72ea15da04e9a2.webp 400w, /images/inline/3703c8d5409129c18adc.webp 680w, /images/blogImg/MappingASCIIRaster_TXT.png 974w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MappingASCIIRaster_TXT.png"></p>
 <p><strong>ncols</strong>  和 <strong>nrows</strong>   表示这份数据的行列数，这份数据是10×10。</p>
 <p><strong>xllcorner</strong> 和 <strong>yllcorner</strong> 表示的就是栅格的左下角（low left）角点的坐标。</p>
 <p><strong>cellsize</strong> 也就是像元大小，表示每个正方形单元的尺寸。</p></div>
@@ -195,7 +189,7 @@
 
 <p>下载之后，有32位和64位两个安装包，如果你安装了Desktop的64位后台GP补丁，就把64位的插件程序也安装上。</p>
 <p>ArcToolbox中多了好多工具……</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISEditorforOSM103xDesktop_Toolset.png"></p>
+<p><img loading="lazy" width="503" height="508" style="aspect-ratio: 503 / 508; max-width: min(100%, 88vh * 503 / 508)" src="/images/blogImg/ArcGISEditorforOSM103xDesktop_Toolset.png"></p>
 <br></div>
   <a class="read-more" href="/2015/04/01/ArcGISEditorforOSM103xDesktop/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
@@ -235,7 +229,7 @@
 <br>
 
 
-<h2 id="Check-1-解释变量与因变量具有预期的关系否？"><a href="#Check-1-解释变量与因变量具有预期的关系否？" class="headerlink" title="Check #1  解释变量与因变量具有预期的关系否？"></a>Check #1  解释变量与因变量具有预期的关系否？</h2><p><img loading="lazy" src="/images/blogImg/RegressionAnalysisResult_Check1.png"></p>
+<h2 id="Check-1-解释变量与因变量具有预期的关系否？"><a href="#Check-1-解释变量与因变量具有预期的关系否？" class="headerlink" title="Check #1  解释变量与因变量具有预期的关系否？"></a>Check #1  解释变量与因变量具有预期的关系否？</h2><p><img loading="lazy" width="759" height="248" style="aspect-ratio: 759 / 248; max-width: min(100%, 88vh * 759 / 248)" srcset="/images/inline/a42e382c96602c494b87.webp 400w, /images/inline/b06e4fdfcaae332c2190.webp 680w, /images/blogImg/RegressionAnalysisResult_Check1.png 759w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RegressionAnalysisResult_Check1.png"></p>
 <p>每个解释变量都会有一个系数，系数具有+&#x2F;-号，来表示解释变量与因变量的关系。从工具的得到的报告中，我们看到的系数的正负，每个解释变量应该是我们期望的关系。如果有非常不符合逻辑的系数，我们就应该考虑剔除它了。</p></div>
   <a class="read-more" href="/2015/03/31/RegressionAnalysisResult/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
@@ -298,7 +292,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -345,8 +359,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":false}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   
 

@@ -61,14 +61,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/IfModelsTuches_Simple.png">
   <link rel="canonical" href="https://kikitamap.com/2016/04/01/IfModelsTuches/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -113,16 +107,23 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-text">背景</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95"><span class="nav-text">解决方法</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-text">背景</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95"><span class="nav-text">解决方法</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><h1 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h1><p>最近遇到一个有趣的问题，<strong>如何在CityEgnine中判断有接触或相交关系的模型，从而自动进行建模？</strong></p>
 <p>这个问题有点抽象，我们来看个实例，了解下问题的背景:</p>
 <p>以往绝大多数情况下，我们拿到的2D建筑物底面（FootPrint）都是一个建筑对应一个面，也就是这样的：</p>
-<p><img loading="lazy" src="/images/blogImg/IfModelsTuches_Simple.png"></p>
+<p><img loading="lazy" width="910" height="476" style="aspect-ratio: 910 / 476; max-width: min(100%, 88vh * 910 / 476)" srcset="/images/inline/67d2b0498331b85b082d.webp 400w, /images/inline/16c9208e6e23ce1f1043.webp 680w, /images/blogImg/IfModelsTuches_Simple.png 910w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/IfModelsTuches_Simple.png"></p>
 <p>实际生活中的的建筑物可能是更复杂的，例如商场、大型会议中心、复杂居民楼等参差不齐的多栋联合建筑，我们可以采集多个底面来表示建筑物，例如这样：</p>
-<p><img loading="lazy" src="/images/blogImg/IfModelsTuches_Multi.png"></p>
+<p><img loading="lazy" width="873" height="409" style="aspect-ratio: 873 / 409; max-width: min(100%, 88vh * 873 / 409)" srcset="/images/inline/2bfd7031190f8e76e392.webp 400w, /images/inline/b3fc70d08b0a34fcfc72.webp 680w, /images/blogImg/IfModelsTuches_Multi.png 873w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/IfModelsTuches_Multi.png"></p>
 <p>使用多个底面表示一栋复杂建筑物的做法可以很大程度上简化建模的工作，因此无可厚非。 但是问题来了，因为是彼此独立的Footprint，建模时若不加判断，就会出现如下图所示的情况，好像“空中地下室”。这样的房子既不美观也不实际。</p>
-<p><img loading="lazy" src="/images/blogImg/IfModelsTuches_Overlap.png"></p>
+<p><img loading="lazy" width="881" height="470" style="aspect-ratio: 881 / 470; max-width: min(100%, 88vh * 881 / 470)" srcset="/images/inline/77ed81cb87fb3a136b8e.webp 400w, /images/inline/d8e58ce63806ca9c5f89.webp 680w, /images/blogImg/IfModelsTuches_Overlap.png 881w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/IfModelsTuches_Overlap.png"></p>
 <br><span id="more"></span>
 
 <h1 id="解决方法"><a href="#解决方法" class="headerlink" title="解决方法"></a>解决方法</h1><p>CityEngine的真正魅力在于“动态”建模，这是CE的创作者一直想要传播的理念。 CityEgnine提供很多内置函数解决这些问题，其中有一组为：<strong>Occlusion Functions</strong>，包含：<code>inside</code>，<code>overlaps</code>，<code>touches</code> 三个函数。 我们可以利用 <code>touches()</code> 来实现判断。</p>
@@ -130,10 +131,10 @@
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Init --&gt; </span><br><span class="line">     extrude(<span class="number">40</span>) Mass</span><br><span class="line">Mass --&gt;</span><br><span class="line">     comp(f)&#123;top:NIL| side:Side&#125; </span><br><span class="line">Side --&gt; </span><br><span class="line">     <span class="keyword">case</span> <span class="title function_">touches</span><span class="params">()</span>: color(<span class="number">1</span>,<span class="number">0</span>,<span class="number">0</span>) ShareSide</span><br><span class="line">     <span class="keyword">else</span>: Walls</span><br></pre></td></tr></table></figure>
 
 
-<p><img loading="lazy" src="/images/blogImg/IfModelsTuches_ShareSide.png"></p>
+<p><img loading="lazy" width="581" height="278" style="aspect-ratio: 581 / 278; max-width: min(100%, 88vh * 581 / 278)" srcset="/images/inline/31294ceba50eda033e30.webp 400w, /images/blogImg/IfModelsTuches_ShareSide.png 581w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/IfModelsTuches_ShareSide.png"></p>
 <p>针对前面“空中地下室”的问题，可以在楼层切割到窗户和墙体的时候做个判断，楼层不touch其他楼层时，再进行分割。</p>
 <p>可以实现这个样子：</p>
-<p><img loading="lazy" src="/images/blogImg/IfModelsTuches_Solve.png"></p>
+<p><img loading="lazy" width="756" height="425" style="aspect-ratio: 756 / 425; max-width: min(100%, 88vh * 756 / 425)" srcset="/images/inline/04d5cb5136974d1cd1bd.webp 400w, /images/inline/a434ceeae2cae3108b58.webp 680w, /images/blogImg/IfModelsTuches_Solve.png 756w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/IfModelsTuches_Solve.png"></p>
 <p>全部 CGA 代码共享给大家：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/**</span></span><br><span class="line"><span class="comment"> * File:    TestTouches.cga</span></span><br><span class="line"><span class="comment"> * Created: 1 Apr 2016 13:00:24 GMT</span></span><br><span class="line"><span class="comment"> * Author:  kikita</span></span><br><span class="line"><span class="comment"> */</span></span><br><span class="line"></span><br><span class="line">version <span class="string">&quot;2015.2&quot;</span></span><br><span class="line"></span><br><span class="line"># Define Attributes</span><br><span class="line"><span class="type">attr</span> <span class="variable">AVG_HEIGHT</span> <span class="operator">=</span> <span class="number">0</span></span><br><span class="line"><span class="type">attr</span> <span class="variable">WindowsWidth</span> <span class="operator">=</span> <span class="number">8</span></span><br><span class="line"><span class="type">attr</span> <span class="variable">WallWidth</span> <span class="operator">=</span> <span class="number">2.5</span></span><br><span class="line"></span><br><span class="line"># Building Schmetic</span><br><span class="line">Init --&gt; </span><br><span class="line">     extrude(AVG_HEIGHT) Mass</span><br><span class="line">Mass --&gt;</span><br><span class="line">     comp(f)&#123;top:Top|side:Walls&#125;</span><br><span class="line">Walls --&gt;</span><br><span class="line">     split(y) &#123; <span class="number">15</span> : GroundFloor | &#123;~<span class="number">10</span> : UpperFloors &#125; * &#125;</span><br><span class="line"></span><br><span class="line"># Ground Floor</span><br><span class="line">GroundFloor --&gt; </span><br><span class="line">   setupProjection(<span class="number">0</span>, scope.xy, <span class="string">&#x27;1, &#x27;</span><span class="number">1</span>)</span><br><span class="line">   projectUV(<span class="number">0</span>) </span><br><span class="line">   texture(<span class="string">&quot;GroundFloor.jpg&quot;</span>) </span><br><span class="line"></span><br><span class="line"># All Upper Floors</span><br><span class="line">UpperFloors --&gt; </span><br><span class="line"></span><br><span class="line"># Use <span class="title function_">touches</span><span class="params">()</span> function</span><br><span class="line">	<span class="keyword">case</span> <span class="title function_">touches</span><span class="params">()</span>:</span><br><span class="line">         setupProjection(<span class="number">0</span>, scope.xy, <span class="number">10</span>, <span class="number">10</span>)</span><br><span class="line">         projectUV(<span class="number">0</span>) </span><br><span class="line">         texture(<span class="string">&quot;Wall/wall_grey.jpg&quot;</span>)</span><br><span class="line">	<span class="keyword">else</span>:</span><br><span class="line">	     split(x)&#123; ~WallWidth : AllWalls |</span><br><span class="line">                 &#123; ~WindowsWidth : WindowTiles |</span><br><span class="line">                   ~WallWidth : AllWalls &#125; * &#125;                 </span><br><span class="line">	     WindowTiles --&gt;</span><br><span class="line">		    split(y)&#123; ~WallWidth/<span class="number">2</span>: AllWalls |</span><br><span class="line">			          ~WindowsWidth : Windows|</span><br><span class="line">			          ~WallWidth/<span class="number">2</span> :AllWalls &#125;</span><br><span class="line"></span><br><span class="line"># Wall Texture      </span><br><span class="line">AllWalls --&gt;    </span><br><span class="line">      setupProjection(<span class="number">0</span>, scope.xy, <span class="number">10</span>, <span class="number">10</span>)</span><br><span class="line">      projectUV(<span class="number">0</span>) </span><br><span class="line">      texture(<span class="string">&quot;Wall/wall_grey.jpg&quot;</span>)</span><br><span class="line"></span><br><span class="line"># Windows  </span><br><span class="line">Windows --&gt; </span><br><span class="line">      color(<span class="string">&quot;DAFAF3&quot;</span>)</span><br><span class="line">      i(<span class="string">&quot;Windows/sash_window.obj&quot;</span>) </span><br><span class="line">      s(<span class="string">&#x27;1,&#x27;</span><span class="number">1</span>,<span class="string">&#x27;2)          </span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string"># Roofs</span></span><br><span class="line"><span class="string">Top --&gt; </span></span><br><span class="line"><span class="string">      offset(-0.5)</span></span><br><span class="line"><span class="string">      comp(f)&#123; border : RoofEdge | inside : RoofFlat &#125;     </span></span><br><span class="line"><span class="string">RoofFlat --&gt;</span></span><br><span class="line"><span class="string">      setupProjection(0, scope.xy, &#x27;</span><span class="number">1</span>, <span class="string">&#x27;1)</span></span><br><span class="line"><span class="string">      projectUV(0) </span></span><br><span class="line"><span class="string">      texture(&quot;flatroof6.bw.jpg&quot;)     </span></span><br><span class="line"><span class="string">RoofEdge --&gt; </span></span><br><span class="line"><span class="string">      extrude(1) </span></span><br><span class="line"><span class="string"></span></span><br></pre></td></tr></table></figure>
 
@@ -168,7 +169,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -215,8 +236,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2016/04/01/IfModelsTuches/","identifier":"2016/04/01/IfModelsTuches/","title":"CGA：自动判断模型间关系的3D建模方法"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

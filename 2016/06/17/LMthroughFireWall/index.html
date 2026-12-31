@@ -59,14 +59,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/LMthroughFireWall_ServiceTXT1.png">
   <link rel="canonical" href="https://kikitamap.com/2016/06/17/LMthroughFireWall/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -111,7 +105,14 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E6%89%BE%E5%88%B0-Service-txt-%E6%96%87%E4%BB%B6"><span class="nav-text">1  找到 Service.txt 文件</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#1Plus-%E7%9F%A5%E5%85%B6%E6%89%80%E4%BB%A5%E7%84%B6"><span class="nav-text">1Plus   知其所以然</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E9%94%81%E5%AE%9A%E5%90%8E%E5%8F%B0%E8%BF%9B%E7%A8%8B%E7%AB%AF%E5%8F%A3%E5%8F%B7"><span class="nav-text">2  锁定后台进程端口号</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%9C%A8%E9%98%B2%E7%81%AB%E5%A2%99%E4%B8%AD%E5%88%9B%E5%BB%BA%E8%A7%84%E5%88%99%E6%94%BE%E8%A1%8C%E7%AB%AF%E5%8F%A3"><span class="nav-text">3  在防火墙中创建规则放行端口</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E6%89%BE%E5%88%B0-Service-txt-%E6%96%87%E4%BB%B6"><span class="nav-text">1  找到 Service.txt 文件</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#1Plus-%E7%9F%A5%E5%85%B6%E6%89%80%E4%BB%A5%E7%84%B6"><span class="nav-text">1Plus   知其所以然</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-%E9%94%81%E5%AE%9A%E5%90%8E%E5%8F%B0%E8%BF%9B%E7%A8%8B%E7%AB%AF%E5%8F%A3%E5%8F%B7"><span class="nav-text">2  锁定后台进程端口号</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%9C%A8%E9%98%B2%E7%81%AB%E5%A2%99%E4%B8%AD%E5%88%9B%E5%BB%BA%E8%A7%84%E5%88%99%E6%94%BE%E8%A1%8C%E7%AB%AF%E5%8F%A3"><span class="nav-text">3  在防火墙中创建规则放行端口</span></a></li></ol></nav></details>
   
   <div class="post-body" itemprop="articleBody"><p>防火墙是一种有效的安全策略，如果部署ArcGIS许可的环境中不允许关闭防火墙，你可能会遇到这个错误：ArcGIS administrator 连不到许可服务器，提示错误， “ <em>“xxx.xxx.xxx.xxx”没有有效的许可管理器。请输入一个有效的许可管理器服务器。</em> ”</p>
 <p>那么，如何解决这个问题？ 如下。</p>
@@ -119,7 +120,7 @@
 
 
 <h1 id="1-找到-Service-txt-文件"><a href="#1-找到-Service-txt-文件" class="headerlink" title="1  找到 Service.txt 文件"></a>1  找到 Service.txt 文件</h1><p>在许可服务器所在的机器上，默认位于：C:\Program Files (x86)\ArcGIS\License10.x\bin 目录下。 打开之后，类似下图：</p>
-<p><img loading="lazy" src="/images/blogImg/LMthroughFireWall_ServiceTXT1.png"></p>
+<p><img loading="lazy" width="954" height="262" style="aspect-ratio: 954 / 262; max-width: min(100%, 88vh * 954 / 262)" src="/images/blogImg/LMthroughFireWall_ServiceTXT1.png"></p>
 <p>通过修改此配置文件可以控制ArcGIS许可服务器后台进程使用哪个端口。</p>
 <br>
 
@@ -132,16 +133,16 @@
 <p>第二行是用于 <strong>ArcGIS.exe</strong> 进程的端口配置，<strong>默然情况下，这个端口是动态的，系统可以使用任何监听到的空闲端口</strong>。 </p>
 </blockquote>
 <p>我们用个小工具来检测一下，<strong>Process Explorer</strong>，官网下载点**<a target="_blank" rel="noopener" href="https://technet.microsoft.com/en-us/sysinternals/processexplorer.aspx" title="Process Explorer">这里</a>**，即可一目了然。在安装有 ArcGIS License Manger 的测试机上的执行小工具，抓取有用的信息：</p>
-<p><img loading="lazy" src="/images/blogImg/LMthroughFireWall_lmgrd.png"></p>
+<p><img loading="lazy" width="1135" height="561" style="aspect-ratio: 1135 / 561; max-width: min(100%, 88vh * 1135 / 561)" srcset="/images/inline/d1f68ee02b678fa84083.webp 400w, /images/blogImg/LMthroughFireWall_lmgrd.png 1135w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/LMthroughFireWall_lmgrd.png"></p>
 <p>从结果中可以得到，ArcGIS.exe 采用了 49479 这个端口与其他客户端通信。 在下次 ArcGIS License Service 启动时，这个端口会动态选择另一个。 这也就是问题的 key point，为什么用户即使在防火墙中开放了27000，甚至 27000-27009段的端口，然而许可服务器还是连不上。</p>
 <br>
 
 
 <h1 id="2-锁定后台进程端口号"><a href="#2-锁定后台进程端口号" class="headerlink" title="2  锁定后台进程端口号"></a>2  锁定后台进程端口号</h1><p>前文提到 ArcGIS.exe 端口是动态的，为了方便防火墙的设置，锁定端口是最简单有效的方法。</p>
 <p>在 Service.txt 文件中，第二行结尾增加 PORT&#x3D;&lt;端口号&gt; 的参数。 例如我选择 50000 ，如下图：</p>
-<p><img loading="lazy" src="/images/blogImg/LMthroughFireWall_ServiceTXT2.png"></p>
+<p><img loading="lazy" width="961" height="213" style="aspect-ratio: 961 / 213; max-width: min(100%, 88vh * 961 / 213)" src="/images/blogImg/LMthroughFireWall_ServiceTXT2.png"></p>
 <p>修改完成，保存txt，重启 ArcGIS License Service ，然后过一会再去抓信息，发现 ArcGIS.exe 的端口号已经被锁定为 50000 ，变成静态。</p>
-<p><img loading="lazy" src="/images/blogImg/LMthroughFireWall_AGSDaemon.png"></p>
+<p><img loading="lazy" width="1072" height="334" style="aspect-ratio: 1072 / 334; max-width: min(100%, 88vh * 1072 / 334)" src="/images/blogImg/LMthroughFireWall_AGSDaemon.png"></p>
 <br>
 
 
@@ -174,7 +175,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -221,8 +242,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2016/06/17/LMthroughFireWall/","identifier":"2016/06/17/LMthroughFireWall/","title":"Troubleshooting： 有防火墙的情况下你需要如何部署许可服务器？"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

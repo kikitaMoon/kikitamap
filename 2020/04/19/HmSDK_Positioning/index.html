@@ -62,14 +62,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/HmSDK_Positioning_opening.jpg">
   <link rel="canonical" href="https://kikitamap.com/2020/04/19/HmSDK_Positioning/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -118,7 +112,7 @@
 <p>从终端用户的角度看，这些区别是不敏感的，也不必要的。例如，在一个陌生地方到了饭点儿，估计大家十有八九会打开App，看下周边地图，知道我在哪，搜下周边饭馆，然后计算路线导航过去，吃饱喝足一气呵成即可。</p>
 <p>以上面这个觅食的例子展开，从产品功能角度，至少需要如下几个模块。App首先获取设备的位置（positioning），通过这个位置请求周边map tile（map service）, 然后搜索指定Category的POI（search&amp;F&#x2F;R geocoding），然后计算路线（routing&#x2F;direction）并导航（TBT Navigation）……</p>
 <p>这一篇我想整理一下，位置服务第一步， Positioning 相关的内容。</p>
-<p><img loading="lazy" src="/images/blogImg/HmSDK_Positioning_opening.jpg"></p>
+<p><img loading="lazy" width="806" height="615" style="aspect-ratio: 806 / 615; max-width: min(100%, 88vh * 806 / 615)" srcset="/images/inline/aa885a5da29769c796cb.webp 400w, /images/blogImg/HmSDK_Positioning_opening.jpg 806w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/HmSDK_Positioning_opening.jpg"></p>
 <p>HERE Mobile SDK 中不仅提供了Android 系统中自带的基础定位接口，而且特别提供了HERE增强版的定位能力，更精准，高效，可靠。这些增强版的定位能力包括：</p>
 <ul>
 <li><strong>蜂窝网络定位 - 支持 GSM, CDMA, WCDMA, TD-SCDMA ，LTE</strong></li>
@@ -142,11 +136,11 @@
 <p>前者可通过online WiFi定位的定位缓存数据解决离线问题；后者则需要大量的众包数据作为前提实现。</p>
 <p>后者是一种更黑科技的技术，但是从原理上也不是难于理解。 可以想象，大型购物中心通常布满 WiFi热点，移动设备即使无法连接这些热点，也可以探测到这些WiFi热点的信息。根据信号场强的算法黑科技，最终是从已知点位解算未知点位的数学问题。</p>
 <p>这里的问题是：已知点位怎么来？这正是源自众包、托关于定位服务器的 HERE Radio Map。采集和管理 Radio Map 实际官方也有给出工具<a target="_blank" rel="noopener" href="https://indoor.here.com/#/tools"> HERE Indoor Radio Mapper</a> 和 <a target="_blank" rel="noopener" href="https://indoor.here.com/#/tools/help-text-3#indoor-radio-map-admin-tool">HERE Radio Map Admin Tool</a> 。</p>
-<p><img loading="lazy" src="/images/blogImg/HmSDK_Positioning_RadioMap.jpg"></p>
+<p><img loading="lazy" width="1080" height="485" style="aspect-ratio: 1080 / 485; max-width: min(100%, 88vh * 1080 / 485)" srcset="/images/inline/1c88b94f66ba421a12a6.webp 400w, /images/blogImg/HmSDK_Positioning_RadioMap.jpg 1080w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/HmSDK_Positioning_RadioMap.jpg"></p>
 </li>
 </ul>
 <p><strong>室内地图 &#x2F;Venue Map</strong>，在实际的使用场景中，室内定位一般与3D室内地图结合使用，但始终要理解，地图是地图，定位是定位，只是为了终端用户的视觉显示时，二者才绑到了一起。室内地图的显示和制作也有单独的工具，点<a target="_blank" rel="noopener" href="https://venues.here.com/products/overview">这里</a>看官网。</p>
-<p><img loading="lazy" src="/images/blogImg/HmSDK_Positioning_indoor.jpg"></p>
+<p><img loading="lazy" width="362" height="566" style="aspect-ratio: 362 / 566; max-width: min(100%, 88vh * 362 / 566)" src="/images/blogImg/HmSDK_Positioning_indoor.jpg"></p>
 <p>定位部分的开发部署，强烈建议仔细阅读开发文档，有关设备访问权限的几点一定要确保配置正确。</p>
 <ul>
 <li><p>HERE Mobile SDK - <a target="_blank" rel="noopener" href="https://developer.here.com/documentation/android-premium/3.15/dev_guide/topics/advanced-positioning.html">Developer Doc</a></p>
@@ -155,7 +149,7 @@
 </li>
 </ul>
 <p>可以带手机到室外和室内试一下这个Demo，支持选择定位模式。</p>
-<p><img loading="lazy" src="/images/blogImg/HmSDK_Positioning_Demo.jpg"></p>
+<p><img loading="lazy" width="2487" height="2025" style="aspect-ratio: 2487 / 2025; max-width: min(100%, 88vh * 2487 / 2025)" srcset="/images/inline/92616bf6554074881fcc.webp 400w, /images/inline/dfeb6c2e7981839f7a43.webp 680w, /images/inline/3e18cf89e5ba71985c91.webp 1080w, /images/inline/f6e6e2fab42b7cc371cf.webp 1360w, /images/blogImg/HmSDK_Positioning_Demo.jpg 2487w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/HmSDK_Positioning_Demo.jpg"></p>
 </div>
   <footer class="post-footer" lang="en">
     
@@ -181,7 +175,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -228,8 +242,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2020/04/19/HmSDK_Positioning/","identifier":"2020/04/19/HmSDK_Positioning/","title":"HERE mSDK - Positioning"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

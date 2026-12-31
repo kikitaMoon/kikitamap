@@ -60,14 +60,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://kikitamap.com/images/blogImg/3DVisibility_Toolset.png">
   <link rel="canonical" href="https://kikitamap.com/2014/02/11/3DVisibility/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -112,15 +106,22 @@
   </div>
 
   
-  <details class="toc" open><summary lang="en">Table of Contents</summary><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Construct-Sight-Lines%EF%BC%88%E6%9E%84%E9%80%A0%E8%A7%86%E7%BA%BF%EF%BC%89"><span class="nav-text">Construct Sight Lines（构造视线）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Line-of-Sight%EF%BC%88%E9%80%9A%E8%A7%86%E5%88%86%E6%9E%90%EF%BC%89"><span class="nav-text">Line of Sight（通视分析）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Observer-Points%EF%BC%88%E8%A7%86%E7%82%B9%E5%88%86%E6%9E%90%EF%BC%89"><span class="nav-text">Observer Points（视点分析）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Skyline%EF%BC%88%E5%A4%A9%E9%99%85%E7%BA%BF%EF%BC%89"><span class="nav-text">Skyline（天际线）</span></a></li></ol></nav></details>
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Construct-Sight-Lines%EF%BC%88%E6%9E%84%E9%80%A0%E8%A7%86%E7%BA%BF%EF%BC%89"><span class="nav-text">Construct Sight Lines（构造视线）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Line-of-Sight%EF%BC%88%E9%80%9A%E8%A7%86%E5%88%86%E6%9E%90%EF%BC%89"><span class="nav-text">Line of Sight（通视分析）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Observer-Points%EF%BC%88%E8%A7%86%E7%82%B9%E5%88%86%E6%9E%90%EF%BC%89"><span class="nav-text">Observer Points（视点分析）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Skyline%EF%BC%88%E5%A4%A9%E9%99%85%E7%BA%BF%EF%BC%89"><span class="nav-text">Skyline（天际线）</span></a></li></ol></nav></details>
   
-  <div class="post-body" itemprop="articleBody"><p><img loading="lazy" src="/images/blogImg/3DVisibility_Toolset.png"></p>
+  <div class="post-body" itemprop="articleBody"><p><img loading="lazy" width="229" height="181" style="aspect-ratio: 229 / 181; max-width: min(100%, 88vh * 229 / 181)" src="/images/blogImg/3DVisibility_Toolset.png"></p>
 <p>ArcGIS 通过分析功能面的视域来确定不同区域中的可见性。</p>
 <p>视域的计算：如果仅有一个观测点，则为可从观测点看到的单元赋值 1，为无法从观测点看到的所有单元赋值 0。</p>
 <br>
 
 <h2 id="Construct-Sight-Lines（构造视线）"><a href="#Construct-Sight-Lines（构造视线）" class="headerlink" title="Construct Sight Lines（构造视线）"></a><strong>Construct Sight Lines（构造视线）</strong></h2><p>创建表示视线（从一个或多个视点到目标要素类的要素）的线要素。</p>
-<p><img loading="lazy" src="/images/blogImg/3DVisibility_SightLine.png"></p>
+<p><img loading="lazy" width="467" height="402" style="aspect-ratio: 467 / 402; max-width: min(100%, 88vh * 467 / 402)" src="/images/blogImg/3DVisibility_SightLine.png"></p>
 <p>注意，关于高度字段的认定：</p>
 <p>观察点和目标要素的高度源默认为以下列表中遇到的第一个字段名称：</p>
 <ul>
@@ -139,7 +140,7 @@
 <h2 id="Line-of-Sight（通视分析）"><a href="#Line-of-Sight（通视分析）" class="headerlink" title="Line of Sight（通视分析）"></a><strong>Line of Sight（通视分析）</strong></h2><p>确定由多面体、栅格、TIN、terrain 或 LAS 数据集定义的表面上视线的可见性。</p>
 <p>理想的视线应是简单的直线，包括两个折点，分别代表用于确定可见性的观测点和目标位置。</p>
 <p>视线可以用前面的构造视线工具生成。</p>
-<p><img loading="lazy" src="/images/blogImg/3DVisibility_LineofSight.png"></p>
+<p><img loading="lazy" width="552" height="501" style="aspect-ratio: 552 / 501; max-width: min(100%, 88vh * 552 / 501)" src="/images/blogImg/3DVisibility_LineofSight.png"></p>
 <p>可以可选生成，阻挡每个线的目标可见性的第一个障碍物的位置。</p>
 <p>输出线要素的属性表包含以下字段：</p>
 <ul>
@@ -152,11 +153,11 @@
 
 <h2 id="Observer-Points（视点分析）"><a href="#Observer-Points（视点分析）" class="headerlink" title="Observer Points（视点分析）"></a><strong>Observer Points（视点分析）</strong></h2><p>识别从各栅格表面位置进行观察时可见的观察点。</p>
 <p>确定观察点是信息密集型处理。处理时间取决于分辨率。</p>
-<p><img loading="lazy" src="/images/blogImg/3DVisibility_ObserverPoint.png"></p>
+<p><img loading="lazy" width="537" height="436" style="aspect-ratio: 537 / 436; max-width: min(100%, 88vh * 537 / 436)" src="/images/blogImg/3DVisibility_ObserverPoint.png"></p>
 <br>
 
 <h2 id="Skyline（天际线）"><a href="#Skyline（天际线）" class="headerlink" title="Skyline（天际线）"></a><strong>Skyline（天际线）</strong></h2><p>生成一个包含天际线轮廓分析结果的线要素类或多面体要素类。</p>
-<p><img loading="lazy" src="/images/blogImg/3DVisibility_Skyline.png"></p>
+<p><img loading="lazy" width="737" height="301" style="aspect-ratio: 737 / 301; max-width: min(100%, 88vh * 737 / 301)" srcset="/images/inline/4c7af6273c5569fed5dd.webp 400w, /images/blogImg/3DVisibility_Skyline.png 737w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/3DVisibility_Skyline.png"></p>
 </div>
   <footer class="post-footer" lang="en">
     
@@ -182,7 +183,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -229,8 +250,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":true,"url":"https://kikitamap.com/2014/02/11/3DVisibility/","identifier":"2014/02/11/3DVisibility/","title":"3D分析之可见性分析工具"}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   <script src="/notebook/js/share.js?v=617fd781" defer></script>
   

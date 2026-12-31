@@ -51,14 +51,8 @@
 <meta property="article:tag" content="spatial inteligence,AI,3D,tech-enhanced geography,geospatial AI">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/page/27/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -147,8 +141,8 @@
 
 <h1 id="监督分类"><a href="#监督分类" class="headerlink" title="监督分类"></a><strong>监督分类</strong></h1><p>监督分类是使用被确认类别的样本像元去识别其他未知类别像元的过程。其中这些已被确认类别的像元就是训练样本。也就是说，在监督分类中，必须事先提取出代表总体特征的训练数据以及事先知道影像中有几种类别。这样就可以学习这些样本类别的先验知识，然后对整体数据进行分类。</p>
 <p>在 ArcGIS 中，首先使用 Image Classification 工具条中的训练样本管理器，创建训练样本。</p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISImageClassification_Training.png"></p>
-<p><img loading="lazy" src="/images/blogImg/ArcGISImageClassification_Samples.png"></p>
+<p><img loading="lazy" width="435" height="208" style="aspect-ratio: 435 / 208; max-width: min(100%, 88vh * 435 / 208)" src="/images/blogImg/ArcGISImageClassification_Training.png"></p>
+<p><img loading="lazy" width="455" height="310" style="aspect-ratio: 455 / 310; max-width: min(100%, 88vh * 455 / 310)" srcset="/images/inline/368a148c86c074c685ac.webp 400w, /images/blogImg/ArcGISImageClassification_Samples.png 455w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ArcGISImageClassification_Samples.png"></p>
 <p>在创建样本之后，我们可以评估训练样本，使用直方图、散点图、统计数据。</p>
 <p><strong>（1）直方图</strong></p></div>
   <a class="read-more" href="/2014/09/18/ArcGISImageClassification/#more" rel="contents" lang="en">Read more &raquo;</a>
@@ -177,12 +171,12 @@
   <div class="post-body" itemprop="articleBody"><h2 id="Ⅰ-以动画表现视图（View）"><a href="#Ⅰ-以动画表现视图（View）" class="headerlink" title="Ⅰ 以动画表现视图（View）"></a><strong>Ⅰ 以动画表现视图（View）</strong></h2><p><strong>1 捕获透视图（Capturing perspective views）</strong></p>
 <p>使用“动画”工具条中的“捕获视图”工具 捕获视图 可以捕获照相机视图，这些视图作为关键帧，保存在某个照相机轨迹或地图视图轨迹中。</p>
 <p>生成的轨迹将成为关键帧之间的连续插值，从而创建平滑的动画。</p>
-<p><img loading="lazy" src="/images/blogImg/Building3DAnimation_Toolbar.png"></p>
+<p><img loading="lazy" width="145" height="54" style="aspect-ratio: 145 / 54; max-width: min(100%, 88vh * 145 / 54)" src="/images/blogImg/Building3DAnimation_Toolbar.png"></p>
 <br>
 
 <p><strong>2 录制导航（Recording Navigation）</strong></p>
 <p>简单录制功能是通过使用与动画控制对话框中的视频播放器类似的控件来实现的。单击录制按钮录制导航。</p>
-<p><img loading="lazy" src="/images/blogImg/Building3DAnimation_Navi.jpg"></p>
+<p><img loading="lazy" width="598" height="148" style="aspect-ratio: 598 / 148; max-width: min(100%, 88vh * 598 / 148)" srcset="/images/inline/63fd3b547a5689b3001d.webp 400w, /images/blogImg/Building3DAnimation_Navi.jpg 598w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/Building3DAnimation_Navi.jpg"></p>
 <p>录制导航时，可使用 ArcScene 或 ArcGlobe 中的飞行工具飞行 来创建照相机轨迹。</p></div>
   <a class="read-more" href="/2014/09/16/Building3DAnimation/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
@@ -211,13 +205,13 @@
 <p><strong>垂直系数</strong></p>
 <p>垂直系数越大，移动的难度也就越大。确定从一个像元行进到另一个像元时遇到的垂直系数（VF）与确定水平系数（HF）相似。这里需要引入一个概念，垂直相对移动角度（VRMA），垂直相对移动角度（VRMA）是“起始”像元与“目标”像元形成的斜率的角度，斜率&#x3D;垂直增量&#x2F;水平增量。VRMA 以度为单位进行指定。VRMA 的值范围为 -90 到 +90 度。</p>
 <p>路径距离分析工具中，提供了几种算法，<strong>BINARY、LINEAR、SYM_LINEAR、INVERSE_LINEAR、SYM_INVERSE_LINEAR、COS、SEC、COS_SEC、SEC_COS、TABLE</strong>：</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst3_VerticalFactor.png"></p>
+<p><img loading="lazy" width="574" height="307" style="aspect-ratio: 574 / 307; max-width: min(100%, 88vh * 574 / 307)" src="/images/blogImg/DiveinPathDistanceAnalyst3_VerticalFactor.png"></p>
 <br>
 
 <p><strong>（1）Binary——二元垂直系数</strong></p>
 <p>当 VRMA 大于切削角下限且小于切削角上限时，在两个像元之间移动的 VF 设置为与零系数相关联的值。如果 VRMA 大于切削角上限或者小于<span style="font-family: 'Microsoft YaHei';font-size:14px;">切削角下限</span>，则 VF 设置为无穷大。工具默认的切削角为正负30度。</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst3_Binary.gif"></p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst3_BInary2.jpg"></p></div>
+<p><img loading="lazy" width="405" height="261" style="aspect-ratio: 405 / 261; max-width: min(100%, 88vh * 405 / 261)" src="/images/blogImg/DiveinPathDistanceAnalyst3_Binary.gif"></p>
+<p><img loading="lazy" width="577" height="295" style="aspect-ratio: 577 / 295; max-width: min(100%, 88vh * 577 / 295)" srcset="/images/inline/da80ea23e10d99740430.webp 400w, /images/blogImg/DiveinPathDistanceAnalyst3_BInary2.jpg 577w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DiveinPathDistanceAnalyst3_BInary2.jpg"></p></div>
   <a class="read-more" href="/2014/09/15/DiveinPathDistanceAnalyst3/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
 
@@ -244,12 +238,12 @@
   <div class="post-body" itemprop="articleBody"><p>接着上一篇文章，继续说说水平影响因子：</p>
 <p>​	</p>
 <h1 id="水平系数"><a href="#水平系数" class="headerlink" title="水平系数"></a><strong>水平系数</strong></h1><p>水平系数 (HF) 从像元移动时所遇到的水平阻力因素的角度出发，确定从一个像元移到另一个像元的成本，或者说是困难。</p>
-<p>在路径距离分析中，提供了确定水平方向成本的参数，如下图：<br>​	<br><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_Horizontalfactor.jpg"></p>
+<p>在路径距离分析中，提供了确定水平方向成本的参数，如下图：<br>​	<br><img loading="lazy" width="729" height="245" style="aspect-ratio: 729 / 245; max-width: min(100%, 88vh * 729 / 245)" srcset="/images/inline/7dce38777cb6406a2e83.webp 400w, /images/blogImg/DiveinPathDistanceAnalyst2_Horizontalfactor.jpg 729w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DiveinPathDistanceAnalyst2_Horizontalfactor.jpg"></p>
 <p><strong>水平栅格</strong>中存储了各个像元位置指定的水平角度，例如在上面开车的例子中，指的就是风向。</p>
 <p>水平方向以度为单位进行定义，0 表示位于待处理像元的上方（或北方），值沿顺时针方向增加，形成一个圆并在 360 度时回到原始位置。</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_Angle.gif"></p>
+<p><img loading="lazy" width="446" height="185" style="aspect-ratio: 446 / 185; max-width: min(100%, 88vh * 446 / 185)" src="/images/blogImg/DiveinPathDistanceAnalyst2_Angle.gif"></p>
 <p>另外引入的一个概念是，水平相对移动角度 (HRMA)，这是水平角度和前进角度的夹角，对于上面的例子，就是汽车的行驶角度和风向的夹角。</p>
-<p><img loading="lazy" src="/images/blogImg/DiveinPathDistanceAnalyst2_HRMA.png"></p></div>
+<p><img loading="lazy" width="592" height="234" style="aspect-ratio: 592 / 234; max-width: min(100%, 88vh * 592 / 234)" src="/images/blogImg/DiveinPathDistanceAnalyst2_HRMA.png"></p></div>
   <a class="read-more" href="/2014/09/15/DiveinPathDistanceAnalyst2/#more" rel="contents" lang="en">Read more &raquo;</a>
 </article>
 
@@ -264,7 +258,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -311,8 +325,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":false}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   
 

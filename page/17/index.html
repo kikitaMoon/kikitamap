@@ -51,14 +51,8 @@
 <meta property="article:tag" content="spatial inteligence,AI,3D,tech-enhanced geography,geospatial AI">
 <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kikitamap.com/page/17/">
-  <link rel="preload" href="/notebook/fonts/wenkai-regular-00.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook/css/fonts.css?v=6d72dc05">
-  <link rel="stylesheet" href="/notebook/css/tokens.css?v=dd067e3a">
-  <link rel="stylesheet" href="/notebook/css/base.css?v=1a5a0c3c">
-  <link rel="stylesheet" href="/notebook/css/lists.css?v=e04ffa97">
-  <link rel="stylesheet" href="/notebook/css/post.css?v=6557064f">
-  <link rel="stylesheet" href="/notebook/css/pages.css?v=f9c38da8">
-  
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
 
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
 </head>
@@ -118,7 +112,7 @@
 <p><strong>To Be Continued ……</strong></p>
 <br>
 
-<p><img loading="lazy" src="/images/blogImg/SSN_SplitLine.jpg"></p>
+<p><img loading="lazy" width="1920" height="1200" style="aspect-ratio: 1920 / 1200; max-width: min(100%, 88vh * 1920 / 1200)" srcset="/images/inline/17a925d64c14a75b6171.webp 400w, /images/inline/2439e4c25cefbb61cd85.webp 680w, /images/blogImg/SSN_SplitLine.jpg 1920w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/SSN_SplitLine.jpg"></p>
 </div>
   
 </article>
@@ -144,7 +138,7 @@
   </div>
 
   <div class="post-body" itemprop="articleBody"><p>我的个人博客 kikita &amp; Maps 上线了，记录点见闻感触，累积点技术知识，只为让自己的生活鲜活积极。</p>
-<p><img loading="lazy" src="/images/blogImg/HelloWorld.jpg" alt="开始的样子"></p>
+<p><img loading="lazy" width="440" height="255" style="aspect-ratio: 440 / 255; max-width: min(100%, 88vh * 440 / 255)" src="/images/blogImg/HelloWorld.jpg" alt="开始的样子"></p>
 <p>今天中午换了个新主题 hueman，慢慢摸索学习 Hexo，还是很有趣的。</p>
 <p>还是那句话，<em>I walk slowly, but I never walk backward.</em> </p>
 </div>
@@ -176,7 +170,7 @@
 <br>
 
 <p>准备示例数据，世界大洲及格网数据，当前是地理坐标系 WGS1984，首次拖拽到 ArcMap看起来是我们最熟悉的这个样子：</p>
-<p><img loading="lazy" src="/images/blogImg/FunnyProjections_default.jpg"></p>
+<p><img loading="lazy" width="520" height="264" style="aspect-ratio: 520 / 264; max-width: min(100%, 88vh * 520 / 264)" srcset="/images/inline/b43b0b8f3927f4a8a100.webp 400w, /images/blogImg/FunnyProjections_default.jpg 520w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/FunnyProjections_default.jpg"></p>
 <p>下面我们变换不同的投影方法，看看世界发生了什么变化。</p>
 <br>
 <br>
@@ -206,17 +200,17 @@
   </div>
 
   <div class="post-body" itemprop="articleBody"><p>在使用栅格数据时，黑边和白边问题比较困扰我们，╮(╯-╰)╭ ，丑丑地如下所示：</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Raw.png"></p>
+<p><img loading="lazy" width="569" height="232" style="aspect-ratio: 569 / 232; max-width: min(100%, 88vh * 569 / 232)" srcset="/images/inline/e476199ff27fe3146acd.webp 400w, /images/blogImg/RasterNodata_Raw.png 569w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RasterNodata_Raw.png"></p>
 <p>那如何处理这些问题呢？方法不是唯一的，我把 ArcMap 中最常用的几种方式列举一下，帮你给数据“化妆”，或者更确切的说是“整容”：</p>
 <br>
 
 <br>
 
 <h2 id="Option-1-栅格计算器"><a href="#Option-1-栅格计算器" class="headerlink" title="Option 1  栅格计算器"></a>Option 1  栅格计算器</h2><p>在去黑边之前最先需要了解的是黑边的像元值是什么？ 可以使用 Identify 工具查查看。  例如这份数据是 0。</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Identify.png"></p>
+<p><img loading="lazy" width="630" height="310" style="aspect-ratio: 630 / 310; max-width: min(100%, 88vh * 630 / 310)" srcset="/images/inline/486ede80c3668e90a7b9.webp 400w, /images/blogImg/RasterNodata_Identify.png 630w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RasterNodata_Identify.png"></p>
 <blockquote>
 <p>这时，你也许会想到设置图层背景值的色彩可以吧？</p>
-<p><img loading="lazy" src="/images/blogImg/RasterNodata_Symbol.png"></p>
+<p><img loading="lazy" width="875" height="391" style="aspect-ratio: 875 / 391; max-width: min(100%, 88vh * 875 / 391)" srcset="/images/inline/d65a4b6d6a8ec9bdc49b.webp 400w, /images/inline/d221ce94fa9f4c95a725.webp 680w, /images/blogImg/RasterNodata_Symbol.png 875w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/RasterNodata_Symbol.png"></p>
 <p>如果仅为了显示使用，是可以解决问题的，但传统意义上的去黑边，我们一般理解成栅格数据的处理，也就是从存储上修改特定值（本例中是 0）值为 Nodata。</p>
 </blockquote>
 <p>单波段数据处理起来常常相对容易些，最常用的工具就是 <strong>栅格计算器&#x2F;Raster Calculator</strong> 了。Raster Calculator 可以通过输入的Python语法的表达式，对当前数据框内的栅格图层进运算。它是个非常实用的栅格数据处理工具，如果你想 Dive In ，点 <a target="_blank" rel="noopener" href="http://desktop.arcgis.com/zh-cn/desktop/latest/tools/spatial-analyst-toolbox/how-raster-calculator-works.htm"><strong>这里</strong></a>了解 Raster Calculator 的工作原理。</p></div>
@@ -281,7 +275,27 @@
   </main>
   <footer class="colophon" lang="en">
     <div class="colophon-author">
-      <img src="/images/avatar.gif" alt="" width="56" height="56">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
@@ -328,8 +342,8 @@
 
   <script id="disqus-config" type="application/json">{"shortname":"kikitamap","thread":false}</script>
   <script src="/notebook/js/comments.js?v=a4edddc9" defer></script>
-  <script src="/notebook/js/notebook.js?v=4416f200" defer></script>
-  <script src="/notebook/js/search.js?v=c1e67de5" defer></script>
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
   <script src="/notebook/js/lightbox.js?v=f282b71c" defer></script>
   
 
