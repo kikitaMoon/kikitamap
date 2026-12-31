@@ -83,6 +83,43 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2016/06/30/QueryLayerResult/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2016/06/30/QueryLayerResult/" itemprop="url">Make Query Layer在Model Builder中的使用</a></h2>
+
+<div class="post-meta" lang="en">
+    <time title="Created: 2016-06-30 18:11:33" itemprop="dateCreated datePublished" datetime="2016-06-30T18:11:33+08:00">2016.06.30</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2016/06/30/QueryLayerResult/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2016/06/30/QueryLayerResult/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>前两天碰到一个关于在 Model Builder 中使用 Make Query Layer 工具的问题，“如何把Make Query Layer结果输入到下一个工具中？”  </p>
+<blockquote>
+<p><strong>TIPS</strong>: 什么是 Query Layer？</p>
+<p>在ArcMap中，我们可以通过定义SQL语句创建Query Layer，来查询存储在DBMS中的空间数据或者非空间数据。 每次在ArcMap中显示或使用Query Layer时，都会执行查询，因此无需生成数据的副本或快照便可显示最新的信息，这尤其适用于处理频繁更改的动态信息。 Query Layer功能适用于 ArcGIS支持的所有DBMS。<br>~ 详请点这里看 <a target="_blank" rel="noopener" href="http://desktop.arcgis.com/en/arcmap/10.3/map/working-with-layers/what-is-a-query-layer-.htm"><strong>帮助</strong></a>。</p>
+</blockquote>
+<p>下面通过一个实例先来说明下Query Layer的使用场景。</p>
+<p>为了阐述方便，我找了一份数据稍作修改来模拟这个问题，数据位于基于Oracle的ArcSDE数据库，一个空间数据为点要素类，一个非空间表。</p>
+<p>点数据表示事件，每发生一次事件（例如报警电话）就记录一个点，假设理想情况下同一个地址的事件都是重合点，如下图高亮的记录； 非空间表中记录了各个地址的某项分值（例如警力配备得分）。</p>
+<p>打开脑洞，假设你是警察局长，需求是，获取每个有完整信息的地址（例如，点位于路的左侧或右侧的信息）的报警电话数，并对比警力配备分值，用于后续的工作，例如指挥调配或者空间统计工作等等。这时，使用Query Layer是个好选择。</p>
+<p><img loading="lazy" width="1148" height="626" style="aspect-ratio: 1148 / 626; max-width: min(100%, 88vh * 1148 / 626)" srcset="/images/inline/521eb7a9e7a818dc7f2e.webp 400w, /images/blogImg/QueryLayerResult_FeatureTable.png 1148w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/QueryLayerResult_FeatureTable.png"></p>
+<br>
+
+<p>Query Layer 返回的记录集可以是包含空间信息的 Feature Query Layer ，也可以是非空间信息的 StandAlone Table。 那么，其实在回到文章开头的问题，<strong>“如何把Make Query Layer结果输入到下一个工具中？” 这取决于“下一个工具” 接受的输入数据的类型是什么。</strong></p>
+<br></div>
+  <a class="read-more" href="/2016/06/30/QueryLayerResult/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2016/06/17/LMthroughFireWall/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -227,38 +264,8 @@
 </article>
 
 
-<article class="post excerpt" data-practice="visual" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2016/04/08/RedBeach/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2016/04/08/RedBeach/" itemprop="url">红沙滩</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2016-04-08 20:38:22" itemprop="dateCreated datePublished" datetime="2016-04-08T20:38:22+08:00">2016.04.08</time>
-    <a href="/categories/Visual-Musing/" itemprop="articleSection">Visual Musing</a>
-    <a class="comment-link" href="/2016/04/08/RedBeach/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2016/04/08/RedBeach/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><blockquote>
-<p>摄于 2014-5-8，Akrotori, Santorini, Greece</p>
-</blockquote>
-<p>火红的悬崖与湛蓝的海水相映，着眼之处皆为壮丽宏大</p>
-<p><img loading="lazy" width="1600" height="1195" style="aspect-ratio: 1600 / 1195; max-width: min(100%, 88vh * 1600 / 1195)" srcset="/images/inline/f86d3e14b444ab9de3fd.webp 400w, /images/inline/070f9c2339dda4fc7cd3.webp 680w, /images/blogImg/XJL_RedBeach_1.jpg 1600w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/XJL_RedBeach_1.jpg"></p>
-<p><img loading="lazy" width="1024" height="765" style="aspect-ratio: 1024 / 765; max-width: min(100%, 88vh * 1024 / 765)" srcset="/images/inline/ea0ca20ea1d05e96caf7.webp 400w, /images/blogImg/XJL_RedBeach_2.jpg 1024w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/XJL_RedBeach_2.jpg"></p>
 </div>
-  
-</article>
-
-
-</div>
-<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/14/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/14/">14</a><span class="page-number current">15</span><a class="page-number" href="/page/16/">16</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/16/"></a></nav>
+<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/14/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/14/">14</a><span class="page-number current">15</span><a class="page-number" href="/page/16/">16</a><span class="space">&hellip;</span><a class="page-number" href="/page/44/">44</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/16/"></a></nav>
 
 
 
@@ -291,7 +298,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">215 posts</a>
+      <a href="/archives/">216 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

@@ -83,6 +83,40 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/02/26/MeasuringGeographicDistributions/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2015/02/26/MeasuringGeographicDistributions/" itemprop="url">空间统计（一）度量地理分布</a></h2>
+
+<div class="post-meta" lang="en">
+    <time title="Created: 2015-02-26 17:50:36" itemprop="dateCreated datePublished" datetime="2015-02-26T17:50:36+08:00">2015.02.26</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2015/02/26/MeasuringGeographicDistributions/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2015/02/26/MeasuringGeographicDistributions/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p><em>Updated: 2017-10-11</em></p>
+<br>
+
+<p>ArcGIS Desktop 中有一个包含了一系列用于研究空间分布&#x2F;spatial distribution、空间模式&#x2F;spatial pattern、空间关系&#x2F;spatial relationship的统计的工具箱 —— Spatial Statistics Toolbox。  这与普通的统计方法不同，空间统计将许多地理空间的概念融入到统计算法逻辑中，例如：邻域&#x2F;proximity，面积&#x2F;area，连通性&#x2F;connectivity等。</p>
+<p>本篇总结一下有关 度量地理分布&#x2F;Measuring Geographic Distributions工具集中提供的功能。</p>
+<p><img loading="lazy" width="429" height="145" style="aspect-ratio: 429 / 145; max-width: min(100%, 88vh * 429 / 145)" src="/images/blogImg/MeasuringGeographicDistributions_Toolset.png"></p>
+<p>这些工具用于研究要素的空间分布特征，下面一个一个来看：</p>
+<br>
+
+<h1 id="Central-Feature"><a href="#Central-Feature" class="headerlink" title="Central Feature"></a>Central Feature</h1><p>中心要素（Central Feature）这个工具可用于寻找一组要素中处于最中心位置的要素，这一组要素可以是点、线、面。<br>算法：测量每个要素与其他要素之间两两的距离，然后求和，和值最小的要素即判定为central feature。</p>
+<p>可解决的问题，例如：</p></div>
+  <a class="read-more" href="/2015/02/26/MeasuringGeographicDistributions/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/01/12/ParallelProcessing/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -212,42 +246,8 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2014/12/04/MDFunctionChain/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2014/12/04/MDFunctionChain/" itemprop="url">镶嵌数据集工具小结（十）函数链</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2014-12-04 16:22:10" itemprop="dateCreated datePublished" datetime="2014-12-04T16:22:10+08:00">2014.12.04</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2014/12/04/MDFunctionChain/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2014/12/04/MDFunctionChain/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p><strong>镶嵌数据集中的函数</strong></p>
-<p>在下文中会提到的工具有这几个，先摆在这里，有个初步的记忆：</p>
-<p><img loading="lazy" width="289" height="118" style="aspect-ratio: 289 / 118; max-width: min(100%, 88vh * 289 / 118)" src="/images/blogImg/MDFunctionChain_Toolset.png"></p>
-<br>
-
-<p>这个主题中，一起来看一下镶嵌数据集的函数。</p>
-<p><strong>★</strong> 不过首先需要额外了解，在 ArcGIS 中，其实除了镶嵌数据集，普通的栅格数据集也可以使用函数，这并不仅仅是镶嵌数据集的特性。在 Image Analyst 窗口中，我们可以点击 fx 按钮给现有数据配置函数。</p>
-<p>例如，下面给DEM增加个临时的山影效果，而不需要在硬盘上去存储这个结果：</p>
-<p><img loading="lazy" width="628" height="232" style="aspect-ratio: 628 / 232; max-width: min(100%, 88vh * 628 / 232)" srcset="/images/inline/27d5d15f042cd8181cd4.webp 400w, /images/blogImg/MDFunctionChain_Hillshade.png 628w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MDFunctionChain_Hillshade.png"></p>
-<p><img loading="lazy" width="796" height="712" style="aspect-ratio: 796 / 712; max-width: min(100%, 88vh * 796 / 712)" srcset="/images/inline/182f2bfbf9a66553ec15.webp 400w, /images/blogImg/MDFunctionChain_ImageAnalysis.jpg 796w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MDFunctionChain_ImageAnalysis.jpg"></p>
-<p>在栅格数据上使用函数后，我们就可以直接查看函数作用后的结果栅格图层。在镶嵌数据集中创建的函数可以存储在数据库中，并且可以根据自己的需求，给栅格数据指定多个依次进行的函数，下一步的函数会使用上一步的函数的结果作为输入，称之为 <strong>函数链</strong>（Function Chain），一环扣一环，很形象。</p></div>
-  <a class="read-more" href="/2014/12/04/MDFunctionChain/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
-<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/23/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/23/">23</a><span class="page-number current">24</span><a class="page-number" href="/page/25/">25</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/25/"></a></nav>
+<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/23/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/23/">23</a><span class="page-number current">24</span><a class="page-number" href="/page/25/">25</a><span class="space">&hellip;</span><a class="page-number" href="/page/44/">44</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/25/"></a></nav>
 
 
 
@@ -280,7 +280,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">215 posts</a>
+      <a href="/archives/">216 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

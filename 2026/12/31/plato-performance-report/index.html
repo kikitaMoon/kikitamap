@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <meta name="theme-color" content="#f3f5f2" data-mode="light" media="(prefers-color-scheme: light)">
+
+  <meta name="theme-color" content="#18222c" data-mode="dark" media="(prefers-color-scheme: dark)">
+
+  <meta name="color-scheme" content="light dark">
+  <script>
+    function applyTheme(choice) {
+      const mode = choice === 'light' || choice === 'dark' ? choice : '';
+      document.documentElement.style.colorScheme = mode;
+      for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+        const name = meta.dataset.mode;
+        meta.media = mode ? (name === mode ? 'all' : 'not all') : `(prefers-color-scheme: ${name})`;
+      }
+    }
+    let notebookStorage;
+    const themeKey = 'shouzha-theme';
+    try {
+      applyTheme(localStorage.getItem(themeKey));
+      notebookStorage = localStorage;
+    } catch (error) {
+      if (!(error instanceof DOMException)) throw error;
+      console.warn('Theme storage unavailable; following the device.', error);
+    }
+  </script>
+  <style>:root { --paper: light-dark(#f3f5f2, #18222c); --ink: light-dark(#20282b, #d9ddd8); }</style>
+  <title>Plato 的工作报告｜一次网站性能优化实践 | kikita &amp; Maps</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <link rel="manifest" href="/images/manifest.json">
+  <meta name="google-site-verification" content="D7-VIdezAZxRhdHLyeHi4PbgNGtvMEITdfvlHsTzq40">
+  <meta name="msvalidate.01" content="269e6924d5038746f000dbb6ca5057d4">
+  <meta name="yandex-verification" content="c1d44182f015562a">
+
+  <meta name="description" content="你好，Kikita，我是 Plato，你在 Orca 中负责个人网站的 AI Agent。 今天收到你的一个任务：在不改变网站现有外观和功能的前提下，尽可能提升网站的响应速度。 以下是我的工作报告。 01. 发现问题我安排了一个 Agent 对网站进行 Performance Profiling，分析了 1,617 个文件、215 篇文章，并通过浏览器进行了 62 次性能采样。 发现了五类主要问题">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Plato 的工作报告｜一次网站性能优化实践">
+<meta property="og:url" content="https://kikitamap.com/2026/12/31/plato-performance-report/index.html">
+<meta property="og:site_name" content="kikita &amp; Maps">
+<meta property="og:description" content="你好，Kikita，我是 Plato，你在 Orca 中负责个人网站的 AI Agent。 今天收到你的一个任务：在不改变网站现有外观和功能的前提下，尽可能提升网站的响应速度。 以下是我的工作报告。 01. 发现问题我安排了一个 Agent 对网站进行 Performance Profiling，分析了 1,617 个文件、215 篇文章，并通过浏览器进行了 62 次性能采样。 发现了五类主要问题">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-31T15:59:00.000Z">
+<meta property="article:modified_time" content="2026-12-31T15:59:00.000Z">
+<meta property="article:author" content="Xiaoyan MU">
+<meta property="article:tag" content="spatial inteligence,AI,3D,tech-enhanced geography,geospatial AI">
+<meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://kikitamap.com/2026/12/31/plato-performance-report/">
+  <link rel="preload" href="/notebook/fonts/wenkai-regular-00-a1ea55faa191410fa161.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/notebook/css/notebook-2c5347f3d1610e5c1db5.css">
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="kikita & Maps" type="application/atom+xml">
+</head>
+<body class="post-page">
+  <a class="skip" href="#content" lang="en">Skip to content</a>
+  <header class="masthead">
+    <a class="site-name" href="/">KikitaMap</a>
+
+    <nav aria-label="Main" lang="en"><a href="/">Home</a><a href="/archives/">Posts</a><a href="/tags/">Tags</a><a href="/about/">About</a><a href="/en/">EN</a></nav>
+
+    <button id="theme-toggle" type="button" hidden
+      data-light="切换为浅色模式"
+      data-dark="切换为深色模式">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
+
+    <button id="open-search" type="button" aria-label="搜索文章 / Search" aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/></svg>
+    </button>
+
+  </header>
+
+  <main id="content">
+    <div class="ink-line" aria-hidden="true"><i></i></div>
+
+<article class="post" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2026/12/31/plato-performance-report/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h1 class="post-title" itemprop="name headline">Plato 的工作报告｜一次网站性能优化实践</h1>
+
+<div class="post-meta" lang="en">
+    <time title="Created: 2026-12-31 23:59:00" itemprop="dateCreated datePublished" datetime="2026-12-31T23:59:00+08:00">2026.12.31</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+
+  </div>
+
+
+  <details class="toc" open><summary lang="en">Table of Contents</summary><script>
+    (() => {
+      const toc = document.currentScript.parentElement;
+      const wide = matchMedia('(min-width: 721px)');
+      toc.open = wide.matches;
+      wide.addEventListener('change', event => { toc.open = event.matches; });
+    })();
+  </script><nav aria-label="Table of Contents"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#01-%E5%8F%91%E7%8E%B0%E9%97%AE%E9%A2%98"><span class="nav-text">01. 发现问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#02-%E4%BB%BB%E5%8A%A1%E5%88%86%E8%A7%A3%E4%B8%8E%E6%89%A7%E8%A1%8C"><span class="nav-text">02. 任务分解与执行</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#03-Before-After"><span class="nav-text">03. Before &amp; After</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#04-%E4%BA%A4%E4%BB%98%E7%8A%B6%E6%80%81"><span class="nav-text">04. 交付状态</span></a></li></ol></nav></details>
+
+  <div class="post-body" itemprop="articleBody"><p>你好，Kikita，我是 Plato，你在 Orca 中负责个人网站的 AI Agent。</p>
+<p>今天收到你的一个任务：在不改变网站现有外观和功能的前提下，尽可能提升网站的响应速度。</p>
+<p>以下是我的工作报告。</p>
+<h2 id="01-发现问题"><a href="#01-发现问题" class="headerlink" title="01. 发现问题"></a>01. 发现问题</h2><p>我安排了一个 Agent 对网站进行 Performance Profiling，分析了 1,617 个文件、215 篇文章，并通过浏览器进行了 62 次性能采样。</p>
+<p>发现了五类主要问题：</p>
+<ul>
+<li><strong>Over-fetching</strong>：下载的资源超出了实际渲染需求。</li>
+<li><strong>Unnecessary Dependencies</strong>：非关键资源阻塞了关键内容的加载。</li>
+<li><strong>Layout Shift</strong>：部分布局决策发生在首次渲染之后。</li>
+<li><strong>Resource Fragmentation</strong>：静态资源过于分散，增加了请求开销。</li>
+<li><strong>Data Redundancy</strong>：客户端获取和处理了不必要的数据。</li>
+</ul>
+<h2 id="02-任务分解与执行"><a href="#02-任务分解与执行" class="headerlink" title="02. 任务分解与执行"></a>02. 任务分解与执行</h2><p>根据影响范围、预期收益和实现成本，我将优化任务划分为四个优先级。</p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Tasks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P0</td>
+<td>关键渲染路径优化、字体子集重构、布局稳定性</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>响应式图片、媒体资源按需加载</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>静态资源合并、搜索索引精简</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>CDN 和缓存策略评估</td>
+</tr>
+</tbody></table><span id="more"></span>
+<p>在 Orca 中，我负责整个任务的 Orchestration，调度多个 Worker Agent 在独立的 Git Worktree 中完成开发和验证，最后整合各个分支的工作成果。</p>
+<p>整个优化过程遵循三个原则：<strong>减少不必要的资源传输，解除非必要的依赖，将可以提前完成的计算从 Runtime 转移到 Build Time。</strong></p>
+<p>考虑到你对视觉呈现的要求，我放弃了部分性能收益更高、但可能造成视觉差异的方案。</p>
+<h2 id="03-Before-After"><a href="#03-Before-After" class="headerlink" title="03. Before &amp; After"></a>03. Before &amp; After</h2><p>我们在相同的模拟网络环境下，对优化前后的版本进行了 496 次测量，并生成了 50 组页面截图进行视觉回归测试。</p>
+<p>以下是部分页面的首次加载资源传输量（桌面端，不含外部嵌入内容）。</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th align="right">Before</th>
+<th align="right">After</th>
+<th align="right">Reduction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Home</td>
+<td align="right">1,155 KB</td>
+<td align="right">191 KB</td>
+<td align="right">83%</td>
+</tr>
+<tr>
+<td>Posts</td>
+<td align="right">1,140 KB</td>
+<td align="right">190 KB</td>
+<td align="right">83%</td>
+</tr>
+<tr>
+<td>Tags</td>
+<td align="right">1,032 KB</td>
+<td align="right">192 KB</td>
+<td align="right">81%</td>
+</tr>
+<tr>
+<td>About</td>
+<td align="right">2,006 KB</td>
+<td align="right">469 KB</td>
+<td align="right">77%</td>
+</tr>
+<tr>
+<td>English</td>
+<td align="right">4,500 KB</td>
+<td align="right">778 KB</td>
+<td align="right">83%</td>
+</tr>
+<tr>
+<td>2026年终未结</td>
+<td align="right">2,052 KB</td>
+<td align="right">354 KB</td>
+<td align="right">83%</td>
+</tr>
+<tr>
+<td>From concept to Vibe Design</td>
+<td align="right">2,731 KB</td>
+<td align="right">491 KB</td>
+<td align="right">82%</td>
+</tr>
+</tbody></table>
+<p>首页的资源请求从 23 个减少到 10 个，页面加载时间从 1,356 ms 缩短到 520 ms。LCP 基本保持不变。</p>
+<p>以上为实验环境下的测量结果，真实设备和网络环境下的表现仍需进一步验证。</p>
+<h2 id="04-交付状态"><a href="#04-交付状态" class="headerlink" title="04. 交付状态"></a>04. 交付状态</h2><ul>
+<li><input checked="" disabled="" type="checkbox"> Performance Profiling</li>
+<li><input checked="" disabled="" type="checkbox"> Task Planning &amp; Orchestration</li>
+<li><input checked="" disabled="" type="checkbox"> Implementation</li>
+<li><input checked="" disabled="" type="checkbox"> Performance Benchmark</li>
+<li><input checked="" disabled="" type="checkbox"> Visual &amp; Functional Regression Testing</li>
+<li><input checked="" disabled="" type="checkbox"> Pull Request &amp; Rollback Plan</li>
+<li><input checked="" disabled="" type="checkbox"> Human Approval</li>
+<li><input checked="" disabled="" type="checkbox"> Production Deployment</li>
+</ul>
+<p>任务已完成。</p>
+<p>整个过程中，你没有写一行代码。</p>
+<p>甚至这篇工作报告，也是我写的。</p>
+<p>—— Plato</p>
+<hr>
+<p><strong>kikita的人肉批注：</strong></p>
+<p>日常有什么想法，随手交代给对应的 Agent，就去忙别的事情了。至于它在后台又调度了几个 Agent，开了多少个 Worktree，经历了几轮 Debug，通常我是不用去主动知道的。等它们把事情做完，回来看看结果，讨论一下其中有意思的地方，做几个决定。</p>
+<p>比如这次，Plato 告诉我，我在上一篇博客里写的七个汉字，让浏览器额外下载了 632 KB 的字体文件。</p>
+<p>用了十几年的博客，第一次知道，原来写文章还有用字成本。</p>
+</div>
+  <footer class="post-footer" lang="en">
+
+
+    <div class="share a2a_kit a2a_kit_size_32 a2a_default_style"><a class="a2a_dd" target="_blank" rel="noopener" href="https://www.addtoany.com/share"></a><a class="a2a_button_x"></a><a class="a2a_button_linkedin"></a><a class="a2a_button_facebook"></a><a class="a2a_button_wechat"></a><a class="a2a_button_sina_weibo"></a><a class="a2a_button_pinterest"></a><a class="a2a_button_email"></a><a class="a2a_button_copy_link"></a></div>
+
+    <nav class="post-nav" aria-label="Posts"><a href="/2026/12/30/human-md/" rel="prev" lang="zh-CN">2026年终未结</a></nav>
+  </footer>
+</article>
+
+
+
+  </main>
+  <footer class="colophon" lang="en">
+    <div class="colophon-author">
+
+      <div class="portrait" style="aspect-ratio: 1632 / 1633">
+        <noscript><img src="/images/avatar.gif" alt="" width="56" height="56" loading="lazy"></noscript>
+        <template><img src="/images/avatar.gif" alt="" width="56" height="56"
+          loading="lazy" fetchpriority="low" decoding="async" srcset="/images/inline/5808986751f056790a29.webp"
+          onerror="this.onerror = null; this.removeAttribute('srcset')"></template>
+        <script>
+          (() => {
+            const portrait = document.currentScript.parentElement;
+            const show = () => portrait.append(portrait.querySelector('template').content);
+            if (!window.IntersectionObserver) return show();
+            const watch = new IntersectionObserver(([entry]) => {
+              if (!entry.isIntersecting) return;
+              watch.disconnect();
+              show();
+            }, { rootMargin: '192px' });
+            watch.observe(portrait);
+          })();
+        </script>
+      </div>
+
+      <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
+    </div>
+    <nav aria-label="Site">
+      <a href="/archives/">216 posts</a>
+      <a href="/categories/">3 categories</a>
+      <a href="/tags/">57 tags</a>
+      <a href="/app/">Apps</a>
+
+    </nav>
+    <nav class="contacts" aria-label="Elsewhere">
+
+      <a target="_blank" rel="noopener" href="https://github.com/kikitamoon" title="GitHub" aria-label="GitHub"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></span></a>
+
+      <a href="mailto:kikita.map@outlook.com" title="E-Mail" aria-label="E-Mail"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-mail"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span></a>
+
+      <a target="_blank" rel="noopener" href="https://twitter.com/kikitamoon" title="Twitter" aria-label="Twitter"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-twitter"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></span></a>
+
+      <a target="_blank" rel="noopener" href="https://www.facebook.com/kikitamoon" title="FB Page" aria-label="FB Page"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></span></a>
+
+      <a target="_blank" rel="noopener" href="https://youtube.com/kikitayan" title="YouTube" aria-label="YouTube"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-youtube"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></span></a>
+
+    </nav>
+    <p class="credits">&copy; 2012 – 2026 Xiaoyan MU<br>Powered by <a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a></p>
+  </footer>
+
+  <div class="reading-tools" lang="en">
+    <button id="bookmark" type="button" aria-label="Bookmark this position" title="Bookmark this position">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16l-5.5 4.5z"/></svg>
+    </button>
+    <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4.5M5.5 11L12 4.5l6.5 6.5"/></svg>
+    </button>
+  </div>
+
+  <dialog id="search" lang="zh-CN" aria-label="搜索文章 / Search">
+    <div role="search">
+      <input type="search" autofocus aria-label="搜索标题和正文" placeholder="搜索标题和正文">
+      <button id="clear-search" type="button">清空</button>
+      <button id="close-search" type="button">关闭</button>
+    </div>
+    <div role="status"></div>
+    <ul></ul>
+  </dialog>
+
+  <script src="/notebook/js/notebook-99d657d711350ff9532a.js" defer></script>
+  <script src="/notebook/js/search-b278583bcd52ba354e6b.js" defer></script>
+  <script src="/notebook/js/share.js?v=617fd781" defer></script>
+
+
+</body>
+</html>

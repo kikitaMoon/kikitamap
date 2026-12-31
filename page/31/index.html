@@ -83,6 +83,39 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2014/01/19/GeographicTransformation2/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2014/01/19/GeographicTransformation2/" itemprop="url">ArcGIS中的地理坐标系转换方法参数（二）</a></h2>
+
+<div class="post-meta" lang="en">
+    <time title="Created: 2014-01-19 10:37:38" itemprop="dateCreated datePublished" datetime="2014-01-19T10:37:38+08:00">2014.01.19</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2014/01/19/GeographicTransformation2/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2014/01/19/GeographicTransformation2/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p> 上篇博客说的是 Project 工具中 Geographic Transformation 参数什么情况下是必填的。</p>
+<p> 另外，Project 是矢量数据的坐标系变换工具，如果数据源是栅格数据，需要使用 Project Rater 工具。</p>
+<p>&nbsp;这篇博客主要写一下，有关自定义地理变换方法。</p>
+<p>ArcGIS 中提供地理变换方法主要有这几种：Geocentric_Translation、Molodensky、Molodensky_Abridged、Position_Vector、Coordinate_Frame、Molodensky_Badekas、NADCON、HARN、NTV2、Longitude_Rotation、Unit_Change 和 Geographic_2D_Offset。可使用“创建自定义地理变换（Create Custom Geographic Transformation）”工具来创建转换方法。地理坐标系包含了基于椭圆体的基准面，因此地理变换会更改基础椭圆体。在基准面间进行变换的方法很多，这些方法具有不同的精度和范围。</p>
+<p>地理变换是针对地理坐标系的，也就是经纬度坐标进行转换，如果输入数据的坐标系中还包含了平面坐标系（投影），在使用 Project 工具的过程中会自动做相应的投影变换，转到地理坐标系，地理变换后，如果需要再转为相应的投影坐标系。</p>
+<p><img loading="lazy" width="802" height="568" style="aspect-ratio: 802 / 568; max-width: min(100%, 88vh * 802 / 568)" srcset="/images/inline/db026a8c9418be321215.webp 400w, /images/blogImg/GeographicTransformation2_Method.png 802w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/GeographicTransformation2_Method.png"></p>
+<p><strong>PS：</strong></p>
+<p>所有的自定义地理变换文件都将存储为扩展名为 .gtf 的文件，并存储在用户 Application Data 文件夹下的 <code>ESRI\&amp;lt;ArcGIS product&amp;gt;\ArcToolbox\CustomTransformations</code> 文件夹中。自定义变换文件不能进行编辑。它们为二进制文件，用来储存版本和字符串长度信息，如果在ArcGIS之外进行自行编辑，可能会被损坏。</p>
+<p>下面我们来看看常用的转换方法吧，帮助中有介绍，我下面来个精简整理版的：</p>
+<p><strong>1）Geocentric_Translation</strong></p></div>
+  <a class="read-more" href="/2014/01/19/GeographicTransformation2/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2014/01/17/GeographicTransformation1/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -253,35 +286,8 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="en">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/10/21/Beijing1954ToWGS1984/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2013/10/21/Beijing1954ToWGS1984/" itemprop="url">Beijing_1954_To_WGS_1984</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2013-10-21 17:49:49" itemprop="dateCreated datePublished" datetime="2013-10-21T17:49:49+08:00">2013.10.21</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2013/10/21/Beijing1954ToWGS1984/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/10/21/Beijing1954ToWGS1984/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p><em>Table 1: Geographic (datum) transformations: well-known IDs, accuracies and areas of use</em><br><img loading="lazy" width="1445" height="341" style="aspect-ratio: 1445 / 341; max-width: min(100%, 88vh * 1445 / 341)" srcset="/images/inline/167cbb53b0666c8c0261.webp 400w, /images/inline/b719e09fd20a4d6882be.webp 680w, /images/inline/8ad87c01dd3af3972d27.webp 1080w, /images/blogImg/Beijing1954ToWGS1984_1.png 1445w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/Beijing1954ToWGS1984_1.png"></p>
-<p><img loading="lazy" width="1218" height="130" style="aspect-ratio: 1218 / 130; max-width: min(100%, 88vh * 1218 / 130)" srcset="/images/inline/db53af2e1dde13d53476.webp 400w, /images/inline/8ab5b9e69611abf6b27a.webp 680w, /images/blogImg/Beijing1954ToWGS1984_2.png 1218w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/Beijing1954ToWGS1984_2.png"></p>
-<p><img loading="lazy" width="1411" height="130" style="aspect-ratio: 1411 / 130; max-width: min(100%, 88vh * 1411 / 130)" srcset="/images/inline/11349a3d3900382fa2d8.webp 400w, /images/inline/de5ceb984335912ea401.webp 680w, /images/blogImg/Beijing1954ToWGS1984_3.png 1411w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/Beijing1954ToWGS1984_3.png"></p>
 </div>
-  
-</article>
-
-
-</div>
-<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/30/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/30/">30</a><span class="page-number current">31</span><a class="page-number" href="/page/32/">32</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/32/"></a></nav>
+<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/30/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/30/">30</a><span class="page-number current">31</span><a class="page-number" href="/page/32/">32</a><span class="space">&hellip;</span><a class="page-number" href="/page/44/">44</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/32/"></a></nav>
 
 
 
@@ -314,7 +320,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">215 posts</a>
+      <a href="/archives/">216 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>
