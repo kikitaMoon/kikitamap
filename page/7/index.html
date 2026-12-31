@@ -83,6 +83,38 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2019/03/05/Icecream_Part1_Basemap_Setup/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2019/03/05/Icecream_Part1_Basemap_Setup/" itemprop="url">HERE MAP API - Part1 Basemap Setup</a></h2>
+
+<div class="post-meta" lang="en">
+    <time title="Created: 2019-03-05 15:20:58" itemprop="dateCreated datePublished" datetime="2019-03-05T15:20:58+08:00">2019.03.05</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2019/03/05/Icecream_Part1_Basemap_Setup/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2019/03/05/Icecream_Part1_Basemap_Setup/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>Quick Start for HERE Map Javascript API</p>
+<p>HERE 官网有一个很有趣的Tutorial， <strong>Who wants ice cream !?</strong> </p>
+<p>如果你注册了HERE Developer 账号，很可能会被推送到这个教程的小广告。</p>
+<p>假设你是冰激凌店的老板，那么用HERE Map 做个交互式的地图小网页，边测试边记录。</p>
+<p><em><strong>Let’s get our hands dirty……</strong></em></p>
+<h3 id="1-准备资源"><a href="#1-准备资源" class="headerlink" title="1. 准备资源"></a>1. 准备资源</h3><p>准备如下结构的目录和文件：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">WhoWantsIceCream</span><br><span class="line">|--base_map_set_up.html</span><br><span class="line">|--scripts</span><br><span class="line">	|--app.js</span><br><span class="line">|--images</span><br><span class="line">	|--icecream.svg</span><br><span class="line">|--styles</span><br><span class="line">	|--main.css</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-设计页面"><a href="#2-设计页面" class="headerlink" title="2.  设计页面"></a>2.  设计页面</h3><p>HTML 的 <code>head</code> 中引用 HERE Map JS API 以及必要的 CSS；</p></div>
+  <a class="read-more" href="/2019/03/05/Icecream_Part1_Basemap_Setup/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2018/11/11/qiniuIssue/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -265,41 +297,8 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2018/08/13/vectorTileBundle/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2018/08/13/vectorTileBundle/" itemprop="url">探索矢量切片的Bundle</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2018-08-13 10:13:29" itemprop="dateCreated datePublished" datetime="2018-08-13T10:13:29+08:00">2018.08.13</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2018/08/13/vectorTileBundle/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2018/08/13/vectorTileBundle/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>为什么会有这个需求和想法呢？还是源自于 <a href="http://kikitamap.com/2018/07/20/lovelyGit/"><strong>局部更新矢量切片</strong></a> 的想法，当我们遭遇一个海量矢量数据的矢量切片<strong>创建</strong>和<strong>更新</strong>任务时，希望尽可能少且尽可能准确地更新受影响的bundle，而不是全局，那么了解bundle的范围是十分必要的。在写上一篇<a href="http://kikitamap.com/2018/07/23/CompactCache/"><strong>《紧凑型缓存技术小结》</strong></a>的时候，目的在于在其基础之上探索矢量切片的bundle。</p>
-<p>为了确保单个bundle文件的矢量切片数据的完整性，每级每次至少需要更新一个bundle文件。当矢量切片的数据量不显著的时候，可能每级本身也就一个或几个bundle，那局部更新体现不出它的优势； 当某些等级（例如LOD比较大的级别）矢量切片bundle非常多的时候，如果更新的范围只影响了其中一个，或者几个文件时，局部更新是有必要的。</p>
-<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>参照栅格切片的 <a target="_blank" rel="noopener" href="http://enterprise.arcgis.com/en/server/latest/publish-services/windows/inside-the-compact-cache-storage-format.htm">帮助文档</a> 中明确说明的，  “A bundle contains up to 16,384 tiles. ”   那就是 128 × 128 的关系，照搬到矢量切片是否适用呢？ 通过验证，确实如此。</p>
-<p>先上结论，第N级的矢量切片的bundle范围刚好是第N-7级的切片范围，如下图，红线是 level 6 的切片索引，刚好可以作为level 13 的bundle范围：</p>
-<p><img loading="lazy" width="790" height="712" style="aspect-ratio: 790 / 712; max-width: min(100%, 88vh * 790 / 712)" srcset="/images/inline/f153c9cfabf8ad41ff76.webp 400w, /images/blogImg/vectorTileBundle_bundlelevel.png 790w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/vectorTileBundle_bundlelevel.png"></p>
-<h2 id="示例"><a href="#示例" class="headerlink" title="示例"></a>示例</h2><p>为了做验证和测试，我用了美国大选的区块数据做实验，这个面数据包含182895条记录，节点较多，很适合做矢量切片。假设，需要更新的切片范围仅仅是密歇根湖的一角：</p>
-<p><img loading="lazy" width="1123" height="794" style="aspect-ratio: 1123 / 794; max-width: min(100%, 88vh * 1123 / 794)" srcset="/images/inline/1baf76f9bbfe1614a030.webp 400w, /images/inline/61c4b7c880b45043f58b.webp 680w, /images/blogImg/vectorTileBundle_UpdateDetails.png 1123w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/vectorTileBundle_UpdateDetails.png"></p>
-<blockquote>
-<p>PS：上图是完全由 ArcGIS Pro 制作导出的，使用到了 Layout , Extent Indicator; 从制图角度来说，ArcGIS Pro 是个非常好的桌面端应用，可以继承和超越ArcMap。 </p>
-</blockquote></div>
-  <a class="read-more" href="/2018/08/13/vectorTileBundle/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
-<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/6/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/">6</a><span class="page-number current">7</span><a class="page-number" href="/page/8/">8</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/8/"></a></nav>
+<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/6/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/">6</a><span class="page-number current">7</span><a class="page-number" href="/page/8/">8</a><span class="space">&hellip;</span><a class="page-number" href="/page/44/">44</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/8/"></a></nav>
 
 
 
@@ -332,7 +331,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">215 posts</a>
+      <a href="/archives/">216 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

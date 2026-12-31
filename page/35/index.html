@@ -83,6 +83,53 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/04/18/FileGDBlimits/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2013/04/18/FileGDBlimits/" itemprop="url">File geodatabase size and name limits</a></h2>
+
+<div class="post-meta" lang="en">
+    <time title="Created: 2013-04-18 18:17:48" itemprop="dateCreated datePublished" datetime="2013-04-18T18:17:48+08:00">2013.04.18</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2013/04/18/FileGDBlimits/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/04/18/FileGDBlimits/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>很多用户会关心FileGDB的参数，扒出来方便参考：</p>
+<p>File geodatabase size and name limits are as follows:</p>
+<ul>
+<li><p>File geodatabase size: No limit</p>
+</li>
+<li><p>Table or feature class size： 1 TB (default), 4 GB or 256 TB with keyword</p>
+</li>
+<li><p>Number of feature classes and tables: 2,147,483,647</p>
+</li>
+<li><p>Number of fields in a feature class or table: 65,534</p>
+</li>
+<li><p>Number of rows in a feature class or table: 2,147,483,647</p>
+</li>
+<li><p>Geodatabase name length: Number of characters the operating system allows in a folder name</p>
+</li>
+<li><p>Feature class or table name length: 160 characters</p>
+</li>
+<li><p>Field name length: 64 characters</p>
+</li>
+<li><p>Text field width: 2,147,483,647</p>
+</li>
+</ul>
+<p>链接：<br><a target="_blank" rel="noopener" href="http://resources.arcgis.com/en/help/main/10.1/index.html#//018s00000002000000">http://resources.arcgis.com/en/help/main/10.1/index.html#//018s00000002000000</a></p>
+</div>
+
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/04/17/CityEnginePlantTree/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -218,44 +265,8 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/03/04/ArcGIS3DView/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2013/03/04/ArcGIS3DView/" itemprop="url">ArcGIS支持3D视图吗？</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2013-03-04 09:26:11" itemprop="dateCreated datePublished" datetime="2013-03-04T09:26:11+08:00">2013.03.04</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2013/03/04/ArcGIS3DView/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/03/04/ArcGIS3DView/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>ArcGIS Desktop 中的 ArcScene 组件支持 3D 视图。</p>
-<p>在ArcScene中的 View 菜单下，有 View Setting 菜单。</p>
-<br>
-
-<p>默认是“透视图（perspective）”，也就是我们打开ArcScene的缺省设置显示方法：</p>
-<p><img loading="lazy" width="690" height="375" style="aspect-ratio: 690 / 375; max-width: min(100%, 88vh * 690 / 375)" src="/images/blogImg/ArcGIS3DView_Perspective.jpg"></p>
-<br>
-
-<p>我们可以切换到“立体视图（stereo）”，方法可以选择例如常用的红蓝眼镜类型，如下图所示：</p>
-<p><img loading="lazy" width="690" height="399" style="aspect-ratio: 690 / 399; max-width: min(100%, 88vh * 690 / 399)" src="/images/blogImg/ArcGIS3DView_Stereo.jpg"></p>
-<br>
-
-<p>另外还有一种视图，称为“正射视图（orthographic）”，也就2D显示效果。</p></div>
-  <a class="read-more" href="/2013/03/04/ArcGIS3DView/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
-<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/34/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/34/">34</a><span class="page-number current">35</span><a class="page-number" href="/page/36/">36</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/36/"></a></nav>
+<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/34/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/34/">34</a><span class="page-number current">35</span><a class="page-number" href="/page/36/">36</a><span class="space">&hellip;</span><a class="page-number" href="/page/44/">44</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/36/"></a></nav>
 
 
 
@@ -288,7 +299,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">215 posts</a>
+      <a href="/archives/">216 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

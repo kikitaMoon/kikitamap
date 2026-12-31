@@ -83,6 +83,39 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/08/27/SAInterpolation/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2012/08/27/SAInterpolation/" itemprop="url">空间分析之插值分析</a></h2>
+
+<div class="post-meta" lang="en">
+    <time title="Created: 2012-08-27 09:10:00" itemprop="dateCreated datePublished" datetime="2012-08-27T09:10:00+08:00">2012.08.27</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2012/08/27/SAInterpolation/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/08/27/SAInterpolation/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>在实际工作中，由于成本的限制、测量工作实施困难大等因素，我们不能对研究区域的每一位置都进行测量（如高程、降雨、化学物质浓度和噪声等级）。这时，我们可以考虑合理选取采样点，然后通过采样点的测量值，使用适当的数学模型，对区域所有位置进行预测，形成测量值表面。插值之所以可称为一种可行的方案，是因为我们假设，空间分布对象都是空间相关的，也就是说，彼此接近的对象往往具有相似的特征。</p>
+<p>ArcGIS的空间分析中，提供了插值（Interpolation）工具集，如下：</p>
+<p><img loading="lazy" width="208" height="183" style="aspect-ratio: 208 / 183; max-width: min(100%, 88vh * 208 / 183)" src="/images/blogImg/SAInterpolation_Toolset.png"></p>
+<br>
+
+<h1 id="1-反距离权重法（IDW–Inverse-Distance-Weighted）"><a href="#1-反距离权重法（IDW–Inverse-Distance-Weighted）" class="headerlink" title="1. 反距离权重法（IDW–Inverse Distance Weighted）"></a><strong>1. 反距离权重法（IDW–Inverse Distance Weighted）</strong></h1><p>此方法假定所映射的变量因受到与其采样位置间的距离的影响而减小。</p>
+<p><strong>幂参数：</strong></p>
+<p>IDW主要依赖于反距离的幂值。基于距输出点的距离，幂参数可以控制已知点对内插值的影响。幂参数是一个正实数，默认值为 2，一般在0.5至3之间取值。随着幂值的增大，内插值将逐渐接近最近采样点的值。指定较小的幂值，将对距离较远的周围点产生更大影响，会产生更加平滑的表面。由于反距离权重公式与任何实际物理过程都不关联，因此无法确定特定幂值是否过大。作为常规准则，认为值为 30 的幂是超大幂，因此不建议使用。此外还需牢记一点，如果距离或幂值较大，则可能生成错误结果。</p>
+<p><strong>障碍：</strong></p>
+<p>障碍是一个用作可限制输入采样点搜索的隔断线的折线 (polyline) 数据集。一条折线 (polyline) 可以表示地表中的悬崖、山脊或某种其他中断。仅将那些位于障碍同一侧的输入采样点视为当前待处理像元。</p></div>
+  <a class="read-more" href="/2012/08/27/SAInterpolation/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/08/27/SAMultiDimensions/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -230,40 +263,8 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/08/19/SAGeneral/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2012/08/19/SAGeneral/" itemprop="url">空间分析之常用工具</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2012-08-19 21:19:00" itemprop="dateCreated datePublished" datetime="2012-08-19T21:19:00+08:00">2012.08.19</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2012/08/19/SAGeneral/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/08/19/SAGeneral/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>空间分析扩展模块中提供了很多方便栅格处理的工具，其中提取（Extraction）、综合（Generalization）等工具集中提供的功能是在分析处理数据中经常会用到的。</p>
-<h1 id="一、提取（Extraction）"><a href="#一、提取（Extraction）" class="headerlink" title="一、提取（Extraction）"></a><strong>一、提取（Extraction）</strong></h1><p>顾名思义，这组工具就是方便我们将栅格数据按照某种条件来筛选提取。</p>
-<p>工具集中提供了如下工具：</p>
-<p><img loading="lazy" width="245" height="206" style="aspect-ratio: 245 / 206; max-width: min(100%, 88vh * 245 / 206)" src="/images/blogImg/SAGeneral_Toolset.png"></p>
-<p><strong>Extract by Attribute：</strong>按属性提取，按照SQL表达式筛选像元值。</p>
-<p><strong>Extract by Circle：</strong>按圆形提取，定义圆心和半径，按圆形提取栅格。</p>
-<p><strong>Extract by Mask：</strong>按掩膜提取，按指定的栅格数据或者矢量数据的形状的提取像元。</p>
-<p><strong>Extract by Point：</strong>按点提取，按给定坐标值列表进行提取。</p>
-<p><strong>Extract by Polygon：</strong>按多边形提取，按给定坐标序列作为节点的多边形进行提取。</p></div>
-  <a class="read-more" href="/2012/08/19/SAGeneral/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
-<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/38/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/38/">38</a><span class="page-number current">39</span><a class="page-number" href="/page/40/">40</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/40/"></a></nav>
+<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/38/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/38/">38</a><span class="page-number current">39</span><a class="page-number" href="/page/40/">40</a><span class="space">&hellip;</span><a class="page-number" href="/page/44/">44</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/40/"></a></nav>
 
 
 
@@ -296,7 +297,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">215 posts</a>
+      <a href="/archives/">216 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

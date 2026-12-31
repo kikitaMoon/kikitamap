@@ -83,6 +83,40 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/09/27/ExplorerData/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2015/09/27/ExplorerData/" itemprop="url">地统计分析笔记——探索数据</a></h2>
+
+<div class="post-meta" lang="en">
+    <time title="Created: 2015-09-27 12:00:00" itemprop="dateCreated datePublished" datetime="2015-09-27T12:00:00+08:00">2015.09.27</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2015/09/27/ExplorerData/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2015/09/27/ExplorerData/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>在执行地统计分析之前，浏览、熟悉、检查自己的数据是至关重要的。绘制和检查数据是地统计分析过程中的必要阶段，我们可以从这些工作中获得一些先验知识，指导后续的工作。</p>
+<br>
+
+<h1 id="Stage-1-绘制数据"><a href="#Stage-1-绘制数据" class="headerlink" title="Stage 1     绘制数据"></a>Stage 1     绘制数据</h1><p>通过ArcMap的图层渲染方案绘制数据，我们可以获得对数据的第一印象。</p>
+<p>例如，使用单一符号渲染了解采样点的疏密分布，通过分类渲染了解采样点高值低值的分布，等等。</p>
+<p><img loading="lazy" width="663" height="450" style="aspect-ratio: 663 / 450; max-width: min(100%, 88vh * 663 / 450)" src="/images/blogImg/ExplorerData_DrawingData.png"></p>
+<br>
+
+
+<h1 id="Stage-2-检查数据"><a href="#Stage-2-检查数据" class="headerlink" title="Stage 2  检查数据"></a>Stage 2  检查数据</h1><p>绘制数据后，使用 <strong>探索性空间数据分析 (Exploratory Spatial Data Analysis，ESDA)</strong> 工具来执行数据探索的第二阶段。这些工具提供了一种比绘制数据更加量化的方式来检查数据，有助于我们更深入地了解正在研究的现象，有助于我们对插值模型的构建方式做出更加正确的决策。</p>
+<p>ESDA 工具包括：</p></div>
+  <a class="read-more" href="/2015/09/27/ExplorerData/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/09/10/CreatePythonTool3/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -224,46 +258,8 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/08/07/ChoroplethHillshade/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2015/08/07/ChoroplethHillshade/" itemprop="url">凹凸有致的地图——浮雕风</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2015-08-07 12:00:00" itemprop="dateCreated datePublished" datetime="2015-08-07T12:00:00+08:00">2015.08.07</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2015/08/07/ChoroplethHillshade/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2015/08/07/ChoroplethHillshade/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>想要下面这样一副地图，怎么做？</p>
-<p><img loading="lazy" width="1295" height="865" style="aspect-ratio: 1295 / 865; max-width: min(100%, 88vh * 1295 / 865)" srcset="/images/inline/f80bf7dad4f000dca428.webp 400w, /images/inline/a01ddba9639651c02c62.webp 680w, /images/inline/36a37a84af42b9c73771.webp 1080w, /images/blogImg/ChoroplethHillshade_Done.png 1295w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ChoroplethHillshade_Done.png"></p>
-<br>
-
-<br>
-
-
-<h1 id="1"><a href="#1" class="headerlink" title="1."></a>1.</h1><p>准备包含一个数值属性字段的面数据，比如包含人口信息的欧洲大陆数据，使用分级色带渲染。</p>
-<p><img loading="lazy" width="1198" height="735" style="aspect-ratio: 1198 / 735; max-width: min(100%, 88vh * 1198 / 735)" srcset="/images/inline/03ce3722089ccfbfb826.webp 400w, /images/inline/44aaf6fe22e919ac8462.webp 680w, /images/blogImg/ChoroplethHillshade_ColorRamp.png 1198w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ChoroplethHillshade_ColorRamp.png"></p>
-<br>
-
-<br>
-
-
-<h1 id="2"><a href="#2" class="headerlink" title="2."></a>2.</h1></div>
-  <a class="read-more" href="/2015/08/07/ChoroplethHillshade/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
-<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/18/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/18/">18</a><span class="page-number current">19</span><a class="page-number" href="/page/20/">20</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/20/"></a></nav>
+<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/18/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/18/">18</a><span class="page-number current">19</span><a class="page-number" href="/page/20/">20</a><span class="space">&hellip;</span><a class="page-number" href="/page/44/">44</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/20/"></a></nav>
 
 
 
@@ -296,7 +292,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">215 posts</a>
+      <a href="/archives/">216 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

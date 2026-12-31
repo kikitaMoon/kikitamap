@@ -83,6 +83,40 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2014/12/04/MDFunctionChain/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2014/12/04/MDFunctionChain/" itemprop="url">镶嵌数据集工具小结（十）函数链</a></h2>
+
+<div class="post-meta" lang="en">
+    <time title="Created: 2014-12-04 16:22:10" itemprop="dateCreated datePublished" datetime="2014-12-04T16:22:10+08:00">2014.12.04</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2014/12/04/MDFunctionChain/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2014/12/04/MDFunctionChain/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p><strong>镶嵌数据集中的函数</strong></p>
+<p>在下文中会提到的工具有这几个，先摆在这里，有个初步的记忆：</p>
+<p><img loading="lazy" width="289" height="118" style="aspect-ratio: 289 / 118; max-width: min(100%, 88vh * 289 / 118)" src="/images/blogImg/MDFunctionChain_Toolset.png"></p>
+<br>
+
+<p>这个主题中，一起来看一下镶嵌数据集的函数。</p>
+<p><strong>★</strong> 不过首先需要额外了解，在 ArcGIS 中，其实除了镶嵌数据集，普通的栅格数据集也可以使用函数，这并不仅仅是镶嵌数据集的特性。在 Image Analyst 窗口中，我们可以点击 fx 按钮给现有数据配置函数。</p>
+<p>例如，下面给DEM增加个临时的山影效果，而不需要在硬盘上去存储这个结果：</p>
+<p><img loading="lazy" width="628" height="232" style="aspect-ratio: 628 / 232; max-width: min(100%, 88vh * 628 / 232)" srcset="/images/inline/27d5d15f042cd8181cd4.webp 400w, /images/blogImg/MDFunctionChain_Hillshade.png 628w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MDFunctionChain_Hillshade.png"></p>
+<p><img loading="lazy" width="796" height="712" style="aspect-ratio: 796 / 712; max-width: min(100%, 88vh * 796 / 712)" srcset="/images/inline/182f2bfbf9a66553ec15.webp 400w, /images/blogImg/MDFunctionChain_ImageAnalysis.jpg 796w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/MDFunctionChain_ImageAnalysis.jpg"></p>
+<p>在栅格数据上使用函数后，我们就可以直接查看函数作用后的结果栅格图层。在镶嵌数据集中创建的函数可以存储在数据库中，并且可以根据自己的需求，给栅格数据指定多个依次进行的函数，下一步的函数会使用上一步的函数的结果作为输入，称之为 <strong>函数链</strong>（Function Chain），一环扣一环，很形象。</p></div>
+  <a class="read-more" href="/2014/12/04/MDFunctionChain/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2014/11/28/MDCellRange/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -228,41 +262,8 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2014/11/10/MDProperties2/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2014/11/10/MDProperties2/" itemprop="url">镶嵌数据集工具小结（五）镶嵌数据集的属性 Ⅱ</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2014-11-10 12:40:11" itemprop="dateCreated datePublished" datetime="2014-11-10T12:40:11+08:00">2014.11.10</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2014/11/10/MDProperties2/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2014/11/10/MDProperties2/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p><strong>设置镶嵌数据集属性工具 Ⅱ</strong></p>
-<p><img loading="lazy" width="318" height="97" style="aspect-ratio: 318 / 97; max-width: min(100%, 88vh * 318 / 97)" src="/images/blogImg/MDProperties2_Toolset.png"></p>
-<p>这一篇接着说这个参数无比巨多的工具 Set Mosaic Dataset Properties ，镶嵌属性这一组参数会控制多幅影像的拼接方式和顺序等。</p>
-<p><img loading="lazy" width="388" height="243" style="aspect-ratio: 388 / 243; max-width: min(100%, 88vh * 388 / 243)" src="/images/blogImg/MDProperties2_MDProperties.png"></p>
-<p>如果我们的多幅影像的数据源之间没有重叠，那么拼接顺序就没有什么值得设置的。但是我们一般拿到的航片、卫片等都是有重叠的，不同的镶嵌规则会让数据在拼接出现差异，我们设置这一组参数来控制影像的拼接方式和顺序等。</p>
-<p><img loading="lazy" width="313" height="161" style="aspect-ratio: 313 / 161; max-width: min(100%, 88vh * 313 / 161)" src="/images/blogImg/MDProperties2_Overlap.png"></p>
-<br>
-
-<h1 id="Mosaic-Methods（镶嵌方法）"><a href="#Mosaic-Methods（镶嵌方法）" class="headerlink" title="Mosaic Methods（镶嵌方法）"></a><strong>Mosaic Methods（镶嵌方法）</strong></h1><p><img loading="lazy" width="376" height="279" style="aspect-ratio: 376 / 279; max-width: min(100%, 88vh * 376 / 279)" src="/images/blogImg/MDProperties2_Method.png"></p>
-<p>在“允许的镶嵌方法”中我们可以选择影像的镶嵌方法，从而控制用户访问镶嵌数据集时可以使用哪些方法。同时，可以设置一种方法作为默认方法。</p></div>
-  <a class="read-more" href="/2014/11/10/MDProperties2/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
-<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/24/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/24/">24</a><span class="page-number current">25</span><a class="page-number" href="/page/26/">26</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/26/"></a></nav>
+<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/24/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/24/">24</a><span class="page-number current">25</span><a class="page-number" href="/page/26/">26</a><span class="space">&hellip;</span><a class="page-number" href="/page/44/">44</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/26/"></a></nav>
 
 
 
@@ -295,7 +296,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">215 posts</a>
+      <a href="/archives/">216 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

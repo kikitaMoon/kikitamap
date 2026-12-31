@@ -83,6 +83,59 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/11/18/3DFunctionalSurface/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2012/11/18/3DFunctionalSurface/" itemprop="url">3D分析之Functional Surface工具箱</a></h2>
+
+<div class="post-meta" lang="en">
+    <time title="Created: 2012-11-18 21:51:59" itemprop="dateCreated datePublished" datetime="2012-11-18T21:51:59+08:00">2012.11.18</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2012/11/18/3DFunctionalSurface/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/11/18/3DFunctionalSurface/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p><img loading="lazy" width="258" height="120" style="aspect-ratio: 258 / 120; max-width: min(100%, 88vh * 258 / 120)" src="/images/blogImg/3DFunctionalSurface_Toolset.png"></p>
+<h1 id="1-Add-Surface-Information（添加表面信息）"><a href="#1-Add-Surface-Information（添加表面信息）" class="headerlink" title="1. Add Surface Information（添加表面信息）"></a><strong>1. Add Surface Information（添加表面信息）</strong></h1><p>向点、线或面要素的属性表添加表面高程信息。</p>
+<table>
+<thead>
+<tr>
+<th><strong>要素几何</strong></th>
+<th><strong>表面属性</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Point</td>
+<td>从表面上点的 XY 坐标插入的点高程。</td>
+</tr>
+<tr>
+<td>MultiPoint</td>
+<td>针对多点记录中所有点得到的点的最小、最大和平均高程。</td>
+</tr>
+<tr>
+<td>Polyline</td>
+<td>沿着表面的线的 3D 距离。  从表面上线的路径获得的最小、最大和平均高程和坡度。</td>
+</tr>
+<tr>
+<td>Polygon</td>
+<td>面定义的表面部分的 3D 面积。  来自表面的最小、最大和平均高程和坡度。</td>
+</tr>
+</tbody></table>
+<h1 id="2-Interpolate-shape（插值-Shape）"><a href="#2-Interpolate-shape（插值-Shape）" class="headerlink" title="2. Interpolate shape（插值 Shape）"></a><strong>2. Interpolate shape（插值 Shape）</strong></h1><p>根据从栅格、不规则三角网 (TIN)、或 terrain 数据集获取的高程值为要素类插入 z 值。</p>
+<p><img loading="lazy" width="493" height="183" style="aspect-ratio: 493 / 183; max-width: min(100%, 88vh * 493 / 183)" src="/images/blogImg/3DFunctionalSurface_InterpolateShape.gif"></p>
+<h1 id="3-nbsp-Intersect-3D-Line-With-Surface（-nbsp-3D线与表面相交）"><a href="#3-nbsp-Intersect-3D-Line-With-Surface（-nbsp-3D线与表面相交）" class="headerlink" title="3.&nbsp;Intersect 3D Line With Surface（&nbsp;3D线与表面相交）"></a><strong>3.&nbsp;Intersect 3D Line With Surface（&nbsp;3D线与表面相交）</strong></h1><p>计算 3D 线要素与一个或多个表面的几何交集，并以分割线要素和点的形式返回交集。</p>
+<p><img loading="lazy" width="453" height="361" style="aspect-ratio: 453 / 361; max-width: min(100%, 88vh * 453 / 361)" src="/images/blogImg/3DFunctionalSurface_IntersectLineSurface.png"></p></div>
+  <a class="read-more" href="/2012/11/18/3DFunctionalSurface/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/11/18/3D3DFeatures/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -223,41 +276,8 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2012/08/27/SAInterpolation/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2012/08/27/SAInterpolation/" itemprop="url">空间分析之插值分析</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2012-08-27 09:10:00" itemprop="dateCreated datePublished" datetime="2012-08-27T09:10:00+08:00">2012.08.27</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2012/08/27/SAInterpolation/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2012/08/27/SAInterpolation/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>在实际工作中，由于成本的限制、测量工作实施困难大等因素，我们不能对研究区域的每一位置都进行测量（如高程、降雨、化学物质浓度和噪声等级）。这时，我们可以考虑合理选取采样点，然后通过采样点的测量值，使用适当的数学模型，对区域所有位置进行预测，形成测量值表面。插值之所以可称为一种可行的方案，是因为我们假设，空间分布对象都是空间相关的，也就是说，彼此接近的对象往往具有相似的特征。</p>
-<p>ArcGIS的空间分析中，提供了插值（Interpolation）工具集，如下：</p>
-<p><img loading="lazy" width="208" height="183" style="aspect-ratio: 208 / 183; max-width: min(100%, 88vh * 208 / 183)" src="/images/blogImg/SAInterpolation_Toolset.png"></p>
-<br>
-
-<h1 id="1-反距离权重法（IDW–Inverse-Distance-Weighted）"><a href="#1-反距离权重法（IDW–Inverse-Distance-Weighted）" class="headerlink" title="1. 反距离权重法（IDW–Inverse Distance Weighted）"></a><strong>1. 反距离权重法（IDW–Inverse Distance Weighted）</strong></h1><p>此方法假定所映射的变量因受到与其采样位置间的距离的影响而减小。</p>
-<p><strong>幂参数：</strong></p>
-<p>IDW主要依赖于反距离的幂值。基于距输出点的距离，幂参数可以控制已知点对内插值的影响。幂参数是一个正实数，默认值为 2，一般在0.5至3之间取值。随着幂值的增大，内插值将逐渐接近最近采样点的值。指定较小的幂值，将对距离较远的周围点产生更大影响，会产生更加平滑的表面。由于反距离权重公式与任何实际物理过程都不关联，因此无法确定特定幂值是否过大。作为常规准则，认为值为 30 的幂是超大幂，因此不建议使用。此外还需牢记一点，如果距离或幂值较大，则可能生成错误结果。</p>
-<p><strong>障碍：</strong></p>
-<p>障碍是一个用作可限制输入采样点搜索的隔断线的折线 (polyline) 数据集。一条折线 (polyline) 可以表示地表中的悬崖、山脊或某种其他中断。仅将那些位于障碍同一侧的输入采样点视为当前待处理像元。</p></div>
-  <a class="read-more" href="/2012/08/27/SAInterpolation/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
-<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/37/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/37/">37</a><span class="page-number current">38</span><a class="page-number" href="/page/39/">39</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/39/"></a></nav>
+<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/37/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/37/">37</a><span class="page-number current">38</span><a class="page-number" href="/page/39/">39</a><span class="space">&hellip;</span><a class="page-number" href="/page/44/">44</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/39/"></a></nav>
 
 
 
@@ -290,7 +310,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">215 posts</a>
+      <a href="/archives/">216 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

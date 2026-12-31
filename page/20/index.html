@@ -83,6 +83,44 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/08/07/ChoroplethHillshade/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2015/08/07/ChoroplethHillshade/" itemprop="url">凹凸有致的地图——浮雕风</a></h2>
+
+<div class="post-meta" lang="en">
+    <time title="Created: 2015-08-07 12:00:00" itemprop="dateCreated datePublished" datetime="2015-08-07T12:00:00+08:00">2015.08.07</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2015/08/07/ChoroplethHillshade/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2015/08/07/ChoroplethHillshade/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>想要下面这样一副地图，怎么做？</p>
+<p><img loading="lazy" width="1295" height="865" style="aspect-ratio: 1295 / 865; max-width: min(100%, 88vh * 1295 / 865)" srcset="/images/inline/f80bf7dad4f000dca428.webp 400w, /images/inline/a01ddba9639651c02c62.webp 680w, /images/inline/36a37a84af42b9c73771.webp 1080w, /images/blogImg/ChoroplethHillshade_Done.png 1295w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ChoroplethHillshade_Done.png"></p>
+<br>
+
+<br>
+
+
+<h1 id="1"><a href="#1" class="headerlink" title="1."></a>1.</h1><p>准备包含一个数值属性字段的面数据，比如包含人口信息的欧洲大陆数据，使用分级色带渲染。</p>
+<p><img loading="lazy" width="1198" height="735" style="aspect-ratio: 1198 / 735; max-width: min(100%, 88vh * 1198 / 735)" srcset="/images/inline/03ce3722089ccfbfb826.webp 400w, /images/inline/44aaf6fe22e919ac8462.webp 680w, /images/blogImg/ChoroplethHillshade_ColorRamp.png 1198w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/ChoroplethHillshade_ColorRamp.png"></p>
+<br>
+
+<br>
+
+
+<h1 id="2"><a href="#2" class="headerlink" title="2."></a>2.</h1></div>
+  <a class="read-more" href="/2015/08/07/ChoroplethHillshade/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/07/09/SetupPythonModule/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -226,45 +264,8 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2015/06/10/DeployAGSLMonLinux/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2015/06/10/DeployAGSLMonLinux/" itemprop="url">在Linux上安装ArcGIS许可管理器备忘录</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2015-06-10 13:00:00" itemprop="dateCreated datePublished" datetime="2015-06-10T13:00:00+08:00">2015.06.10</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2015/06/10/DeployAGSLMonLinux/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2015/06/10/DeployAGSLMonLinux/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><blockquote>
-<p>这篇文章中使用的环境信息：</p>
-<p>Red Hat Enterprise Linux Server release 6.4<br>Red Hat Enterprise Linux Server release 5.8<br>ArcGIS License Manager 10.2.2<br>Xmanager 5</p>
-</blockquote>
-<br>
-
-<h4 id="★-安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点-这里-。"><a href="#★-安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点-这里-。" class="headerlink" title="**★ 安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点 这里**。"></a>**★ 安装之前一定要了解系统要求，这一步很重要，这里不啰嗦，详情点 <a target="_blank" rel="noopener" href="http://resources.arcgis.com/en/help/system-requirements/10.2/#/ArcGIS_10_2_for_Desktop/015100000002000000/">这里**</a>。</h4><br>
-
-
-<h1 id="1-准备安装文件"><a href="#1-准备安装文件" class="headerlink" title="1. 准备安装文件"></a>1. 准备安装文件</h1><p>我的Linux服务器是虚拟机，没有光驱，选择ftp上传安装文件。一般在各种linux的发行版中，默认带有的ftp软件是vsftp。</p>
-<p>检查vsftpd软件是否安装， <strong># rpm -qa|grep vsftp</strong><br>启动 vsftp 服务，**# service vsftpd start**</p>
-<p><img loading="lazy" width="994" height="113" style="aspect-ratio: 994 / 113; max-width: min(100%, 88vh * 994 / 113)" srcset="/images/inline/cba575730c90c5c6dae4.webp 400w, /images/inline/1ac55a2f68602fe16ddd.webp 680w, /images/blogImg/DeployAGSLMonLinux_vsftp.png 994w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/DeployAGSLMonLinux_vsftp.png"></p>
-<p>使用ftp客户端上传 ArcGIS License Manager （LM）安装包。如果上传的 iso 镜像文件之后使用 mount 命令挂载，其实也可以仅将光盘中 LicenseManager 目录下的 linux 文件夹上传，此文件夹为 LM 的Linux安装包。</p>
-<p>包含如下几个文件（夹）：</p></div>
-  <a class="read-more" href="/2015/06/10/DeployAGSLMonLinux/#more" rel="contents" lang="en">Read more &raquo;</a>
-</article>
-
-
 </div>
-<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/19/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/19/">19</a><span class="page-number current">20</span><a class="page-number" href="/page/21/">21</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/21/"></a></nav>
+<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/19/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/19/">19</a><span class="page-number current">20</span><a class="page-number" href="/page/21/">21</a><span class="space">&hellip;</span><a class="page-number" href="/page/44/">44</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/21/"></a></nav>
 
 
 
@@ -297,7 +298,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">215 posts</a>
+      <a href="/archives/">216 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

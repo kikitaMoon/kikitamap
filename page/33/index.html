@@ -83,6 +83,42 @@
 
 
 <article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/07/02/ImportArcpy/">
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Xiaoyan MU">
+    </span>
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kikita &amp; Maps">
+      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
+    </span>
+
+  <h2 class="post-title" itemprop="name headline"><a href="/2013/07/02/ImportArcpy/" itemprop="url">在ArcGIS Desktop 中导入 Arcpy</a></h2>
+
+<div class="post-meta" lang="en">
+    <time title="Created: 2013-07-02 16:01:37" itemprop="dateCreated datePublished" datetime="2013-07-02T16:01:37+08:00">2013.07.02</time>
+    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
+    <a class="comment-link" href="/2013/07/02/ImportArcpy/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/07/02/ImportArcpy/">Disqus</span></a>
+  </div>
+
+  <div class="post-body" itemprop="articleBody"><p>在导入 ArcPy 之后，可以运行随 ArcGIS 安装的标准工具箱中的所有地理处理工具。</p>
+<p><code>import arcpy</code></p>
+<br>
+
+<h1 id="1-导入整个模块"><a href="#1-导入整个模块" class="headerlink" title="1.导入整个模块"></a>1.导入整个模块</h1><p>模块通常是一个包含函数和类的 Python 文件。</p>
+<p>ArcPy 包括数据访问模块 (arcpy.da)、制图模块 (arcpy.mapping)、ArcGIS Spatial Analyst 扩展模块模块 (arcpy.sa) 和 ArcGIS Network Analyst 扩展模块模块 (arcpy.na)。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">import arcpy.mapping</span><br></pre></td></tr></table></figure>
+
+<p>Python 的核心 os 和 sys 模块，也可使用此命令。例如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">import os</span><br><span class="line">import sys</span><br></pre></td></tr></table></figure>
+
+
+<br></div>
+  <a class="read-more" href="/2013/07/02/ImportArcpy/#more" rel="contents" lang="en">Read more &raquo;</a>
+</article>
+
+
+<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
   <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/06/26/ArcGISDataDrivenPage/">
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -219,40 +255,8 @@
 </article>
 
 
-<article class="post excerpt" data-practice="tech" itemscope itemtype="http://schema.org/Article" lang="zh-CN">
-  <link itemprop="mainEntityOfPage" href="https://kikitamap.com/2013/05/24/TransferArcView33to10/">
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Xiaoyan MU">
-    </span>
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="kikita &amp; Maps">
-      <meta itemprop="description" content="kikita&#39;s Blog | For Tech and Fun">
-    </span>
-
-  <h2 class="post-title" itemprop="name headline"><a href="/2013/05/24/TransferArcView33to10/" itemprop="url">如何从 ArcView 3.3 版本的工程迁移到 ArcGIS Desktop 10 ？</a></h2>
-  
-<div class="post-meta" lang="en">
-    <time title="Created: 2013-05-24 13:38:10" itemprop="dateCreated datePublished" datetime="2013-05-24T13:38:10+08:00">2013.05.24</time>
-    <a href="/categories/Tech-Notes/" itemprop="articleSection">Tech Notes</a>
-    <a class="comment-link" href="/2013/05/24/TransferArcView33to10/#disqus_thread" itemprop="discussionUrl"><span class="disqus-comment-count" data-disqus-identifier="2013/05/24/TransferArcView33to10/">Disqus</span></a>
-  </div>
-
-  <div class="post-body" itemprop="articleBody"><p>ArcGIS大家族中还有很多老古董，例如 ArcView 3.3，如果需要直接跳跃式的迁移到 ArcGIS Desktop 10，需要怎样做呢？</p>
-<p>1 找到这个功能：<strong>菜单栏 –&gt; Customize–&gt; Customize  Mode， Commands选项卡，搜索【ArcView】</strong></p>
-<p> <img loading="lazy" width="765" height="370" style="aspect-ratio: 765 / 370; max-width: min(100%, 88vh * 765 / 370)" srcset="/images/inline/63da297cbea19f1ffe3e.webp 400w, /images/blogImg/TransferArcView33to10_Customize.png 765w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/TransferArcView33to10_Customize.png"></p>
-<p> <img loading="lazy" width="413" height="350" style="aspect-ratio: 413 / 350; max-width: min(100%, 88vh * 413 / 350)" src="/images/blogImg/TransferArcView33to10_COmmands.jpg"></p>
-<p>2 将菜单 Import from ArcView Project… 拖拽到菜单栏任意位置。</p>
-<p> <img loading="lazy" width="1187" height="156" style="aspect-ratio: 1187 / 156; max-width: min(100%, 88vh * 1187 / 156)" srcset="/images/inline/4267861dca56ec9d860b.webp 400w, /images/blogImg/TransferArcView33to10_Import.jpg 1187w" sizes="(max-width: 720px) calc(100vw - 2 * clamp(20px, 4vw, 32px)), (max-width: 1000px) calc(100vw - 256px - min(8vw, 64px)), min(680px, 100vw - 424px)" onerror="this.onerror=null;this.removeAttribute('srcset')" src="/images/blogImg/TransferArcView33to10_Import.jpg"></p>
-<p>3 点击这个新菜单 ， Import from ArcView Project… ，弹出窗口，按照提示选择 apr 工程文件即可。</p>
-<p><img loading="lazy" width="437" height="334" style="aspect-ratio: 437 / 334; max-width: min(100%, 88vh * 437 / 334)" src="/images/blogImg/TransferArcView33to10_Import2.jpg"></p>
 </div>
-  
-</article>
-
-
-</div>
-<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/32/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/32/">32</a><span class="page-number current">33</span><a class="page-number" href="/page/34/">34</a><span class="space">&hellip;</span><a class="page-number" href="/page/43/">43</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/34/"></a></nav>
+<nav class="pagination"><a class="extend prev" rel="prev" title="Previous page" aria-label="Previous page" href="/page/32/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/32/">32</a><span class="page-number current">33</span><a class="page-number" href="/page/34/">34</a><span class="space">&hellip;</span><a class="page-number" href="/page/44/">44</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/34/"></a></nav>
 
 
 
@@ -285,7 +289,7 @@
       <p>Xiaoyan MU<br><span>kikita&#39;s Blog | For Tech and Fun</span></p>
     </div>
     <nav aria-label="Site">
-      <a href="/archives/">215 posts</a>
+      <a href="/archives/">216 posts</a>
       <a href="/categories/">3 categories</a>
       <a href="/tags/">57 tags</a>
       <a href="/app/">Apps</a>

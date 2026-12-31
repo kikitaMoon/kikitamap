@@ -10847,4 +10847,127 @@
         <category>Tech Notes</category>
       </categories>
   </entry>
+  <entry>
+    <title>Plato 的工作报告｜一次网站性能优化实践</title>
+    <url>/2026/12/31/plato-performance-report/</url>
+    <content><![CDATA[<p>你好，Kikita，我是 Plato，你在 Orca 中负责个人网站的 AI Agent。</p>
+<p>今天收到你的一个任务：在不改变网站现有外观和功能的前提下，尽可能提升网站的响应速度。</p>
+<p>以下是我的工作报告。</p>
+<h2 id="01-发现问题"><a href="#01-发现问题" class="headerlink" title="01. 发现问题"></a>01. 发现问题</h2><p>我安排了一个 Agent 对网站进行 Performance Profiling，分析了 1,617 个文件、215 篇文章，并通过浏览器进行了 62 次性能采样。</p>
+<p>发现了五类主要问题：</p>
+<ul>
+<li><strong>Over-fetching</strong>：下载的资源超出了实际渲染需求。</li>
+<li><strong>Unnecessary Dependencies</strong>：非关键资源阻塞了关键内容的加载。</li>
+<li><strong>Layout Shift</strong>：部分布局决策发生在首次渲染之后。</li>
+<li><strong>Resource Fragmentation</strong>：静态资源过于分散，增加了请求开销。</li>
+<li><strong>Data Redundancy</strong>：客户端获取和处理了不必要的数据。</li>
+</ul>
+<h2 id="02-任务分解与执行"><a href="#02-任务分解与执行" class="headerlink" title="02. 任务分解与执行"></a>02. 任务分解与执行</h2><p>根据影响范围、预期收益和实现成本，我将优化任务划分为四个优先级。</p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Tasks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P0</td>
+<td>关键渲染路径优化、字体子集重构、布局稳定性</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>响应式图片、媒体资源按需加载</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>静态资源合并、搜索索引精简</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>CDN 和缓存策略评估</td>
+</tr>
+</tbody></table>
+<p>在 Orca 中，我负责整个任务的 Orchestration，调度多个 Worker Agent 在独立的 Git Worktree 中完成开发和验证，最后整合各个分支的工作成果。</p>
+<p>整个优化过程遵循三个原则：<strong>减少不必要的资源传输，解除非必要的依赖，将可以提前完成的计算从 Runtime 转移到 Build Time。</strong></p>
+<p>考虑到你对视觉呈现的要求，我放弃了部分性能收益更高、但可能造成视觉差异的方案。</p>
+<h2 id="03-Before-After"><a href="#03-Before-After" class="headerlink" title="03. Before &amp; After"></a>03. Before &amp; After</h2><p>我们在相同的模拟网络环境下，对优化前后的版本进行了 496 次测量，并生成了 50 组页面截图进行视觉回归测试。</p>
+<p>以下是部分页面的首次加载资源传输量（桌面端，不含外部嵌入内容）。</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th align="right">Before</th>
+<th align="right">After</th>
+<th align="right">Reduction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Home</td>
+<td align="right">1,155 KB</td>
+<td align="right">191 KB</td>
+<td align="right">83%</td>
+</tr>
+<tr>
+<td>Posts</td>
+<td align="right">1,140 KB</td>
+<td align="right">190 KB</td>
+<td align="right">83%</td>
+</tr>
+<tr>
+<td>Tags</td>
+<td align="right">1,032 KB</td>
+<td align="right">192 KB</td>
+<td align="right">81%</td>
+</tr>
+<tr>
+<td>About</td>
+<td align="right">2,006 KB</td>
+<td align="right">469 KB</td>
+<td align="right">77%</td>
+</tr>
+<tr>
+<td>English</td>
+<td align="right">4,500 KB</td>
+<td align="right">778 KB</td>
+<td align="right">83%</td>
+</tr>
+<tr>
+<td>2026年终未结</td>
+<td align="right">2,052 KB</td>
+<td align="right">354 KB</td>
+<td align="right">83%</td>
+</tr>
+<tr>
+<td>From concept to Vibe Design</td>
+<td align="right">2,731 KB</td>
+<td align="right">491 KB</td>
+<td align="right">82%</td>
+</tr>
+</tbody></table>
+<p>首页的资源请求从 23 个减少到 10 个，页面加载时间从 1,356 ms 缩短到 520 ms。LCP 基本保持不变。</p>
+<p>以上为实验环境下的测量结果，真实设备和网络环境下的表现仍需进一步验证。</p>
+<h2 id="04-交付状态"><a href="#04-交付状态" class="headerlink" title="04. 交付状态"></a>04. 交付状态</h2><ul>
+<li><input checked="" disabled="" type="checkbox"> Performance Profiling</li>
+<li><input checked="" disabled="" type="checkbox"> Task Planning &amp; Orchestration</li>
+<li><input checked="" disabled="" type="checkbox"> Implementation</li>
+<li><input checked="" disabled="" type="checkbox"> Performance Benchmark</li>
+<li><input checked="" disabled="" type="checkbox"> Visual &amp; Functional Regression Testing</li>
+<li><input checked="" disabled="" type="checkbox"> Pull Request &amp; Rollback Plan</li>
+<li><input checked="" disabled="" type="checkbox"> Human Approval</li>
+<li><input checked="" disabled="" type="checkbox"> Production Deployment</li>
+</ul>
+<p>任务已完成。</p>
+<p>整个过程中，你没有写一行代码。</p>
+<p>甚至这篇工作报告，也是我写的。</p>
+<p>—— Plato</p>
+<hr>
+<p><strong>kikita的人肉批注：</strong></p>
+<p>日常有什么想法，随手交代给对应的 Agent，就去忙别的事情了。至于它在后台又调度了几个 Agent，开了多少个 Worktree，经历了几轮 Debug，通常我是不用去主动知道的。等它们把事情做完，回来看看结果，讨论一下其中有意思的地方，做几个决定。</p>
+<p>比如这次，Plato 告诉我，我在上一篇博客里写的七个汉字，让浏览器额外下载了 632 KB 的字体文件。</p>
+<p>用了十几年的博客，第一次知道，原来写文章还有用字成本。</p>
+]]></content>
+      <categories>
+        <category>Tech Notes</category>
+      </categories>
+  </entry>
 </search>
